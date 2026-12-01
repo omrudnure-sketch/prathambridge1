@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, LayoutGrid, List, Search, X } from 'lucide-react'
 import { COURSE_CATEGORIES, COURSES } from '../data/courses'
+import { useCourseTransition } from '../hooks/useCourseTransition'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { PageTransition } from '../components/ui/PageTransition'
 import { Badge } from '../components/ui/Badge'
@@ -21,6 +22,7 @@ export default function Courses() {
   })
 
   const [searchParams, setSearchParams] = useSearchParams()
+  const { openCourse } = useCourseTransition()
   const initialCategory = searchParams.get('category')
   const validCategory = COURSE_CATEGORIES.includes(initialCategory)
     ? initialCategory
@@ -221,6 +223,7 @@ export default function Courses() {
                       <div className="flex items-center gap-4">
                         <Link
                           to={`/courses/${course.slug}`}
+                          onClick={(e) => openCourse(course, e)}
                           className="hidden h-16 w-28 shrink-0 overflow-hidden rounded-lg border border-[#DDE5F0] sm:block"
                         >
                           <img
@@ -237,7 +240,11 @@ export default function Courses() {
                             {course.category}
                           </span>
                           <h3 className="font-display text-lg font-bold text-[#0F172A]">
-                            <Link to={`/courses/${course.slug}`} className="hover:text-[#0369A1]">
+                            <Link
+                              to={`/courses/${course.slug}`}
+                              onClick={(e) => openCourse(course, e)}
+                              className="hover:text-[#0369A1]"
+                            >
                               {course.title}
                             </Link>
                           </h3>
@@ -256,6 +263,7 @@ export default function Courses() {
                         </Button>
                         <Button
                           to={`/courses/${course.slug}`}
+                          onClick={(e) => openCourse(course, e)}
                           variant="navy"
                           size="sm"
                           className="flex-1 sm:flex-initial"

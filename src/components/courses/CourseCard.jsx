@@ -1,10 +1,13 @@
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useCourseTransition } from '../../hooks/useCourseTransition'
 import { Button } from '../ui/Button'
 import { cn } from '../../utils/cn'
 
 export function CourseCard({ course, showApplyButton = true }) {
+  const { openCourse } = useCourseTransition()
+
   return (
     <motion.article
       whileHover={{ y: -6 }}
@@ -25,6 +28,7 @@ export function CourseCard({ course, showApplyButton = true }) {
       {/* Top 16:9 Language / Course Visual */}
       <Link
         to={`/courses/${course.slug}`}
+        onClick={(e) => openCourse(course, e)}
         className="block overflow-hidden rounded-xl border border-[#DDE5F0] bg-[#F4F7FB] focus:outline-none"
         aria-label={`View details for ${course.title}`}
       >
@@ -47,7 +51,11 @@ export function CourseCard({ course, showApplyButton = true }) {
         </span>
 
         <h3 className="mt-2 font-display text-xl font-bold tracking-tight text-[#0F172A] transition-colors group-hover:text-[#0369A1]">
-          <Link to={`/courses/${course.slug}`} className="focus:outline-none">
+          <Link
+            to={`/courses/${course.slug}`}
+            onClick={(e) => openCourse(course, e)}
+            className="focus:outline-none"
+          >
             {course.title}
           </Link>
         </h3>
@@ -72,6 +80,7 @@ export function CourseCard({ course, showApplyButton = true }) {
 
         <Button
           to={`/courses/${course.slug}`}
+          onClick={(e) => openCourse(course, e)}
           variant="navy"
           size="sm"
           className="flex-1 group/btn"
