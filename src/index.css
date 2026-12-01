@@ -189,7 +189,7 @@ html.dark .bg-hero-wash {
 }
 
 .dm-02 {
-  --dur: 2s;
+  --dur: 1.5s;
   --sky-from: #7dd3fc;
   --sky-mid: #bae6fd;
   --sky-to: #fef08a;

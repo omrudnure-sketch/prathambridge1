@@ -4,7 +4,7 @@ import { useReducedMotion } from 'framer-motion'
 import { ThemeContext } from '../hooks/useTheme'
 
 const STORAGE_KEY = 'prathambridge-theme'
-const ANIMATION_MS = 2000
+const ANIMATION_MS = 1500
 
 function applyDocumentTheme(nextTheme) {
   const isDark = nextTheme === 'dark'
