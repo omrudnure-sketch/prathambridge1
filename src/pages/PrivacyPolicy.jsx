@@ -1,0 +1,89 @@
+import { useDocumentMeta } from '../hooks/useDocumentMeta'
+import { PageTransition } from '../components/ui/PageTransition'
+import { Badge } from '../components/ui/Badge'
+import { Button } from '../components/ui/Button'
+import { SITE_CONTENT } from '../data/siteContent'
+
+export default function PrivacyPolicy() {
+  useDocumentMeta({
+    title: 'Privacy Policy',
+    description: 'Privacy Policy and student enquiry data handling notice for PrathamBridge.',
+    path: '/privacy-policy',
+  })
+
+  return (
+    <PageTransition>
+      <section className="border-b border-[#E2E8F0] bg-[#F6F8FA] py-14">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <Badge variant="default">Legal &amp; Data Notice</Badge>
+          <h1 className="mt-4 font-display text-3xl font-extrabold text-[#171B26] sm:text-4xl">
+            Privacy Policy
+          </h1>
+          <p className="mt-3 text-sm text-[#526075]">
+            Last updated: {SITE_CONTENT.brand.copyrightYear} · Review &amp; adapt with legal counsel
+            prior to final production launch.
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-white py-14">
+        <div className="mx-auto max-w-4xl space-y-8 px-4 text-sm leading-relaxed text-[#334155] sm:px-6 sm:text-base lg:px-8">
+          <div>
+            <h2 className="font-display text-xl font-bold text-[#171B26]">
+              1. Information We Collect Through Enquiries
+            </h2>
+            <p className="mt-2">
+              When you submit the Contact or Program Application form on {SITE_CONTENT.brand.name},
+              we collect the details you voluntarily enter: your full name, email address, phone
+              number, college or university name, interested course, and enquiry message.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-display text-xl font-bold text-[#171B26]">
+              2. How We Use Your Information
+            </h2>
+            <p className="mt-2">
+              Enquiry submissions are used strictly to respond to your academic questions, share
+              program curriculum details or batch availability, and provide requested counselling. We
+              do not sell or rent student contact information to third-party advertisers.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-display text-xl font-bold text-[#171B26]">
+              3. Form Processing &amp; Security
+            </h2>
+            <p className="mt-2">
+              Enquiry forms are transmitted securely over HTTPS via our configured form-handling
+              service (Web3Forms) to reach our admissions inbox without storing sensitive credentials
+              in client-side code.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-display text-xl font-bold text-[#171B26]">
+              4. Requesting Updates or Deletion
+            </h2>
+            <p className="mt-2">
+              To update or request deletion of your enquiry details, contact us at{' '}
+              <a
+                href={`mailto:${SITE_CONTENT.contact.email}`}
+                className="font-medium text-[#1D4ED8] underline"
+              >
+                {SITE_CONTENT.contact.email}
+              </a>
+              .
+            </p>
+          </div>
+
+          <div className="pt-4">
+            <Button to="/contact" variant="primary" size="md">
+              Return to Contact Page
+            </Button>
+          </div>
+        </div>
+      </section>
+    </PageTransition>
+  )
+}

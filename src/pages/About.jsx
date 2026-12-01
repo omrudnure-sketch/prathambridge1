@@ -1,0 +1,269 @@
+import { CheckCircle2, Info, Users } from 'lucide-react'
+import { SITE_CONTENT } from '../data/siteContent'
+import { useDocumentMeta } from '../hooks/useDocumentMeta'
+import { PageTransition } from '../components/ui/PageTransition'
+import { Badge } from '../components/ui/Badge'
+import { SectionHeading } from '../components/ui/SectionHeading'
+import { Reveal, StaggerGroup, StaggerItem } from '../components/ui/Reveal'
+import { CtaBanner } from '../components/layout/CtaBanner'
+
+export default function About() {
+  useDocumentMeta({
+    title: 'About Us',
+    description:
+      'Learn about PrathamBridge’s mission, vision, educational philosophy, and structured methodology bridging campus education with industry engineering.',
+    path: '/about',
+  })
+
+  const { about } = SITE_CONTENT
+
+  return (
+    <PageTransition>
+      {/* Page Header */}
+      <section className="border-b border-[#E2E8F0] bg-[#F6F8FA] py-14 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <Badge variant="brand">{about.eyebrow}</Badge>
+            <h1 className="mt-4 max-w-3xl font-display text-3xl font-extrabold tracking-tight text-[#171B26] sm:text-4xl lg:text-[2.6rem] lg:leading-[1.14]">
+              {about.title}
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#526075] sm:text-lg">
+              {about.intro}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Company Intro & Startup Story */}
+      <section className="border-b border-[#E2E8F0] bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-5">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#1D4ED8]">
+                Company Story &amp; Context
+              </p>
+              <h2 className="mt-2.5 font-display text-2xl font-bold text-[#171B26] sm:text-3xl">
+                {about.story.heading}
+              </h2>
+              {about.story.isPlaceholder && (
+                <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-3 py-1.5 text-xs font-medium text-[#92400E]">
+                  <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>{about.story.badge}</span>
+                </div>
+              )}
+            </Reveal>
+
+            <Reveal delay={0.08} className="space-y-4 text-base leading-relaxed text-[#334155] lg:col-span-7">
+              {about.story.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Mission & Vision Split */}
+      <section className="border-b border-[#E2E8F0] bg-[#F6F8FA] py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+            <Reveal>
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-8 sm:p-10">
+                <div>
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1D4ED8]">
+                    01 · {about.mission.label}
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl font-bold text-[#171B26]">
+                    Practical Skill for Real Engineering Work
+                  </h3>
+                  <p className="mt-4 text-base leading-relaxed text-[#526075]">
+                    {about.mission.text}
+                  </p>
+                </div>
+                <div className="mt-8 h-1 w-16 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.08}>
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-[#1E3A5F] bg-[#0F213A] p-8 text-white sm:p-10">
+                <div>
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#5EEAD4]">
+                    02 · {about.vision.label}
+                  </span>
+                  <h3 className="mt-3 font-display text-2xl font-bold text-white">
+                    Industry-Standard Readiness Across Campuses
+                  </h3>
+                  <p className="mt-4 text-base leading-relaxed text-slate-300">
+                    {about.vision.text}
+                  </p>
+                </div>
+                <div className="mt-8 h-1 w-16 rounded-full bg-[#0D9488]" aria-hidden="true" />
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* Educational Philosophy */}
+      <section className="border-b border-[#E2E8F0] bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Principles"
+              title={about.philosophy.heading}
+              description="Our curriculum design is guided by how engineers actually learn, build, and grow on real teams."
+            />
+          </Reveal>
+
+          <StaggerGroup className="mt-10 divide-y divide-[#E2E8F0] rounded-2xl border border-[#E2E8F0] bg-[#FAFBFD]">
+            {about.philosophy.principles.map((item, index) => (
+              <StaggerItem key={item.title}>
+                <div className="grid grid-cols-1 gap-4 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+                  <div className="flex items-center gap-4 lg:col-span-5">
+                    <span className="font-mono text-sm font-semibold text-[#1D4ED8]">
+                      0{index + 1}
+                    </span>
+                    <h3 className="font-display text-lg font-bold text-[#171B26] sm:text-xl">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="text-sm leading-relaxed text-[#526075] sm:text-base lg:col-span-7">
+                    {item.description}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
+      </section>
+
+      {/* Campus vs Industry Bridge Matrix */}
+      <section className="border-b border-[#E2E8F0] bg-[#F6F8FA] py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="The Core Shift"
+              title={about.bridgeComparison.heading}
+              description="Moving students deliberately from academic familiarity to industry execution."
+            />
+          </Reveal>
+
+          <Reveal delay={0.08} className="mt-10 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
+            <div className="hidden grid-cols-12 border-b border-[#E2E8F0] bg-[#FAFBFD] px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[#526075] md:grid">
+              <div className="col-span-3">Dimension</div>
+              <div className="col-span-4">Typical Campus Exposure</div>
+              <div className="col-span-5 text-[#1D4ED8]">PrathamBridge Industry Approach</div>
+            </div>
+
+            <div className="divide-y divide-[#E2E8F0]">
+              {about.bridgeComparison.rows.map((row) => (
+                <div
+                  key={row.dimension}
+                  className="grid grid-cols-1 gap-3 px-6 py-5 md:grid-cols-12 md:items-center md:gap-4"
+                >
+                  <div className="font-display text-base font-bold text-[#171B26] md:col-span-3">
+                    {row.dimension}
+                  </div>
+                  <div className="text-sm text-[#667085] md:col-span-4">
+                    <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-[#667085] md:hidden">
+                      Typical Campus Exposure
+                    </span>
+                    {row.campus}
+                  </div>
+                  <div className="flex items-start gap-2 text-sm font-medium text-[#171B26] md:col-span-5">
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]"
+                      aria-hidden="true"
+                    />
+                    <span>{row.industry}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Learning Methodology */}
+      <section className="border-b border-[#E2E8F0] bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Methodology"
+              title="How Training Translates Into Competence"
+              description="Every track combines structured conceptual grounding with iterative engineering execution."
+            />
+          </Reveal>
+
+          <StaggerGroup className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {about.methodology.map((item) => (
+              <StaggerItem key={item.step}>
+                <div className="h-full rounded-2xl border border-[#E2E8F0] bg-[#FAFBFD] p-6">
+                  <span className="inline-flex rounded-md bg-[#EFF6FF] px-2.5 py-1 font-mono text-xs font-semibold text-[#1D4ED8]">
+                    Phase {item.step}
+                  </span>
+                  <h3 className="mt-4 font-display text-lg font-bold text-[#171B26]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#526075]">{item.detail}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+        </div>
+      </section>
+
+      {/* Team Section (strictly non-fabricated: shows verified profiles only when supplied) */}
+      <section className="border-b border-[#E2E8F0] bg-[#F6F8FA] py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            {about.team.members.length > 0 ? (
+              <div>
+                <SectionHeading
+                  eyebrow="Leadership & Mentors"
+                  title="The Team Behind the Curriculum"
+                />
+                <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {about.team.members.map((member) => (
+                    <div
+                      key={member.name}
+                      className="rounded-2xl border border-[#E2E8F0] bg-white p-6"
+                    >
+                      <h3 className="font-display text-lg font-bold text-[#171B26]">
+                        {member.name}
+                      </h3>
+                      <p className="text-sm font-medium text-[#1D4ED8]">{member.role}</p>
+                      <p className="mt-3 text-sm text-[#526075]">{member.bio}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-[#CBD5E1] bg-white p-6 sm:flex-row sm:items-center sm:p-8">
+                <div className="flex items-start gap-4">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EDF2F7] text-[#334155]">
+                    <Users className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-lg font-bold text-[#171B26]">
+                      Academic Mentors &amp; Leadership Profiles
+                    </h3>
+                    <p className="mt-1 text-sm text-[#526075]">
+                      Verified educator and engineering mentor bios will be published here once finalized.
+                    </p>
+                  </div>
+                </div>
+                <Badge variant="default">Placeholder Slot</Badge>
+              </div>
+            )}
+          </Reveal>
+        </div>
+      </section>
+
+      <CtaBanner
+        eyebrow="Explore Programs"
+        title="Want to See How Our Tracks Fit Your Degree Timeline?"
+        description="Browse our 22 technical programs or send an enquiry to discuss foundational and full-stack learning paths."
+      />
+    </PageTransition>
+  )
+}
