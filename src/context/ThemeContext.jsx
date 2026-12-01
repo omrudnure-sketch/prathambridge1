@@ -1,4 +1,4 @@
-﻿import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import { ThemeContext } from '../hooks/useTheme'
 
@@ -22,7 +22,6 @@ export function ThemeProvider({ children }) {
     return saved === 'dark' ? 'dark' : 'light'
   })
 
-  // Keeps overlay preview state: { targetTheme, previewDark, fading }
   const [overlay, setOverlay] = useState(null)
   const timersRef = useRef([])
 
@@ -50,33 +49,36 @@ export function ThemeProvider({ children }) {
 
     clearTimers()
 
-    // Start overlay in the CURRENT theme state so user sees full 2s morph
     setOverlay({
       targetTheme: nextTheme,
       previewDark: theme === 'dark',
+      entered: false,
       fading: false,
     })
 
-    // Trigger the 2s CSS sun-to-moon (or moon-to-sun) animation shortly after mount
+    // Fade in full-page sky smoothly, then trigger the 2s sun-to-moon transition
+    const enterTimer = setTimeout(() => {
+      setOverlay((prev) => (prev ? { ...prev, entered: true } : null))
+    }, 20)
+
     const startTimer = setTimeout(() => {
       setOverlay((prev) =>
         prev ? { ...prev, previewDark: nextTheme === 'dark' } : null
       )
-    }, 60)
+    }, 90)
 
-    // After the 2-second animation completes, switch the actual site theme
+    // Switch site theme right as the 2s animation finishes, then fade out
     const applyTimer = setTimeout(() => {
       setTheme(nextTheme)
       window.localStorage.setItem(STORAGE_KEY, nextTheme)
       setOverlay((prev) => (prev ? { ...prev, fading: true } : null))
-    }, ANIMATION_MS + 80)
+    }, ANIMATION_MS + 90)
 
-    // Remove overlay smoothly once faded out
     const cleanupTimer = setTimeout(() => {
       setOverlay(null)
-    }, ANIMATION_MS + 420)
+    }, ANIMATION_MS + 480)
 
-    timersRef.current = [startTimer, applyTimer, cleanupTimer]
+    timersRef.current = [enterTimer, startTimer, applyTimer, cleanupTimer]
   }, [overlay, theme, prefersReducedMotion, clearTimers])
 
   return (
@@ -93,7 +95,9 @@ export function ThemeProvider({ children }) {
         <div
           role="status"
           aria-live="polite"
-          className={`dm-02-backdrop ${overlay.fading ? 'is-fading' : ''}`}
+          className={`dm-02-fullscreen ${overlay.entered ? 'is-entered' : ''} ${
+            overlay.fading ? 'is-fading' : ''
+          }`}
         >
           <div className={`dm-02 ${overlay.previewDark ? 'is-dark' : ''}`}>
             <div className="dm-02__sky">
@@ -104,9 +108,16 @@ export function ThemeProvider({ children }) {
                 <div className="dm-02__star-dot" />
                 <div className="dm-02__star-dot" />
                 <div className="dm-02__star-dot" />
+                <div className="dm-02__star-dot" />
+                <div className="dm-02__star-dot" />
+                <div className="dm-02__star-dot" />
+                <div className="dm-02__star-dot" />
               </div>
+
               <div className="dm-02__cloud dm-02__cloud--1" />
               <div className="dm-02__cloud dm-02__cloud--2" />
+              <div className="dm-02__cloud dm-02__cloud--3" />
+
               <div className="dm-02__body-wrap">
                 <div className="dm-02__sun">
                   <div className="dm-02__ray" />
@@ -124,19 +135,21 @@ export function ThemeProvider({ children }) {
                   <div className="dm-02__crater" />
                 </div>
               </div>
+
+              <div className="dm-02__center-hud">
+                <div className="dm-02__btn" aria-hidden="true">
+                  <span className="dm-02__btn-icon dm-02__btn-icon--sun">☀️</span>
+                  <span className="dm-02__btn-icon dm-02__btn-icon--moon">🌙</span>
+                </div>
+                <p className="dm-02__caption">
+                  {overlay.targetTheme === 'dark'
+                    ? 'Switching to Dark Mode...'
+                    : 'Switching to Light Mode...'}
+                </p>
+              </div>
+
               <div className="dm-02__horizon" />
             </div>
-
-            <div className="dm-02__btn" aria-hidden="true">
-              <span className="dm-02__btn-icon dm-02__btn-icon--sun">☀️</span>
-              <span className="dm-02__btn-icon dm-02__btn-icon--moon">🌙</span>
-            </div>
-
-            <p className="dm-02__caption">
-              {overlay.targetTheme === 'dark'
-                ? 'Transitioning to Dark Theme...'
-                : 'Transitioning to Light Theme...'}
-            </p>
           </div>
         </div>
       )}
