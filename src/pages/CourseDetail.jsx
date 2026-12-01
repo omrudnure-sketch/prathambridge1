@@ -15,6 +15,7 @@ import { PageTransition } from '../components/ui/PageTransition'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { Reveal } from '../components/ui/Reveal'
+import { NotFoundView } from '../components/ui/NotFoundView'
 import { CourseAccordion } from '../components/courses/CourseAccordion'
 import { CourseCard } from '../components/courses/CourseCard'
 
@@ -33,23 +34,13 @@ export default function CourseDetail() {
   if (!course) {
     return (
       <PageTransition>
-        <section className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
-          <Badge variant="default">404 · Course Unavailable</Badge>
-          <h1 className="mt-4 font-display text-3xl font-bold text-[var(--pb-ink)]">
-            We could not find that course.
-          </h1>
-          <p className="mt-3 text-base text-[var(--pb-muted)]">
-            The link may be outdated, or you can browse our full catalogue of 22 programs.
-          </p>
-          <div className="mt-7 flex justify-center gap-3">
-            <Button to="/courses" variant="primary" size="md">
-              Browse All Courses
-            </Button>
-            <Button to="/contact" variant="secondary" size="md">
-              Contact Us
-            </Button>
-          </div>
-        </section>
+        <NotFoundView
+          badge="404 · Course Unavailable"
+          title="We could not find that course."
+          description="The link may be outdated, or you can browse our full catalogue of 22 programs."
+          primaryCta={{ label: 'Browse All Courses', to: '/courses' }}
+          secondaryCta={{ label: 'Contact Us', to: '/contact' }}
+        />
       </PageTransition>
     )
   }
