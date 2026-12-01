@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { PageTransition } from '../components/ui/PageTransition'
 import { Badge } from '../components/ui/Badge'
@@ -14,7 +14,7 @@ export default function PrivacyPolicy() {
 
   return (
     <PageTransition>
-      <section className="border-b border-[#E2E8F0] bg-[#F6F8FA] py-14">
+      <section className="border-b border-[#DDE5F0] bg-[#F4F7FB] py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Badge variant="default">Legal &amp; Data Notice</Badge>
           <h1 className="mt-4 font-display text-3xl font-extrabold text-[#171B26] sm:text-4xl">
@@ -73,7 +73,7 @@ export default function PrivacyPolicy() {
                   contact us at{' '}
                   <a
                     href={`mailto:${SITE_CONTENT.contact.email}`}
-                    className="font-medium text-[#1D4ED8] underline"
+                    className="font-medium text-[#0369A1] underline"
                   >
                     {SITE_CONTENT.contact.email}
                   </a>
@@ -81,7 +81,7 @@ export default function PrivacyPolicy() {
               ) : (
                 <>
                   submit a request via our{' '}
-                  <Link to="/contact" className="font-medium text-[#1D4ED8] underline">
+                  <Link to="/contact" className="font-medium text-[#0369A1] underline">
                     Contact page
                   </Link>
                 </>

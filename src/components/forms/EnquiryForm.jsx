@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+﻿import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react'
 import { getCourseCategoriesSummary } from '../../data/courses'
@@ -87,7 +87,7 @@ export function EnquiryForm({ preselectedCourse = '' }) {
       'mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#171B26] placeholder:text-[#667085] transition-colors focus:outline-none',
       errors[fieldName]
         ? 'border-[#DC2626] focus:border-[#DC2626]'
-        : 'border-[#CBD5E1] focus:border-[#1D4ED8]'
+        : 'border-[#CBD5E1] focus:border-[#0369A1]'
     )
 
   return (
@@ -95,9 +95,9 @@ export function EnquiryForm({ preselectedCourse = '' }) {
       onSubmit={handleSubmit}
       noValidate
       aria-label="Course enquiry form"
-      className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-[0_12px_36px_-18px_rgba(15,33,58,0.12)] sm:p-8"
+      className="rounded-2xl border border-[#DDE5F0] bg-white p-6 shadow-[0_12px_36px_-18px_rgba(15,33,58,0.12)] sm:p-8"
     >
-      <div className="border-b border-[#E2E8F0] pb-5">
+      <div className="border-b border-[#DDE5F0] pb-5">
         <h2 className="font-display text-xl font-bold text-[#171B26] sm:text-2xl">
           Program Enquiry &amp; Application
         </h2>
@@ -319,12 +319,12 @@ export function EnquiryForm({ preselectedCourse = '' }) {
             onChange={handleChange}
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={errors.consent ? `${formId}-consent-error` : undefined}
-            className="mt-1 h-4 w-4 rounded border-[#CBD5E1] text-[#1D4ED8] focus:ring-[#1D4ED8]"
+            className="mt-1 h-4 w-4 rounded border-[#CBD5E1] text-[#0369A1] focus:ring-[#0369A1]"
           />
           <span>
             I agree to share my enquiry details so PrathamBridge can contact me regarding course
             information, in line with the{' '}
-            <Link to="/privacy-policy" className="font-medium text-[#1D4ED8] underline">
+            <Link to="/privacy-policy" className="font-medium text-[#0369A1] underline">
               Privacy Policy
             </Link>
             . <span className="text-[#DC2626]">*</span>
@@ -337,7 +337,7 @@ export function EnquiryForm({ preselectedCourse = '' }) {
         )}
       </div>
 
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E2E8F0] pt-6">
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#DDE5F0] pt-6">
         <p className="text-xs text-[#667085]">
           All fields marked <span className="text-[#DC2626]">*</span> are required.
         </p>

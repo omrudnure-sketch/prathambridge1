@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { CheckCircle2, Info, Users } from 'lucide-react'
 import { SITE_CONTENT } from '../data/siteContent'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
@@ -21,7 +21,7 @@ export default function About() {
   return (
     <PageTransition>
       {/* Page Header */}
-      <section className="border-b border-[#E2E8F0] bg-[#F6F8FA] py-14 sm:py-20">
+      <section className="border-b border-[#DDE5F0] bg-[#F4F7FB] py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <Badge variant="brand">{about.eyebrow}</Badge>
@@ -36,11 +36,11 @@ export default function About() {
       </section>
 
       {/* Company Intro & Startup Story */}
-      <section className="border-b border-[#E2E8F0] bg-white py-16 sm:py-20">
+      <section className="border-b border-[#DDE5F0] bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-6">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#1D4ED8]">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0369A1]">
                 Company Story &amp; Context
               </p>
               <h2 className="mt-2.5 font-display text-2xl font-bold text-[#171B26] sm:text-3xl">
@@ -78,13 +78,13 @@ export default function About() {
       </section>
 
       {/* Mission & Vision Split */}
-      <section className="border-b border-[#E2E8F0] bg-[#F6F8FA] py-16 sm:py-20">
+      <section className="border-b border-[#DDE5F0] bg-[#F4F7FB] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Reveal>
-              <div className="flex h-full flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-8 sm:p-10">
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-[#DDE5F0] bg-white p-8 sm:p-10">
                 <div>
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#1D4ED8]">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0369A1]">
                     01 · {about.mission.label}
                   </span>
                   <h3 className="mt-3 font-display text-2xl font-bold text-[#171B26]">
@@ -94,12 +94,12 @@ export default function About() {
                     {about.mission.text}
                   </p>
                 </div>
-                <div className="mt-8 h-1 w-16 rounded-full bg-[#1D4ED8]" aria-hidden="true" />
+                <div className="mt-8 h-1 w-16 rounded-full bg-[#0369A1]" aria-hidden="true" />
               </div>
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="flex h-full flex-col justify-between rounded-2xl border border-[#1E3A5F] bg-[#0F213A] p-8 text-white sm:p-10">
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-[#183153] bg-[#0B1E36] p-8 text-white sm:p-10">
                 <div>
                   <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#5EEAD4]">
                     02 · {about.vision.label}
@@ -119,7 +119,7 @@ export default function About() {
       </section>
 
       {/* Educational Philosophy */}
-      <section className="border-b border-[#E2E8F0] bg-white py-16 sm:py-20">
+      <section className="border-b border-[#DDE5F0] bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -129,12 +129,12 @@ export default function About() {
             />
           </Reveal>
 
-          <StaggerGroup className="mt-10 divide-y divide-[#E2E8F0] rounded-2xl border border-[#E2E8F0] bg-[#FAFBFD]">
+          <StaggerGroup className="mt-10 divide-y divide-[#DDE5F0] rounded-2xl border border-[#DDE5F0] bg-[#FAFBFD]">
             {about.philosophy.principles.map((item, index) => (
               <StaggerItem key={item.title}>
                 <div className="grid grid-cols-1 gap-4 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
                   <div className="flex items-center gap-4 lg:col-span-5">
-                    <span className="font-mono text-sm font-semibold text-[#1D4ED8]">
+                    <span className="font-mono text-sm font-semibold text-[#0369A1]">
                       0{index + 1}
                     </span>
                     <h3 className="font-display text-lg font-bold text-[#171B26] sm:text-xl">
@@ -152,7 +152,7 @@ export default function About() {
       </section>
 
       {/* Campus vs Industry Bridge Matrix */}
-      <section className="border-b border-[#E2E8F0] bg-[#F6F8FA] py-16 sm:py-20">
+      <section className="border-b border-[#DDE5F0] bg-[#F4F7FB] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -162,14 +162,14 @@ export default function About() {
             />
           </Reveal>
 
-          <Reveal delay={0.08} className="mt-10 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white">
-            <div className="hidden grid-cols-12 border-b border-[#E2E8F0] bg-[#FAFBFD] px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[#526075] md:grid">
+          <Reveal delay={0.08} className="mt-10 overflow-hidden rounded-2xl border border-[#DDE5F0] bg-white">
+            <div className="hidden grid-cols-12 border-b border-[#DDE5F0] bg-[#FAFBFD] px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[#526075] md:grid">
               <div className="col-span-3">Dimension</div>
               <div className="col-span-4">Typical Campus Exposure</div>
-              <div className="col-span-5 text-[#1D4ED8]">PrathamBridge Industry Approach</div>
+              <div className="col-span-5 text-[#0369A1]">PrathamBridge Industry Approach</div>
             </div>
 
-            <div className="divide-y divide-[#E2E8F0]">
+            <div className="divide-y divide-[#DDE5F0]">
               {about.bridgeComparison.rows.map((row) => (
                 <div
                   key={row.dimension}
@@ -199,7 +199,7 @@ export default function About() {
       </section>
 
       {/* Learning Methodology */}
-      <section className="border-b border-[#E2E8F0] bg-white py-16 sm:py-20">
+      <section className="border-b border-[#DDE5F0] bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -215,9 +215,9 @@ export default function About() {
                 <motion.div
                   whileHover={{ y: -4 }}
                   transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-                  className="h-full rounded-2xl border border-[#E2E8F0] bg-[#FAFBFD] p-6 transition-colors hover:border-[#93C5FD] hover:bg-white"
+                  className="h-full rounded-2xl border border-[#DDE5F0] bg-[#FAFBFD] p-6 transition-colors hover:border-[#93C5FD] hover:bg-white"
                 >
-                  <span className="inline-flex rounded-md bg-[#EFF6FF] px-2.5 py-1 font-mono text-xs font-semibold text-[#1D4ED8]">
+                  <span className="inline-flex rounded-md bg-[#E0F2FE] px-2.5 py-1 font-mono text-xs font-semibold text-[#0369A1]">
                     Phase {item.step}
                   </span>
                   <h3 className="mt-4 font-display text-lg font-bold text-[#171B26]">
@@ -232,7 +232,7 @@ export default function About() {
       </section>
 
       {/* Team Section (strictly non-fabricated: shows verified profiles only when supplied) */}
-      <section className="border-b border-[#E2E8F0] bg-[#F6F8FA] py-16">
+      <section className="border-b border-[#DDE5F0] bg-[#F4F7FB] py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             {about.team.members.length > 0 ? (
@@ -245,12 +245,12 @@ export default function About() {
                   {about.team.members.map((member) => (
                     <div
                       key={member.name}
-                      className="rounded-2xl border border-[#E2E8F0] bg-white p-6"
+                      className="rounded-2xl border border-[#DDE5F0] bg-white p-6"
                     >
                       <h3 className="font-display text-lg font-bold text-[#171B26]">
                         {member.name}
                       </h3>
-                      <p className="text-sm font-medium text-[#1D4ED8]">{member.role}</p>
+                      <p className="text-sm font-medium text-[#0369A1]">{member.role}</p>
                       <p className="mt-3 text-sm text-[#526075]">{member.bio}</p>
                     </div>
                   ))}

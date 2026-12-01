@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router-dom'
+﻿import { Link, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowRight,
@@ -61,10 +61,10 @@ export default function CourseDetail() {
   return (
     <PageTransition>
       {/* Course Hero Header */}
-      <section className="border-b border-[#E2E8F0] bg-[#F6F8FA] py-12 sm:py-16">
+      <section className="border-b border-[#DDE5F0] bg-[#F4F7FB] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#526075]">
-            <Link to="/courses" className="inline-flex items-center gap-1 hover:text-[#1D4ED8]">
+            <Link to="/courses" className="inline-flex items-center gap-1 hover:text-[#0369A1]">
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               All Courses
             </Link>
@@ -96,14 +96,14 @@ export default function CourseDetail() {
       </section>
 
       {/* Main Content + Sticky Enquiry Sidebar */}
-      <section className="border-b border-[#E2E8F0] bg-white py-12 sm:py-16">
+      <section className="border-b border-[#DDE5F0] bg-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Left Main Curriculum Content */}
             <div className="space-y-10 lg:col-span-8">
               {/* Curriculum Notice */}
               {course.isCurriculumPlaceholder && (
-                <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-3 text-xs leading-relaxed text-[#1E3A8A]">
+                <div className="rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] px-4 py-3 text-xs leading-relaxed text-[#1E3A8A]">
                   <strong>Syllabus Template:</strong> Module outlines below are placeholders—final
                   lecture schedules and duration are confirmed before batch start.
                 </div>
@@ -111,16 +111,16 @@ export default function CourseDetail() {
 
               {/* Technologies Covered */}
               <Reveal>
-                <div className="rounded-2xl border border-[#E2E8F0] bg-[#FAFBFD] p-6">
+                <div className="rounded-2xl border border-[#DDE5F0] bg-[#FAFBFD] p-6">
                   <div className="flex items-center gap-2 text-sm font-semibold text-[#171B26]">
-                    <Layers className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
+                    <Layers className="h-4 w-4 text-[#0369A1]" aria-hidden="true" />
                     <span>Important Technologies &amp; Concepts Covered</span>
                   </div>
                   <div className="mt-3.5 flex flex-wrap gap-2">
                     {course.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 font-mono text-xs font-medium text-[#171B26]"
+                        className="rounded-lg border border-[#DDE5F0] bg-white px-3 py-1.5 font-mono text-xs font-medium text-[#171B26]"
                       >
                         {tech}
                       </span>
@@ -139,7 +139,7 @@ export default function CourseDetail() {
                     {course.learningObjectives.map((obj) => (
                       <li
                         key={obj}
-                        className="flex items-start gap-3 rounded-xl border border-[#E2E8F0] bg-white p-4 text-sm text-[#334155]"
+                        className="flex items-start gap-3 rounded-xl border border-[#DDE5F0] bg-white p-4 text-sm text-[#334155]"
                       >
                         <CheckCircle2
                           className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]"
@@ -164,7 +164,7 @@ export default function CourseDetail() {
               <Reveal>
                 <div>
                   <div className="flex items-center gap-2">
-                    <Sparkles className="h-4 w-4 text-[#1D4ED8]" aria-hidden="true" />
+                    <Sparkles className="h-4 w-4 text-[#0369A1]" aria-hidden="true" />
                     <h2 className="font-display text-xl font-bold text-[#171B26]">
                       Skills Students Gain
                     </h2>
@@ -186,8 +186,8 @@ export default function CourseDetail() {
 
             {/* Right Sticky Program Summary & Apply Box */}
             <aside className="lg:col-span-4">
-              <div className="sticky top-24 rounded-2xl border border-[#E2E8F0] bg-[#FAFBFD] p-5 sm:p-6">
-                <div className="mb-5 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+              <div className="sticky top-24 rounded-2xl border border-[#DDE5F0] bg-[#FAFBFD] p-5 sm:p-6">
+                <div className="mb-5 overflow-hidden rounded-xl border border-[#DDE5F0] bg-white">
                   <div className="aspect-[16/9] w-full">
                     <img
                       src={course.bannerImage}
@@ -199,14 +199,14 @@ export default function CourseDetail() {
                   </div>
                 </div>
 
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0369A1]">
                   Program Snapshot
                 </p>
                 <h2 className="mt-2 font-display text-xl font-bold text-[#171B26]">
                   {course.title}
                 </h2>
 
-                <dl className="mt-5 space-y-4 border-t border-[#E2E8F0] pt-5 text-sm">
+                <dl className="mt-5 space-y-4 border-t border-[#DDE5F0] pt-5 text-sm">
                   <div className="flex items-start gap-3">
                     <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#526075]" aria-hidden="true" />
                     <div>
@@ -252,7 +252,7 @@ export default function CourseDetail() {
 
       {/* Related Courses */}
       {relatedCourses.length > 0 && (
-        <section className="bg-[#F6F8FA] py-14 sm:py-16">
+        <section className="bg-[#F4F7FB] py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-display text-2xl font-bold text-[#171B26]">
               More in {course.category}

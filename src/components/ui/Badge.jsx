@@ -1,10 +1,10 @@
 import { cn } from '../../utils/cn'
 
 const BADGE_STYLES = {
-  default: 'bg-[#EDF2F7] text-[#334155] border-[#E2E8F0]',
-  brand: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]',
-  teal: 'bg-[#F0FDFA] text-[#0F766E] border-[#CCFBF1]',
-  navy: 'bg-[#0F213A] text-white border-[#0F213A]',
+  default: 'bg-[#E8EEF6] text-[#334155] border-[#D5E0EE]',
+  brand: 'bg-[#E0F2FE] text-[#0369A1] border-[#BAE6FD]',
+  teal: 'bg-[#CCFBF1] text-[#0F766E] border-[#99F6E4]',
+  navy: 'bg-[#0B1E36] text-white border-[#0B1E36]',
   amber: 'bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]',
 }
 

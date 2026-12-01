@@ -13,7 +13,7 @@ export function Footer() {
   )
 
   return (
-    <footer className="border-t border-[#1E3354] bg-[#0F213A] text-slate-300">
+    <footer className="border-t border-[#183153] bg-[#0B1E36] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Summary */}
@@ -129,7 +129,7 @@ export function Footer() {
                 </p>
                 <Link
                   to="/contact"
-                  className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1E40AF]"
+                  className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#0369A1] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#075985]"
                 >
                   Submit Enquiry
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
