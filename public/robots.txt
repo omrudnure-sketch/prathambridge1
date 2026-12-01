@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update the Sitemap URL once your production domain is finalized.
+Sitemap: /sitemap.xml
