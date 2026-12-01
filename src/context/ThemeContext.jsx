@@ -4,7 +4,7 @@ import { useReducedMotion } from 'framer-motion'
 import { ThemeContext } from '../hooks/useTheme'
 
 const STORAGE_KEY = 'prathambridge-theme'
-const ANIMATION_MS = 1500
+const ANIMATION_MS = 1000
 
 function applyDocumentTheme(nextTheme) {
   const isDark = nextTheme === 'dark'
@@ -59,23 +59,23 @@ export function ThemeProvider({ children }) {
 
     const enterTimer = setTimeout(() => {
       setOverlay((prev) => (prev ? { ...prev, entered: true } : null))
-    }, 20)
+    }, 15)
 
     const startTimer = setTimeout(() => {
       setOverlay((prev) =>
         prev ? { ...prev, previewDark: nextTheme === 'dark' } : null
       )
-    }, 80)
+    }, 40)
 
     const applyTimer = setTimeout(() => {
       setTheme(nextTheme)
       window.localStorage.setItem(STORAGE_KEY, nextTheme)
       setOverlay((prev) => (prev ? { ...prev, fading: true } : null))
-    }, ANIMATION_MS + 80)
+    }, ANIMATION_MS + 40)
 
     const cleanupTimer = setTimeout(() => {
       setOverlay(null)
-    }, ANIMATION_MS + 480)
+    }, ANIMATION_MS + 300)
 
     timersRef.current = [enterTimer, startTimer, applyTimer, cleanupTimer]
   }, [overlay, theme, prefersReducedMotion, clearTimers])

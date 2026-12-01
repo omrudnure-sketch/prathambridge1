@@ -143,7 +143,7 @@ html.dark .bg-hero-wash {
 }
 
 /* --------------------------------------------------
-   Full-Page 1.5s Sun-to-Moon Theme Transition
+   Full-Page 1s Sun-to-Moon Theme Transition
    -------------------------------------------------- */
 .dm-02-fullscreen {
   position: fixed;
@@ -155,7 +155,7 @@ html.dark .bg-hero-wash {
   height: 100%;
   z-index: 9999;
   opacity: 0;
-  transition: opacity 0.16s ease-out;
+  transition: opacity 0.12s ease-out;
   overflow: hidden;
 }
 
@@ -166,7 +166,7 @@ html.dark .bg-hero-wash {
 .dm-02-fullscreen.is-fading {
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.38s ease-out;
+  transition: opacity 0.25s ease-out;
 }
 
 .dm-02,
@@ -177,7 +177,7 @@ html.dark .bg-hero-wash {
 }
 
 .dm-02 {
-  --dur: 1.5s;
+  --dur: 1s;
   --sky-from: #7dd3fc;
   --sky-mid: #bae6fd;
   --sky-to: #fef08a;
