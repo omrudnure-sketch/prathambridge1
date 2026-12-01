@@ -45,6 +45,7 @@ export default function Home() {
 
   const [activeStage, setActiveStage] = useState(0)
   const [carouselTab, setCarouselTab] = useState('Featured Tracks')
+  const [hoveredTab, setHoveredTab] = useState(null)
   const heroRef = useRef(null)
   const { scrollYProgress: heroScroll } = useScroll({
     target: heroRef,
@@ -206,36 +207,39 @@ export default function Home() {
             </Reveal>
           </div>
 
-          {/* Interactive carousel track filter pills */}
+          {/* Interactive glassmorphism carousel track filter pills */}
           <div
             role="tablist"
             aria-label="Filter home course carousel"
-            className="mt-7 flex flex-wrap gap-2"
+            onMouseLeave={() => setHoveredTab(null)}
+            className="glass-pill-track mt-7 inline-flex flex-wrap gap-1 rounded-full p-1.5"
           >
             {CAROUSEL_FILTERS.map((tab) => {
               const active = carouselTab === tab
+              const hasGlassPill = (hoveredTab || carouselTab) === tab
               return (
                 <button
                   key={tab}
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  onMouseEnter={() => setHoveredTab(tab)}
                   onClick={() => setCarouselTab(tab)}
                   className={cn(
-                    'relative rounded-full border px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:text-sm',
-                    active
-                      ? 'border-[var(--pb-brand)] text-white'
-                      : 'border-[var(--pb-border)] bg-[var(--pb-card)] text-[var(--pb-muted)] hover:border-[#94B3D8] hover:text-[var(--pb-ink)]'
+                    'relative z-10 rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:text-sm',
+                    active || hoveredTab === tab
+                      ? 'text-[var(--pb-brand-text)]'
+                      : 'text-[var(--pb-muted)] hover:text-[var(--pb-ink)]'
                   )}
                 >
-                  {active && (
+                  {hasGlassPill && (
                     <motion.span
                       layoutId="home-carousel-tab"
-                      transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 -z-0 rounded-full bg-[var(--pb-brand)]"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.78 }}
+                      className="glass-pill-capsule absolute inset-0 -z-10 rounded-full"
                     />
                   )}
-                  <span className="relative z-10">{tab}</span>
+                  <span>{tab}</span>
                 </button>
               )
             })}

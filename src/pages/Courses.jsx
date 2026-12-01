@@ -27,6 +27,7 @@ export default function Courses() {
     : 'All Programs'
 
   const [selectedCategory, setSelectedCategory] = useState(validCategory)
+  const [hoveredCategory, setHoveredCategory] = useState(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [viewMode, setViewMode] = useState('grid')
 
@@ -77,36 +78,39 @@ export default function Courses() {
       <section className="border-b border-[var(--pb-border)] bg-[var(--pb-canvas)] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            {/* Category pills */}
+            {/* Glassmorphism cursor-tracking category pills */}
             <div
               role="tablist"
               aria-label="Filter courses by category"
-              className="flex flex-wrap gap-2"
+              onMouseLeave={() => setHoveredCategory(null)}
+              className="glass-pill-track inline-flex flex-wrap gap-1 rounded-full p-1.5"
             >
               {COURSE_CATEGORIES.map((category) => {
                 const active = selectedCategory === category
+                const hasGlassPill = (hoveredCategory || selectedCategory) === category
                 return (
                   <button
                     key={category}
                     type="button"
                     role="tab"
                     aria-selected={active}
+                    onMouseEnter={() => setHoveredCategory(category)}
                     onClick={() => handleCategoryChange(category)}
                     className={cn(
-                      'relative rounded-full border px-4 py-2 text-xs font-medium transition-colors cursor-pointer sm:text-sm',
-                      active
-                        ? 'border-[var(--pb-brand)] text-white'
-                        : 'border-[var(--pb-border)] bg-[var(--pb-surface)] text-[var(--pb-muted)] hover:border-[#94B3D8] hover:bg-[var(--pb-card)]'
+                      'relative z-10 rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:text-sm',
+                      active || hoveredCategory === category
+                        ? 'text-[var(--pb-brand-text)]'
+                        : 'text-[var(--pb-muted)] hover:text-[var(--pb-ink)]'
                     )}
                   >
-                    {active && (
+                    {hasGlassPill && (
                       <motion.span
                         layoutId="course-category-pill"
-                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                        className="absolute inset-0 -z-0 rounded-full bg-[var(--pb-brand)]"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.78 }}
+                        className="glass-pill-capsule absolute inset-0 -z-10 rounded-full"
                       />
                     )}
-                    <span className="relative z-10">{category}</span>
+                    <span>{category}</span>
                   </button>
                 )
               })}

@@ -1,17 +1,37 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowRight, Menu, X } from 'lucide-react'
+import {
+  ArrowRight,
+  BookOpen,
+  BriefcaseBusiness,
+  Home as HomeIcon,
+  Info,
+  Mail,
+  Menu,
+  X,
+} from 'lucide-react'
 import { SITE_CONTENT } from '../../data/siteContent'
 import { cn } from '../../utils/cn'
 import { BrandLogo } from './BrandLogo'
 import { Button } from '../ui/Button'
 import { ThemeToggleButton } from '../ui/ThemeToggleButton'
 
+const NAV_ICONS = {
+  '/': HomeIcon,
+  '/about': Info,
+  '/courses': BookOpen,
+  '/placements': BriefcaseBusiness,
+  '/contact': Mail,
+}
+
 export function Navbar() {
   const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [openForPath, setOpenForPath] = useState(null)
+  const [hoveredPath, setHoveredPath] = useState(null)
+  const [pointerPos, setPointerPos] = useState({ x: 0, y: 0, active: false })
+
   const mobileOpen = openForPath === pathname
 
   useEffect(() => {
@@ -37,6 +57,23 @@ export function Navbar() {
     return pathname === itemPath || pathname.startsWith(`${itemPath}/`)
   }
 
+  const activeNavItem = SITE_CONTENT.navigation.find((item) => isRouteActive(item.path))
+  const pillTargetPath = hoveredPath || activeNavItem?.path || null
+
+  const handleNavMouseMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect()
+    setPointerPos({
+      x: event.clientX - rect.left,
+      y: event.clientY - rect.top,
+      active: true,
+    })
+  }
+
+  const handleNavMouseLeave = () => {
+    setHoveredPath(null)
+    setPointerPos((prev) => ({ ...prev, active: false }))
+  }
+
   return (
     <header
       style={{ backgroundColor: 'var(--pb-nav-glass)' }}
@@ -56,29 +93,91 @@ export function Navbar() {
           <BrandLogo />
         </Link>
 
-        {/* Segmented pill navigation on desktop */}
+        {/* Cursor-tracking Glassmorphism Pill Navigation on Desktop */}
         <nav
           aria-label="Main navigation"
-          style={{ backgroundColor: 'var(--pb-nav-pill-bg)' }}
-          className="hidden items-center gap-1 rounded-full border border-[var(--pb-border)] p-1 md:flex"
+          onMouseMove={handleNavMouseMove}
+          onMouseLeave={handleNavMouseLeave}
+          className="glass-pill-track relative hidden items-center gap-1 overflow-hidden rounded-full p-1.5 lg:flex"
         >
+          {/* Cursor-following glass refraction highlight */}
+          <span
+            aria-hidden="true"
+            style={{
+              opacity: pointerPos.active ? 1 : 0,
+              background: `radial-gradient(120px circle at ${pointerPos.x}px ${pointerPos.y}px, rgba(96, 165, 250, 0.22), transparent 72%)`,
+            }}
+            className="pointer-events-none absolute inset-0 transition-opacity duration-200"
+          />
+
           {SITE_CONTENT.navigation.map((item) => {
+            const Icon = NAV_ICONS[item.path] || HomeIcon
             const active = isRouteActive(item.path)
+            const hasGlassPill = pillTargetPath === item.path
+            const isHighlighted = active || hoveredPath === item.path
+
             return (
               <Link
                 key={item.path}
                 to={item.path}
                 aria-current={active ? 'page' : undefined}
+                onMouseEnter={() => setHoveredPath(item.path)}
+                onFocus={() => setHoveredPath(item.path)}
+                onBlur={() => setHoveredPath(null)}
                 className={cn(
-                  'relative rounded-full px-4 py-1.5 text-sm font-medium transition-colors',
-                  active ? 'text-[var(--pb-brand-text)]' : 'text-[var(--pb-muted)] hover:text-[var(--pb-ink)]'
+                  'group relative z-10 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-medium transition-colors duration-200',
+                  isHighlighted
+                    ? 'text-[var(--pb-brand-text)]'
+                    : 'text-[var(--pb-muted)] hover:text-[var(--pb-ink)]'
                 )}
               >
-                {active && (
+                {hasGlassPill && (
                   <motion.span
-                    layoutId="nav-active-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-full border border-[var(--pb-border)] bg-[var(--pb-card)] shadow-2xs"
+                    layoutId="nav-glass-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.78 }}
+                    className="glass-pill-capsule absolute inset-0 -z-10 rounded-full"
+                  />
+                )}
+                <Icon
+                  className={cn(
+                    'h-4 w-4 shrink-0 transition-transform duration-200 group-hover:scale-110',
+                    isHighlighted ? 'text-[var(--pb-brand-text)]' : 'opacity-75'
+                  )}
+                  aria-hidden="true"
+                />
+                <span>{item.label}</span>
+              </Link>
+            )
+          })}
+        </nav>
+
+        {/* Tablet fallback compact glass pill */}
+        <nav
+          aria-label="Tablet navigation"
+          onMouseLeave={() => setHoveredPath(null)}
+          className="glass-pill-track relative hidden items-center gap-0.5 rounded-full p-1 md:flex lg:hidden"
+        >
+          {SITE_CONTENT.navigation.map((item) => {
+            const active = isRouteActive(item.path)
+            const hasGlassPill = pillTargetPath === item.path
+            return (
+              <Link
+                key={item.path}
+                to={item.path}
+                aria-current={active ? 'page' : undefined}
+                onMouseEnter={() => setHoveredPath(item.path)}
+                className={cn(
+                  'relative z-10 rounded-full px-3 py-1.5 text-xs font-medium transition-colors',
+                  active || hoveredPath === item.path
+                    ? 'text-[var(--pb-brand-text)]'
+                    : 'text-[var(--pb-muted)]'
+                )}
+              >
+                {hasGlassPill && (
+                  <motion.span
+                    layoutId="nav-glass-pill-tablet"
+                    transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                    className="glass-pill-capsule absolute inset-0 -z-10 rounded-full"
                   />
                 )}
                 {item.label}
@@ -124,6 +223,7 @@ export function Navbar() {
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1 px-4 py-4">
               {SITE_CONTENT.navigation.map((item, idx) => {
+                const Icon = NAV_ICONS[item.path] || HomeIcon
                 const active = isRouteActive(item.path)
                 return (
                   <motion.div
@@ -136,13 +236,14 @@ export function Navbar() {
                       to={item.path}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'block rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors',
+                        'flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors',
                         active
                           ? 'bg-[var(--pb-brand-tint)] text-[var(--pb-brand-text)]'
                           : 'text-[var(--pb-muted)] hover:bg-[var(--pb-surface)] hover:text-[var(--pb-ink)]'
                       )}
                     >
-                      {item.label}
+                      <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>{item.label}</span>
                     </Link>
                   </motion.div>
                 )
