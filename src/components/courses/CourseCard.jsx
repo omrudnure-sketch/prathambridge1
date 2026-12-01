@@ -10,6 +10,7 @@ export function CourseCard({ course, showApplyButton = true }) {
 
   return (
     <motion.article
+      data-course-card
       whileHover={{ y: -6 }}
       transition={{ type: 'spring', stiffness: 360, damping: 26 }}
       className={cn(
