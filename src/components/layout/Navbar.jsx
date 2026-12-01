@@ -113,22 +113,28 @@ export function Navbar() {
             className="overflow-hidden border-t border-[#E2E8F0] bg-white md:hidden"
           >
             <nav aria-label="Mobile navigation" className="flex flex-col gap-1 px-4 py-4">
-              {SITE_CONTENT.navigation.map((item) => {
+              {SITE_CONTENT.navigation.map((item, idx) => {
                 const active = isRouteActive(item.path)
                 return (
-                  <Link
+                  <motion.div
                     key={item.path}
-                    to={item.path}
-                    aria-current={active ? 'page' : undefined}
-                    className={cn(
-                      'rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors',
-                      active
-                        ? 'bg-[#EFF6FF] text-[#1D4ED8]'
-                        : 'text-[#334155] hover:bg-[#F6F8FA] hover:text-[#171B26]'
-                    )}
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.18, delay: idx * 0.03 }}
                   >
-                    {item.label}
-                  </Link>
+                    <Link
+                      to={item.path}
+                      aria-current={active ? 'page' : undefined}
+                      className={cn(
+                        'block rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors',
+                        active
+                          ? 'bg-[#EFF6FF] text-[#1D4ED8]'
+                          : 'text-[#334155] hover:bg-[#F6F8FA] hover:text-[#171B26]'
+                      )}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.div>
                 )
               })}
               <div className="mt-3 border-t border-[#E2E8F0] pt-3">

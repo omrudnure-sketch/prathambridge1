@@ -103,8 +103,12 @@ export default function Placements() {
 
           <div className="mt-10 space-y-4">
             {preparationProcess.map((stage, idx) => (
-              <Reveal key={stage.step} delay={idx * 0.04}>
-                <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-6 md:grid-cols-12 md:items-center">
+              <Reveal key={stage.step} delay={idx * 0.05}>
+                <motion.div
+                  whileHover={{ x: 4 }}
+                  transition={{ duration: 0.18 }}
+                  className="grid grid-cols-1 gap-4 rounded-2xl border border-[#E2E8F0] bg-white p-6 transition-colors hover:border-[#93C5FD] md:grid-cols-12 md:items-center"
+                >
                   <div className="flex items-center gap-4 md:col-span-4">
                     <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0F213A] font-mono text-sm font-semibold text-white">
                       {stage.step}
@@ -114,7 +118,7 @@ export default function Placements() {
                   <p className="text-sm leading-relaxed text-[#526075] md:col-span-8 md:text-base">
                     {stage.description}
                   </p>
-                </div>
+                </motion.div>
               </Reveal>
             ))}
           </div>

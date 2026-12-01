@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button } from '../ui/Button'
 import { cn } from '../../utils/cn'
@@ -6,15 +7,21 @@ import { cn } from '../../utils/cn'
 export function CourseCard({ course, showApplyButton = true }) {
   return (
     <motion.article
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.2, ease: 'easeOut' }}
+      whileHover={{ y: -6 }}
+      transition={{ type: 'spring', stiffness: 360, damping: 26 }}
       className={cn(
-        'group flex h-full flex-col rounded-2xl border bg-white p-5 transition-all duration-200',
+        'group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-white p-5 transition-all duration-200',
         course.featured
-          ? 'border-[#FDBA74] shadow-[0_6px_22px_-12px_rgba(234,88,12,0.16)] hover:border-[#F97316] hover:shadow-[0_14px_30px_-12px_rgba(234,88,12,0.22)]'
-          : 'border-[#E2E8F0] shadow-[0_4px_16px_-10px_rgba(15,33,58,0.08)] hover:border-[#93C5FD] hover:shadow-[0_14px_30px_-12px_rgba(15,33,58,0.14)]'
+          ? 'border-[#93C5FD] shadow-[0_8px_24px_-12px_rgba(29,78,216,0.18)] hover:border-[#1D4ED8] hover:shadow-[0_18px_36px_-14px_rgba(29,78,216,0.28)]'
+          : 'border-[#E2E8F0] shadow-[0_4px_16px_-10px_rgba(15,33,58,0.08)] hover:border-[#60A5FA] hover:shadow-[0_16px_34px_-12px_rgba(29,78,216,0.20)]'
       )}
     >
+      {/* Top hover sweep accent bar */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-0 left-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#1D4ED8] to-[#0D9488] transition-transform duration-300 ease-out group-hover:scale-x-100"
+      />
+
       {/* Top 16:9 Language / Course Visual */}
       <Link
         to={`/courses/${course.slug}`}
@@ -28,14 +35,14 @@ export function CourseCard({ course, showApplyButton = true }) {
             width={640}
             height={360}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
           />
         </div>
       </Link>
 
       {/* Centered Title & Concise Course Details */}
       <div className="mt-5 flex flex-1 flex-col items-center px-1 text-center">
-        <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#667085]">
+        <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#1D4ED8]">
           {course.category}
         </span>
 
@@ -50,14 +57,14 @@ export function CourseCard({ course, showApplyButton = true }) {
         </p>
       </div>
 
-      {/* Centered Side-by-Side Buttons: Enroll Now & Explore Now */}
+      {/* Centered Side-by-Side Buttons: Enroll Now (Cobalt Blue) & Explore Now (Deep Navy) */}
       <div className="mt-6 flex items-center justify-center gap-3">
         {showApplyButton && (
           <Button
             to={`/contact?course=${encodeURIComponent(course.title)}`}
             variant="primary"
             size="sm"
-            className="flex-1 bg-[#C2410C] border-[#C2410C] text-white hover:bg-[#9A3412] hover:border-[#9A3412]"
+            className="flex-1"
           >
             Enroll Now
           </Button>
@@ -67,9 +74,10 @@ export function CourseCard({ course, showApplyButton = true }) {
           to={`/courses/${course.slug}`}
           variant="navy"
           size="sm"
-          className="flex-1"
+          className="flex-1 group/btn"
         >
-          Explore Now
+          <span>Explore Now</span>
+          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5" />
         </Button>
       </div>
     </motion.article>

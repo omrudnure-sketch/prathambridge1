@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { Search, X } from 'lucide-react'
 import { COURSE_CATEGORIES, COURSES } from '../data/courses'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
@@ -65,7 +65,8 @@ export default function Courses() {
             </h1>
             <p className="mt-3.5 max-w-2xl text-base leading-relaxed text-[#526075] sm:text-lg">
               Select a domain or search by technology to inspect module outlines, core tools, and
-              project pathways. Click <strong>Apply Now</strong> on any course to pre-fill your enquiry.
+              project pathways. Click <strong>Enroll Now</strong> on any course to pre-fill your
+              enquiry.
             </p>
           </Reveal>
         </div>
@@ -94,7 +95,7 @@ export default function Courses() {
                       'relative rounded-full border px-4 py-2 text-xs font-medium transition-colors cursor-pointer sm:text-sm',
                       active
                         ? 'border-[#1D4ED8] text-white'
-                        : 'border-[#E2E8F0] bg-[#F6F8FA] text-[#334155] hover:border-[#CBD5E1] hover:bg-white'
+                        : 'border-[#E2E8F0] bg-[#F6F8FA] text-[#334155] hover:border-[#93C5FD] hover:bg-white'
                     )}
                   >
                     {active && (
@@ -147,15 +148,37 @@ export default function Courses() {
             </span>
           </div>
 
-          {/* Courses Grid */}
+          {/* Animated Courses Grid */}
           {filteredCourses.length > 0 ? (
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {filteredCourses.map((course) => (
-                <CourseCard key={course.slug} course={course} />
-              ))}
-            </div>
+            <motion.div
+              layout
+              className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
+            >
+              <AnimatePresence mode="popLayout">
+                {filteredCourses.map((course, idx) => (
+                  <motion.div
+                    key={course.slug}
+                    layout
+                    initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    transition={{
+                      duration: 0.25,
+                      delay: Math.min(idx * 0.025, 0.2),
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    <CourseCard course={course} />
+                  </motion.div>
+                ))}
+              </AnimatePresence>
+            </motion.div>
           ) : (
-            <div className="mt-10 rounded-2xl border border-dashed border-[#CBD5E1] bg-[#FAFBFD] p-12 text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mt-10 rounded-2xl border border-dashed border-[#CBD5E1] bg-[#FAFBFD] p-12 text-center"
+            >
               <h2 className="font-display text-lg font-bold text-[#171B26]">
                 No matching courses found
               </h2>
@@ -172,7 +195,7 @@ export default function Courses() {
               >
                 Reset Filters
               </button>
-            </div>
+            </motion.div>
           )}
         </div>
       </section>

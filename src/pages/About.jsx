@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion'
 import { CheckCircle2, Info, Users } from 'lucide-react'
 import { SITE_CONTENT } from '../data/siteContent'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
@@ -197,7 +198,11 @@ export default function About() {
           <StaggerGroup className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {about.methodology.map((item) => (
               <StaggerItem key={item.step}>
-                <div className="h-full rounded-2xl border border-[#E2E8F0] bg-[#FAFBFD] p-6">
+                <motion.div
+                  whileHover={{ y: -4 }}
+                  transition={{ type: 'spring', stiffness: 360, damping: 26 }}
+                  className="h-full rounded-2xl border border-[#E2E8F0] bg-[#FAFBFD] p-6 transition-colors hover:border-[#93C5FD] hover:bg-white"
+                >
                   <span className="inline-flex rounded-md bg-[#EFF6FF] px-2.5 py-1 font-mono text-xs font-semibold text-[#1D4ED8]">
                     Phase {item.step}
                   </span>
@@ -205,7 +210,7 @@ export default function About() {
                     {item.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#526075]">{item.detail}</p>
-                </div>
+                </motion.div>
               </StaggerItem>
             ))}
           </StaggerGroup>
