@@ -38,8 +38,8 @@ export default function About() {
       {/* Company Intro & Startup Story */}
       <section className="border-b border-[#E2E8F0] bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <Reveal className="lg:col-span-5">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <Reveal className="lg:col-span-6">
               <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#1D4ED8]">
                 Company Story &amp; Context
               </p>
@@ -52,12 +52,26 @@ export default function About() {
                   <span>{about.story.badge}</span>
                 </div>
               )}
+              <div className="mt-5 space-y-4 text-base leading-relaxed text-[#334155]">
+                {about.story.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
             </Reveal>
 
-            <Reveal delay={0.08} className="space-y-4 text-base leading-relaxed text-[#334155] lg:col-span-7">
-              {about.story.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
+            <Reveal delay={0.08} className="lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl border border-[#DCE4EE] bg-[#F8FAFC] shadow-[0_16px_40px_-20px_rgba(15,33,58,0.14)]">
+                <div className="aspect-[4/3] w-full">
+                  <img
+                    src="/images/hero-editorial.jpg"
+                    alt="Students collaborating on software architecture bridging campus learning and industry teams"
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              </div>
             </Reveal>
           </div>
         </div>

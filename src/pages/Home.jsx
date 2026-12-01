@@ -56,10 +56,10 @@ export default function Home() {
           className="bg-engineering-grid-soft pointer-events-none absolute inset-0"
         />
 
-        <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            {/* Hero copy */}
-            <div className="lg:col-span-6">
+        <div className="relative mx-auto max-w-7xl px-4 pt-12 pb-14 sm:px-6 sm:pt-16 sm:pb-18 lg:px-8 lg:pt-18 lg:pb-20">
+          {/* Top Editorial Split Row */}
+          <div className="grid grid-cols-1 items-end gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-7">
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -80,31 +80,33 @@ export default function Home() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.52, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-5 font-display text-3xl font-extrabold tracking-tight text-[#171B26] sm:text-4xl lg:text-[2.85rem] lg:leading-[1.12]"
+                className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#171B26] sm:text-4xl lg:text-[3rem] lg:leading-[1.1]"
               >
                 {SITE_CONTENT.hero.headline}
               </motion.h1>
+            </div>
 
+            <div className="lg:col-span-5">
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-5 max-w-xl text-base leading-relaxed text-[#526075] sm:text-lg"
+                transition={{ duration: 0.5, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                className="text-base leading-relaxed text-[#526075]"
               >
                 {SITE_CONTENT.hero.subheadline}
               </motion.p>
 
               <motion.div
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.48, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-8 flex flex-wrap items-center gap-3.5"
+                transition={{ duration: 0.48, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-5 flex flex-wrap items-center gap-3"
               >
-                <Button to={SITE_CONTENT.hero.primaryCta.to} variant="primary" size="lg" className="group">
+                <Button to={SITE_CONTENT.hero.primaryCta.to} variant="primary" size="md" className="group">
                   {SITE_CONTENT.hero.primaryCta.label}
                   <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                 </Button>
-                <Button to={SITE_CONTENT.hero.secondaryCta.to} variant="secondary" size="lg">
+                <Button to={SITE_CONTENT.hero.secondaryCta.to} variant="secondary" size="md">
                   {SITE_CONTENT.hero.secondaryCta.label}
                 </Button>
               </motion.div>
@@ -112,22 +114,22 @@ export default function Home() {
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.45, delay: 0.3 }}
-                className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-[#E2E8F0] pt-6"
+                transition={{ duration: 0.45, delay: 0.28 }}
+                className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2"
               >
                 {SITE_CONTENT.hero.corePillars.map((pillar) => (
-                  <span key={pillar} className="inline-flex items-center gap-2 text-sm font-medium text-[#334155]">
+                  <span key={pillar} className="inline-flex items-center gap-1.5 text-xs font-medium text-[#334155] sm:text-sm">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
                     <span>{pillar}</span>
                   </span>
                 ))}
               </motion.div>
             </div>
+          </div>
 
-            {/* Clean editorial visual */}
-            <div className="lg:col-span-6">
-              <HeroBridgeVisual />
-            </div>
+          {/* Full-width Panoramic Student Banner */}
+          <div className="mt-8 sm:mt-10">
+            <HeroBridgeVisual />
           </div>
         </div>
       </section>
