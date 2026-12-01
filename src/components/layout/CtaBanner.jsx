@@ -1,4 +1,4 @@
-﻿import { ArrowRight } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 import { SITE_CONTENT } from '../../data/siteContent'
 import { Button } from '../ui/Button'
 import { Reveal } from '../ui/Reveal'

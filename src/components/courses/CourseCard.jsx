@@ -1,4 +1,4 @@
-﻿import { motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button } from '../ui/Button'
@@ -65,7 +65,7 @@ export function CourseCard({ course, showApplyButton = true }) {
             to={`/contact?course=${encodeURIComponent(course.title)}`}
             variant="primary"
             size="sm"
-            className="flex-1"
+            className="flex-1 rounded-full"
           >
             Enroll Now
           </Button>
@@ -73,9 +73,9 @@ export function CourseCard({ course, showApplyButton = true }) {
 
         <Button
           to={`/courses/${course.slug}`}
-          variant="navy"
+          variant="secondary"
           size="sm"
-          className="flex-1 group/btn"
+          className="flex-1 rounded-full group/btn"
         >
           <span>Explore Now</span>
           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5" />

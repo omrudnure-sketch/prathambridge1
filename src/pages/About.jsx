@@ -1,4 +1,4 @@
-﻿import { motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { CheckCircle2, Info, Users } from 'lucide-react'
 import { SITE_CONTENT } from '../data/siteContent'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'

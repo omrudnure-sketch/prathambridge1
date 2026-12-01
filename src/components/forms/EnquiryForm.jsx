@@ -1,4 +1,4 @@
-﻿import { useId, useState } from 'react'
+import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AlertCircle, CheckCircle2, Loader2, Send } from 'lucide-react'
 import { getCourseCategoriesSummary } from '../../data/courses'

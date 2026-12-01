@@ -1,4 +1,4 @@
-﻿import { useDocumentMeta } from '../hooks/useDocumentMeta'
+import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { PageTransition } from '../components/ui/PageTransition'
 import { NotFoundView } from '../components/ui/NotFoundView'
 

@@ -24,90 +24,241 @@ export const SITE_CONTENT = {
   ],
 
   hero: {
-    eyebrow: 'Campus to Industry Tech Training',
-    headline: 'From Campus Theory to Industry Skills.',
+    eyebrow: 'Get Started · Campus to Industry',
+    headlineLine1Start: 'Industry',
+    headlineLine1End: 'skills',
+    headlineLine2Start: 'for your',
+    headlineLine2End: 'Tech Career',
     subheadline:
-      'Practical courses, real-world projects, and interview prep built to make college students job-ready.',
-    primaryCta: { label: 'Explore Courses', to: '/courses' },
-    secondaryCta: { label: 'Apply Now', to: '/contact' },
-    corePillars: ['22 Tech Tracks', 'Hands-On Projects', 'Career Readiness'],
+      'PrathamBridge bridges classroom theory and real engineering through AI & ML, AI Agents, Software Development, Data Science, and Robotics.',
+    primaryCta: { label: 'Explore Programs', to: '/courses' },
+    secondaryCta: { label: 'Apply Now', to: '/#apply' },
+  },
+
+  platformShowcase: {
+    eyebrow: 'Learning Workspace',
+    title: 'Inside the PrathamBridge Engineering Flow',
+    tabs: [
+      {
+        id: 'ai-ml',
+        label: 'AI & ML',
+        metricLabel: 'Core Track Modules',
+        metricValue: '04 Phases',
+        focusLabel: 'Neural Modeling & Evaluation',
+        activeBuild: 'Supervised Learning & Model Validation Lab',
+        stack: ['Python', 'Pandas', 'Scikit-Learn', 'Deep Learning'],
+        points: [42, 58, 65, 79, 86, 94],
+      },
+      {
+        id: 'ai-agents',
+        label: 'AI Agents',
+        metricLabel: 'Automation Workflows',
+        metricValue: 'Tool Calling',
+        focusLabel: 'Agentic Pipelines & Orchestration',
+        activeBuild: 'Multi-Step Tool & Retrieval Agent Capstone',
+        stack: ['Prompt Systems', 'Tool Workflows', 'APIs', 'Automation'],
+        points: [38, 52, 68, 74, 88, 96],
+      },
+      {
+        id: 'software',
+        label: 'Software Dev',
+        metricLabel: 'Full-Stack Tracks',
+        metricValue: '06 Stacks',
+        focusLabel: 'APIs, Databases & Modern UI',
+        activeBuild: 'Java / MERN / Python Production Web Build',
+        stack: ['Java', 'React.js', 'Node.js', 'SQL / RDBMS'],
+        points: [45, 60, 72, 81, 90, 95],
+      },
+      {
+        id: 'data-science',
+        label: 'Data Science',
+        metricLabel: 'Analytical Fluency',
+        metricValue: 'SQL + Python',
+        focusLabel: 'Data Pipelines & Dashboards',
+        activeBuild: 'Exploratory Analysis & BI Storytelling Project',
+        stack: ['SQL', 'Python', 'Statistics', 'Visualization'],
+        points: [40, 55, 64, 77, 85, 92],
+      },
+      {
+        id: 'robotics',
+        label: 'Robotics',
+        metricLabel: 'Applied Automation',
+        metricValue: 'Embedded + AI',
+        focusLabel: 'Control Systems & Sensors',
+        activeBuild: 'Autonomous Control & Logic Simulation Lab',
+        stack: ['C Programming', 'Embedded Logic', 'Automation', 'Sensors'],
+        points: [36, 49, 63, 75, 84, 91],
+      },
+    ],
   },
 
   trustIntro: {
-    eyebrow: 'Why PrathamBridge',
-    title: 'Bridging Campus Learning & Industry Requirements.',
-    lead: 'Degrees teach theory. Industry hires for execution. We turn classroom foundations into production engineering confidence.',
+    eyebrow: 'About Us',
+    title: 'PrathamBridge is an engineering-first learning platform built for college students.',
+    subheadline: 'Designed for an AI-first tech world',
+    lead: 'We turn university theory into verifiable software, AI workflows, data systems, and career readiness.',
+    floatingPills: [
+      { label: 'Project-First Labs', detail: 'Real codebases' },
+      { label: 'AI & Core CS', detail: 'Industry aligned' },
+    ],
     highlights: [
       {
         label: 'Who It Helps',
-        text: 'College students and graduates stepping into tech careers.',
+        text: 'College students & fresh graduates stepping into engineering roles.',
       },
       {
         label: 'How You Learn',
-        text: 'Structured labs, real projects, and clean engineering workflows.',
+        text: 'Guided builds, real stacks, and practical debugging labs.',
       },
       {
         label: 'Career Focus',
-        text: 'Portfolio builds, DSA reasoning, and interview practice.',
+        text: 'Portfolio engineering, DSA drills, and mock interviews.',
+      },
+    ],
+  },
+
+  kineticMarquee: [
+    'AI & Machine Learning',
+    'AI Automation & AI Agents',
+    'Software Development',
+    'Data Science',
+    'Robotics & Automation',
+    'Career Readiness',
+  ],
+
+  impactShowcase: {
+    eyebrow: 'Program Structure Metrics',
+    slides: [
+      {
+        value: 22,
+        suffix: '',
+        label: 'Industry-Oriented Tracks',
+        caption: 'Structured programs spanning FullStack, Frontend, Mobile, Basic CS, AI, and Specialized stacks.',
+      },
+      {
+        value: 5,
+        suffix: '',
+        label: 'Core Skill Domains',
+        caption: 'Focused tracks uniting AI/ML, Software Engineering, Data Science, Mobile & Robotics foundations.',
+      },
+      {
+        value: 4,
+        suffix: '',
+        label: 'Guided Progression Stages',
+        caption: 'Learn → Build → Practice → Industry Ready methodology embedded across every cohort.',
+      },
+      {
+        value: 100,
+        suffix: '%',
+        label: 'Practical Project Focus',
+        caption: 'Every module pairs core concepts with applied coding exercises and capstone builds.',
+      },
+    ],
+  },
+
+  skillsShowcase: {
+    eyebrow: 'Skills & Technology',
+    title: 'Capabilities Employers Expect From Day One',
+    subtitle: 'Five core pillars spanning foundational computer science to emerging automation.',
+    domains: [
+      {
+        id: 'ai-ml',
+        tag: '01 · Intelligence',
+        title: 'Artificial Intelligence & ML',
+        description:
+          'Model training, feature engineering, evaluation metrics, and applied machine learning workflows.',
+        tools: ['Python', 'NumPy & Pandas', 'Scikit-Learn', 'Model Evaluation'],
+      },
+      {
+        id: 'ai-agents',
+        tag: '02 · Automation',
+        title: 'AI Automation & AI Agents',
+        description:
+          'Design automated multi-step reasoning pipelines, API tool-calling agents, and workflow orchestration.',
+        tools: ['Agent Workflows', 'APIs & Webhooks', 'Automation Logic', 'Evaluation'],
+      },
+      {
+        id: 'software',
+        tag: '03 · Engineering',
+        title: 'Software Development',
+        description:
+          'End-to-end FullStack, Frontend, Mobile, and core CS systems built with clean architecture.',
+        tools: ['Java / Python', 'MERN & MEAN', 'React & Flutter', 'DSA & RDBMS'],
+      },
+      {
+        id: 'data',
+        tag: '04 · Analytics',
+        title: 'Data Science & Analytics',
+        description:
+          'Transform raw datasets into statistical insights, SQL pipelines, and clear visual narratives.',
+        tools: ['Analytical SQL', 'Exploratory Data', 'Visualization', 'BI Dashboards'],
+      },
+      {
+        id: 'robotics',
+        tag: '05 · Systems',
+        title: 'Robotics & Automation',
+        description:
+          'Combine C programming, control logic, sensor integration, and automated hardware workflows.',
+        tools: ['C Programming', 'Control Logic', 'Automation Loops', 'System Design'],
       },
     ],
   },
 
   learningJourney: {
-    eyebrow: 'How It Works',
+    eyebrow: 'Methodology & Process',
     title: 'Learn → Build → Practice → Industry Ready',
-    subtitle: 'Four clear stages from core concepts to confident execution.',
+    subtitle: 'Four clear stages moving students from classroom theory to confident execution.',
     stages: [
       {
         step: '01',
         name: 'Learn',
         headline: 'Core Concepts First',
         description:
-          'Master language fundamentals and clean architecture without skipping the why.',
-        outcome: 'Strong technical fundamentals',
+          'Master computer science fundamentals, AI logic, and architecture without skipping the why.',
+        outcome: 'Strong mental models',
       },
       {
         step: '02',
         name: 'Build',
-        headline: 'Real Stack Projects',
+        headline: 'Practical Stack Projects',
         description:
-          'Apply each module immediately by building APIs, UIs, databases, and apps.',
-        outcome: 'Verified GitHub repositories',
+          'Apply every module immediately by building APIs, UIs, AI workflows, and real apps.',
+        outcome: 'Verified GitHub builds',
       },
       {
         step: '03',
         name: 'Practice',
         headline: 'DSA & Debugging Drills',
         description:
-          'Sharpen algorithmic thinking, SQL fluency, and problem solving under pressure.',
+          'Sharpen algorithmic thinking, SQL fluency, and problem solving under real constraints.',
         outcome: 'Technical assessment fluency',
       },
       {
         step: '04',
         name: 'Industry Ready',
-        headline: 'Portfolio & Interviews',
+        headline: 'Career & Interview Prep',
         description:
-          'Polish your capstone, resume, and project walkthroughs for real interviews.',
-        outcome: 'Job-ready engineering confidence',
+          'Refine capstones, technical resumes, and live project walkthroughs for engineering interviews.',
+        outcome: 'Job-ready confidence',
       },
     ],
   },
 
   whyChooseUs: {
-    eyebrow: 'Why Choose Us',
-    title: 'Built for Real Engineering Expectations',
+    eyebrow: 'Industry-Oriented Opportunities',
+    title: 'Built Around What Tech Teams Hire For',
     subtitle: 'Focused training built around practical output.',
     items: [
       {
         id: 'curriculum',
         title: 'Industry-Aligned Stacks',
-        description: 'Courses map directly to Java, MERN, Python, Data, Cloud & Core CS.',
+        description: 'Tracks span AI & ML, AI Agents, FullStack, Data Science, Mobile & Robotics.',
         tag: 'Relevance',
       },
       {
         id: 'projects',
         title: 'Project-First Learning',
-        description: 'Graduate with real builds and assignments—not just certificates.',
+        description: 'Graduate with verifiable builds and capstones—not just completion badges.',
         tag: 'Execution',
       },
       {
@@ -119,20 +270,20 @@ export const SITE_CONTENT = {
       {
         id: 'pathways',
         title: 'Clear Pathways',
-        description: 'Start from Basic CS & DSA or jump straight into FullStack & Specialized tracks.',
+        description: 'Start from Basic CS & DSA or step directly into specialized engineering tracks.',
         tag: 'Structure',
       },
       {
         id: 'career',
         title: 'Career Preparation',
-        description: 'Resume reviews, portfolio guidance, and mock interview practice.',
+        description: 'Portfolio guidance, resume clarity, and structured mock technical interviews.',
         tag: 'Readiness',
       },
     ],
   },
 
   placementPreview: {
-    eyebrow: 'Placement Support',
+    eyebrow: 'Career & Placement Support',
     title: 'Turn Technical Skill Into Interview Confidence',
     description:
       'Focused technical interview prep, portfolio coaching, and honest career guidance—with zero inflated claims.',
@@ -146,6 +297,9 @@ export const SITE_CONTENT = {
     ctaTo: '/placements',
   },
 
+  // Strictly non-fabricated: leave empty until verified student testimonials are supplied.
+  testimonials: [],
+
   about: {
     eyebrow: 'About PrathamBridge',
     title: 'Closing the Gap Between Campus & Industry.',
@@ -156,8 +310,8 @@ export const SITE_CONTENT = {
       heading: 'Our Story',
       badge: 'Story Placeholder — Pending Founder Narrative',
       paragraphs: [
-        '[Placeholder] PrathamBridge started with one clear insight: capable students learn degree theory but rarely get guided practice building real software systems.',
-        '[Placeholder] We unify CS fundamentals, modern development stacks, and career prep into clear, hands-on learning tracks.',
+        '[Placeholder] PrathamBridge started with one clear insight: capable students learn degree theory but rarely get guided practice building real software and AI systems.',
+        '[Placeholder] We unify CS fundamentals, modern development stacks, AI & automation, and career prep into clear, hands-on learning tracks.',
       ],
     },
     mission: {
@@ -196,7 +350,7 @@ export const SITE_CONTENT = {
         {
           dimension: 'Tech Stack',
           campus: 'Disconnected theory subjects',
-          industry: 'Connected UI, APIs, databases & deployment',
+          industry: 'Connected UI, APIs, databases, AI & deployment',
         },
         {
           dimension: 'Problem Solving',
@@ -211,26 +365,10 @@ export const SITE_CONTENT = {
       ],
     },
     methodology: [
-      {
-        step: '01',
-        title: 'Core Lectures',
-        detail: 'Clear sessions focused on practical foundations.',
-      },
-      {
-        step: '02',
-        title: 'Guided Labs',
-        detail: 'Hands-on coding tasks after every topic.',
-      },
-      {
-        step: '03',
-        title: 'Capstone Builds',
-        detail: 'End-to-end projects mirroring real workflows.',
-      },
-      {
-        step: '04',
-        title: 'Career Reviews',
-        detail: 'Project walkthroughs and mock interview Q&A.',
-      },
+      { step: '01', title: 'Core Lectures', detail: 'Clear sessions focused on practical foundations.' },
+      { step: '02', title: 'Guided Labs', detail: 'Hands-on coding tasks after every topic.' },
+      { step: '03', title: 'Capstone Builds', detail: 'End-to-end projects mirroring real workflows.' },
+      { step: '04', title: 'Career Reviews', detail: 'Project walkthroughs and mock interview Q&A.' },
     ],
     team: {
       showPlaceholderNote: true,
@@ -263,7 +401,7 @@ export const SITE_CONTENT = {
       { label: 'Frontend Development', path: '/courses?category=Frontend+Development' },
       { label: 'Mobile Application', path: '/courses?category=Mobile+Application' },
       { label: 'Basic Courses & DSA', path: '/courses?category=Basic+Courses' },
-      { label: 'Data Science, AI & DevOps', path: '/courses?category=Other+Specialized+Courses' },
+      { label: 'AI, Data Science & DevOps', path: '/courses?category=Other+Specialized+Courses' },
     ],
   },
 }

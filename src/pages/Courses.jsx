@@ -254,15 +254,15 @@ export default function Courses() {
                           to={`/contact?course=${encodeURIComponent(course.title)}`}
                           variant="primary"
                           size="sm"
-                          className="flex-1 sm:flex-initial"
+                          className="flex-1 rounded-full sm:flex-initial"
                         >
                           Enroll Now
                         </Button>
                         <Button
                           to={`/courses/${course.slug}`}
-                          variant="navy"
+                          variant="secondary"
                           size="sm"
-                          className="flex-1 sm:flex-initial"
+                          className="flex-1 rounded-full sm:flex-initial"
                         >
                           Explore Now
                           <ArrowRight className="h-3.5 w-3.5" />
