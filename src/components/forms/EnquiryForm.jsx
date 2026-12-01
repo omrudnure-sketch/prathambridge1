@@ -124,9 +124,9 @@ export function EnquiryForm({ preselectedCourse = '' }) {
       {status.type === 'success' && (
         <div
           role="status"
-          className="mt-6 flex items-start gap-3 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] p-4 text-sm text-[#065F46]"
+          className="mt-6 flex items-start gap-3 rounded-xl border border-[#A7F3D0] bg-[#ECFDF5] p-4 text-sm text-[#065F46] dark:border-emerald-500/35 dark:bg-emerald-950/45 dark:text-emerald-200"
         >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#059669]" aria-hidden="true" />
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#059669] dark:text-emerald-400" aria-hidden="true" />
           <div>
             <p className="font-semibold">Enquiry Submitted Successfully</p>
             <p className="mt-1 text-xs leading-relaxed sm:text-sm">{status.message}</p>
@@ -137,9 +137,9 @@ export function EnquiryForm({ preselectedCourse = '' }) {
       {status.type === 'error' && (
         <div
           role="alert"
-          className="mt-6 flex items-start gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#991B1B]"
+          className="mt-6 flex items-start gap-3 rounded-xl border border-[#FECACA] bg-[#FEF2F2] p-4 text-sm text-[#991B1B] dark:border-red-500/35 dark:bg-red-950/45 dark:text-red-200"
         >
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#DC2626]" aria-hidden="true" />
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#DC2626] dark:text-red-400" aria-hidden="true" />
           <div>
             <p className="font-semibold">Unable to Submit Enquiry</p>
             <p className="mt-1 text-xs leading-relaxed sm:text-sm">{status.message}</p>

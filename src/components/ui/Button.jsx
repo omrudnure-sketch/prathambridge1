@@ -1,4 +1,4 @@
-﻿import { motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { cn } from '../../utils/cn'
 
@@ -6,9 +6,9 @@ const VARIANTS = {
   primary:
     'bg-[var(--pb-brand)] text-white border border-[var(--pb-brand)] hover:bg-[var(--pb-brand-hover)] hover:border-[var(--pb-brand-hover)] shadow-xs',
   secondary:
-    'bg-[var(--pb-card)] text-[var(--pb-ink)] border border-[var(--pb-border-strong)] hover:border-[var(--pb-brand)] hover:bg-[var(--pb-brand-tint)]',
+    'bg-[var(--pb-card)] text-[var(--pb-ink)] border border-[var(--pb-border-strong)] hover:border-[var(--pb-brand-text)] hover:bg-[var(--pb-brand-tint)]',
   navy:
-    'bg-[#141A24] text-white border border-[#24324C] hover:bg-[#1F2937] shadow-xs',
+    'bg-[var(--pb-btn-dark-bg)] text-white border border-[var(--pb-btn-dark-border)] hover:bg-[var(--pb-btn-dark-hover)] shadow-xs',
   teal:
     'bg-[#0F766E] text-white border border-[#0F766E] hover:bg-[#115E59] shadow-xs',
   ghost:

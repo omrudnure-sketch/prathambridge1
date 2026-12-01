@@ -1,4 +1,4 @@
-﻿import { cn } from '../../utils/cn'
+import { cn } from '../../utils/cn'
 
 const BADGE_STYLES = {
   default: 'bg-[var(--pb-surface)] text-[var(--pb-muted)] border-[var(--pb-border)]',

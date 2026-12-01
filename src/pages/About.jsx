@@ -47,7 +47,7 @@ export default function About() {
                 {about.story.heading}
               </h2>
               {about.story.isPlaceholder && (
-                <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-3 py-1.5 text-xs font-medium text-[#92400E]">
+                <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-3 py-1.5 text-xs font-medium text-[#92400E] dark:border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-200">
                   <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{about.story.badge}</span>
                 </div>
@@ -99,7 +99,7 @@ export default function About() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="flex h-full flex-col justify-between rounded-2xl border border-[#27303F] bg-[#141A24] p-8 text-white sm:p-10">
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-[#27303F] bg-[#141A24] p-8 text-white dark:border-[#38BDF8]/25 dark:bg-gradient-to-br dark:from-[#0F172A] dark:to-[#0E2936] sm:p-10">
                 <div>
                   <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#5EEAD4]">
                     02 · {about.vision.label}
@@ -215,7 +215,8 @@ export default function About() {
                 <motion.div
                   whileHover={{ y: -4 }}
                   transition={{ type: 'spring', stiffness: 360, damping: 26 }}
-                  className="h-full rounded-2xl border border-[var(--pb-border)] bg-[#FFFFFF] p-6 transition-colors hover:border-[#94B3D8] hover:bg-[var(--pb-card)]"
+                  style={{ boxShadow: 'var(--pb-card-shadow)' }}
+                  className="h-full rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-6 transition-colors hover:border-[var(--pb-brand-border)]"
                 >
                   <span className="inline-flex rounded-md bg-[var(--pb-brand-tint)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--pb-brand-text)]">
                     Phase {item.step}

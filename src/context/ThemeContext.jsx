@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useReducedMotion } from 'framer-motion'
 import { ThemeContext } from '../hooks/useTheme'
 
@@ -10,7 +11,7 @@ function applyDocumentTheme(nextTheme) {
   document.documentElement.classList.toggle('dark', isDark)
   const metaTheme = document.querySelector('meta[name="theme-color"]')
   if (metaTheme) {
-    metaTheme.setAttribute('content', isDark ? '#090E1A' : '#F9F8F4')
+    metaTheme.setAttribute('content', isDark ? '#07090F' : '#F9F8F4')
   }
 }
 
@@ -56,7 +57,6 @@ export function ThemeProvider({ children }) {
       fading: false,
     })
 
-    // Fade in full-page sky smoothly, then trigger the 2s sun-to-moon transition
     const enterTimer = setTimeout(() => {
       setOverlay((prev) => (prev ? { ...prev, entered: true } : null))
     }, 20)
@@ -65,14 +65,13 @@ export function ThemeProvider({ children }) {
       setOverlay((prev) =>
         prev ? { ...prev, previewDark: nextTheme === 'dark' } : null
       )
-    }, 90)
+    }, 80)
 
-    // Switch site theme right as the 2s animation finishes, then fade out
     const applyTimer = setTimeout(() => {
       setTheme(nextTheme)
       window.localStorage.setItem(STORAGE_KEY, nextTheme)
       setOverlay((prev) => (prev ? { ...prev, fading: true } : null))
-    }, ANIMATION_MS + 90)
+    }, ANIMATION_MS + 80)
 
     const cleanupTimer = setTimeout(() => {
       setOverlay(null)
@@ -80,6 +79,73 @@ export function ThemeProvider({ children }) {
 
     timersRef.current = [enterTimer, startTimer, applyTimer, cleanupTimer]
   }, [overlay, theme, prefersReducedMotion, clearTimers])
+
+  const portalNode =
+    overlay && typeof document !== 'undefined'
+      ? createPortal(
+          <div
+            role="status"
+            aria-live="polite"
+            className={`dm-02-fullscreen ${overlay.entered ? 'is-entered' : ''} ${
+              overlay.fading ? 'is-fading' : ''
+            }`}
+          >
+            <div className={`dm-02 ${overlay.previewDark ? 'is-dark' : ''}`}>
+              <div className="dm-02__sky">
+                <div className="dm-02__stars">
+                  <div className="dm-02__star-dot" />
+                  <div className="dm-02__star-dot" />
+                  <div className="dm-02__star-dot" />
+                  <div className="dm-02__star-dot" />
+                  <div className="dm-02__star-dot" />
+                  <div className="dm-02__star-dot" />
+                  <div className="dm-02__star-dot" />
+                  <div className="dm-02__star-dot" />
+                  <div className="dm-02__star-dot" />
+                  <div className="dm-02__star-dot" />
+                </div>
+
+                <div className="dm-02__cloud dm-02__cloud--1" />
+                <div className="dm-02__cloud dm-02__cloud--2" />
+                <div className="dm-02__cloud dm-02__cloud--3" />
+
+                <div className="dm-02__body-wrap">
+                  <div className="dm-02__sun">
+                    <div className="dm-02__ray" />
+                    <div className="dm-02__ray" />
+                    <div className="dm-02__ray" />
+                    <div className="dm-02__ray" />
+                    <div className="dm-02__ray" />
+                    <div className="dm-02__ray" />
+                    <div className="dm-02__ray" />
+                    <div className="dm-02__ray" />
+                  </div>
+                  <div className="dm-02__moon">
+                    <div className="dm-02__crater" />
+                    <div className="dm-02__crater" />
+                    <div className="dm-02__crater" />
+                  </div>
+                </div>
+
+                <div className="dm-02__center-hud">
+                  <div className="dm-02__btn" aria-hidden="true">
+                    <span className="dm-02__btn-icon dm-02__btn-icon--sun">☀️</span>
+                    <span className="dm-02__btn-icon dm-02__btn-icon--moon">🌙</span>
+                  </div>
+                  <p className="dm-02__caption">
+                    {overlay.targetTheme === 'dark'
+                      ? 'Switching to Dark Mode...'
+                      : 'Switching to Light Mode...'}
+                  </p>
+                </div>
+
+                <div className="dm-02__horizon" />
+              </div>
+            </div>
+          </div>,
+          document.body
+        )
+      : null
 
   return (
     <ThemeContext.Provider
@@ -90,69 +156,7 @@ export function ThemeProvider({ children }) {
       }}
     >
       {children}
-
-      {overlay && (
-        <div
-          role="status"
-          aria-live="polite"
-          className={`dm-02-fullscreen ${overlay.entered ? 'is-entered' : ''} ${
-            overlay.fading ? 'is-fading' : ''
-          }`}
-        >
-          <div className={`dm-02 ${overlay.previewDark ? 'is-dark' : ''}`}>
-            <div className="dm-02__sky">
-              <div className="dm-02__stars">
-                <div className="dm-02__star-dot" />
-                <div className="dm-02__star-dot" />
-                <div className="dm-02__star-dot" />
-                <div className="dm-02__star-dot" />
-                <div className="dm-02__star-dot" />
-                <div className="dm-02__star-dot" />
-                <div className="dm-02__star-dot" />
-                <div className="dm-02__star-dot" />
-                <div className="dm-02__star-dot" />
-                <div className="dm-02__star-dot" />
-              </div>
-
-              <div className="dm-02__cloud dm-02__cloud--1" />
-              <div className="dm-02__cloud dm-02__cloud--2" />
-              <div className="dm-02__cloud dm-02__cloud--3" />
-
-              <div className="dm-02__body-wrap">
-                <div className="dm-02__sun">
-                  <div className="dm-02__ray" />
-                  <div className="dm-02__ray" />
-                  <div className="dm-02__ray" />
-                  <div className="dm-02__ray" />
-                  <div className="dm-02__ray" />
-                  <div className="dm-02__ray" />
-                  <div className="dm-02__ray" />
-                  <div className="dm-02__ray" />
-                </div>
-                <div className="dm-02__moon">
-                  <div className="dm-02__crater" />
-                  <div className="dm-02__crater" />
-                  <div className="dm-02__crater" />
-                </div>
-              </div>
-
-              <div className="dm-02__center-hud">
-                <div className="dm-02__btn" aria-hidden="true">
-                  <span className="dm-02__btn-icon dm-02__btn-icon--sun">☀️</span>
-                  <span className="dm-02__btn-icon dm-02__btn-icon--moon">🌙</span>
-                </div>
-                <p className="dm-02__caption">
-                  {overlay.targetTheme === 'dark'
-                    ? 'Switching to Dark Mode...'
-                    : 'Switching to Light Mode...'}
-                </p>
-              </div>
-
-              <div className="dm-02__horizon" />
-            </div>
-          </div>
-        </div>
-      )}
+      {portalNode}
     </ThemeContext.Provider>
   )
 }

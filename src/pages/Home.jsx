@@ -1,4 +1,4 @@
-﻿import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion'
 import {
   ArrowRight,
@@ -419,7 +419,10 @@ export default function Home() {
       <section className="border-b border-[var(--pb-border)] bg-[var(--pb-canvas)] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <div className="rounded-2xl border border-[var(--pb-border)] bg-gradient-to-br from-[var(--pb-canvas)] via-white to-[var(--pb-teal-tint)] p-6 sm:p-10 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10">
+            <div
+              style={{ boxShadow: 'var(--pb-card-shadow)' }}
+              className="rounded-2xl border border-[var(--pb-border)] bg-gradient-to-br from-[var(--pb-canvas)] via-[var(--pb-card)] to-[var(--pb-teal-tint)] p-6 sm:p-10 lg:grid lg:grid-cols-12 lg:items-center lg:gap-10"
+            >
               <div className="lg:col-span-7">
                 <SectionHeading
                   eyebrow={SITE_CONTENT.placementPreview.eyebrow}

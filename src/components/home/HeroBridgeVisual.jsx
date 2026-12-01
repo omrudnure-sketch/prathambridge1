@@ -1,4 +1,4 @@
-﻿import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 
 export function HeroBridgeVisual() {
   const mouseX = useMotionValue(0)

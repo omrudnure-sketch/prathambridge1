@@ -1,4 +1,4 @@
-﻿import { useTheme } from '../../hooks/useTheme'
+import { useTheme } from '../../hooks/useTheme'
 import { cn } from '../../utils/cn'
 
 export function BrandLogo({ dark = false, className }) {
