@@ -6,19 +6,13 @@ export const SITE_CONTENT = {
     copyrightYear: new Date().getFullYear(),
   },
 
-  // Sample contact info supplied temporarily until final client details are provided.
+  // Populate official contact details here when finalized.
   contact: {
-    isSample: true,
-    sampleNotice: 'Sample contact details shown while official details are finalized.',
-    email: 'admissions@prathambridge.example',
-    phone: '+91 98000 00000',
-    address: 'Sample Innovation Hub, Tech Corridor',
-    officeHours: 'Mon – Sat · 10:00 AM – 6:30 PM IST (Sample)',
-    socials: [
-      { label: 'LinkedIn', href: '#social-placeholder-linkedin', isPlaceholder: true },
-      { label: 'GitHub', href: '#social-placeholder-github', isPlaceholder: true },
-      { label: 'YouTube', href: '#social-placeholder-youtube', isPlaceholder: true },
-    ],
+    email: '',
+    phone: '',
+    address: '',
+    officeHours: '',
+    socials: [],
   },
 
   navigation: [

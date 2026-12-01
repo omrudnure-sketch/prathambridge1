@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { PageTransition } from '../components/ui/PageTransition'
 import { Badge } from '../components/ui/Badge'
@@ -66,13 +67,25 @@ export default function PrivacyPolicy() {
               4. Requesting Updates or Deletion
             </h2>
             <p className="mt-2">
-              To update or request deletion of your enquiry details, contact us at{' '}
-              <a
-                href={`mailto:${SITE_CONTENT.contact.email}`}
-                className="font-medium text-[#1D4ED8] underline"
-              >
-                {SITE_CONTENT.contact.email}
-              </a>
+              To update or request deletion of your enquiry details,{' '}
+              {SITE_CONTENT.contact.email ? (
+                <>
+                  contact us at{' '}
+                  <a
+                    href={`mailto:${SITE_CONTENT.contact.email}`}
+                    className="font-medium text-[#1D4ED8] underline"
+                  >
+                    {SITE_CONTENT.contact.email}
+                  </a>
+                </>
+              ) : (
+                <>
+                  submit a request via our{' '}
+                  <Link to="/contact" className="font-medium text-[#1D4ED8] underline">
+                    Contact page
+                  </Link>
+                </>
+              )}
               .
             </p>
           </div>

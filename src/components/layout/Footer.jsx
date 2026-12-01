@@ -1,10 +1,16 @@
 import { Link } from 'react-router-dom'
-import { Mail, MapPin, Phone, ExternalLink } from 'lucide-react'
+import { ArrowRight, ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
 import { SITE_CONTENT } from '../../data/siteContent'
 import { BrandLogo } from './BrandLogo'
 
 export function Footer() {
   const { brand, contact, footer } = SITE_CONTENT
+  const hasDirectContact = Boolean(
+    contact.email ||
+      contact.phone ||
+      contact.address ||
+      (contact.socials && contact.socials.length > 0)
+  )
 
   return (
     <footer className="border-t border-[#1E3354] bg-[#0F213A] text-slate-300">
@@ -18,11 +24,6 @@ export function Footer() {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
               {footer.companySummary}
             </p>
-            {contact.isSample && (
-              <p className="mt-4 inline-block rounded-md border border-slate-700 bg-slate-900/50 px-2.5 py-1 text-[11px] font-medium text-slate-300">
-                Sample brand mark &amp; contact details shown pending final confirmation
-              </p>
-            )}
           </div>
 
           {/* Quick Links */}
@@ -63,49 +64,78 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact & Social */}
+          {/* Contact or Enquiry Action */}
           <div className="lg:col-span-3">
-            <h3 className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-white">
-              Contact {contact.isSample ? '(Sample)' : ''}
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm">
-              <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#5EEAD4]" aria-hidden="true" />
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="break-all text-slate-300 transition-colors hover:text-white"
-                >
-                  {contact.email}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#5EEAD4]" aria-hidden="true" />
-                <a
-                  href={`tel:${contact.phone.replace(/\s+/g, '')}`}
-                  className="text-slate-300 transition-colors hover:text-white"
-                >
-                  {contact.phone}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#5EEAD4]" aria-hidden="true" />
-                <span className="text-slate-300">{contact.address}</span>
-              </li>
-            </ul>
+            {hasDirectContact ? (
+              <>
+                <h3 className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-white">
+                  Contact
+                </h3>
+                <ul className="mt-4 space-y-3 text-sm">
+                  {contact.email && (
+                    <li className="flex items-start gap-2.5">
+                      <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#5EEAD4]" aria-hidden="true" />
+                      <a
+                        href={`mailto:${contact.email}`}
+                        className="break-all text-slate-300 transition-colors hover:text-white"
+                      >
+                        {contact.email}
+                      </a>
+                    </li>
+                  )}
+                  {contact.phone && (
+                    <li className="flex items-start gap-2.5">
+                      <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#5EEAD4]" aria-hidden="true" />
+                      <a
+                        href={`tel:${contact.phone.replace(/\s+/g, '')}`}
+                        className="text-slate-300 transition-colors hover:text-white"
+                      >
+                        {contact.phone}
+                      </a>
+                    </li>
+                  )}
+                  {contact.address && (
+                    <li className="flex items-start gap-2.5">
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#5EEAD4]" aria-hidden="true" />
+                      <span className="text-slate-300">{contact.address}</span>
+                    </li>
+                  )}
+                </ul>
 
-            <div className="mt-5 flex flex-wrap gap-2">
-              {contact.socials.map((social) => (
+                {contact.socials && contact.socials.length > 0 && (
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {contact.socials.map((social) => (
+                      <a
+                        key={social.label}
+                        href={social.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800/60 px-2.5 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
+                      >
+                        {social.label}
+                        <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </>
+            ) : (
+              <>
+                <h3 className="font-display text-xs font-semibold uppercase tracking-[0.14em] text-white">
+                  Admissions &amp; Enquiries
+                </h3>
+                <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                  Have questions about courses or upcoming batches? Reach out via our enquiry form.
+                </p>
                 <Link
-                  key={social.label}
                   to="/contact"
-                  title={`${social.label} (Official social link updating soon)`}
-                  className="inline-flex items-center gap-1 rounded-md border border-slate-700 bg-slate-800/60 px-2.5 py-1 text-xs font-medium text-slate-200 transition-colors hover:border-slate-500 hover:text-white"
+                  className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#1D4ED8] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1E40AF]"
                 >
-                  {social.label}
-                  <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />
+                  Submit Enquiry
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
-              ))}
-            </div>
+              </>
+            )}
           </div>
         </div>
 
