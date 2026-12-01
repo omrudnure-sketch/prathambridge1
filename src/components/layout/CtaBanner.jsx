@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+﻿import { ArrowRight } from 'lucide-react'
 import { SITE_CONTENT } from '../../data/siteContent'
 import { Button } from '../ui/Button'
 import { Reveal } from '../ui/Reveal'
@@ -14,7 +14,7 @@ export function CtaBanner({
     <section className="py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <div className="relative overflow-hidden rounded-2xl border border-[#183153] bg-gradient-to-br from-[#0B1E36] via-[#0F2A4D] to-[#0C3547] px-6 py-12 sm:px-12 sm:py-14 lg:flex lg:items-center lg:justify-between lg:gap-10">
+          <div className="relative overflow-hidden rounded-2xl border border-[#27303F] bg-gradient-to-br from-[#141A24] via-[#1C2534] to-[#152E38] px-6 py-12 sm:px-12 sm:py-14 lg:flex lg:items-center lg:justify-between lg:gap-10">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 opacity-20"

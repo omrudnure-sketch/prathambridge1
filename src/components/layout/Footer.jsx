@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { ArrowRight, ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
 import { SITE_CONTENT } from '../../data/siteContent'
 import { BrandLogo } from './BrandLogo'
@@ -13,7 +13,7 @@ export function Footer() {
   )
 
   return (
-    <footer className="border-t border-[#183153] bg-[#0B1E36] text-slate-300">
+    <footer className="border-t border-[#27303F] bg-[#141A24] text-slate-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Summary */}
@@ -129,7 +129,7 @@ export function Footer() {
                 </p>
                 <Link
                   to="/contact"
-                  className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#0369A1] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#075985]"
+                  className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#1A4B8C] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#153B6E]"
                 >
                   Submit Enquiry
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

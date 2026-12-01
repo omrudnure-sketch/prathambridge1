@@ -4,22 +4,22 @@ import { cn } from '../../utils/cn'
 
 const VARIANTS = {
   primary:
-    'bg-[#0369A1] text-white border border-[#0369A1] hover:bg-[#075985] hover:border-[#075985] shadow-xs',
+    'bg-[#1A4B8C] text-white border border-[#1A4B8C] hover:bg-[#153B6E] hover:border-[#153B6E] shadow-xs',
   secondary:
-    'bg-white text-[#0F172A] border border-[#CBD5E1] hover:border-[#7DD3FC] hover:bg-[#F0F9FF]',
+    'bg-white text-[#141A24] border border-[#D8D3C8] hover:border-[#1A4B8C] hover:bg-[#F4F7FB]',
   navy:
-    'bg-[#0B1E36] text-white border border-[#0B1E36] hover:bg-[#132E52] shadow-xs',
+    'bg-[#141A24] text-white border border-[#141A24] hover:bg-[#1F2937] shadow-xs',
   teal:
     'bg-[#0F766E] text-white border border-[#0F766E] hover:bg-[#115E59] shadow-xs',
   ghost:
-    'bg-transparent text-[#0F172A] border border-transparent hover:bg-[#F1F5F9]',
+    'bg-transparent text-[#141A24] border border-transparent hover:bg-[#EFECE5]',
   outlineLight:
     'bg-transparent text-white border border-white/30 hover:bg-white/10 hover:border-white/50',
 }
 
 const SIZES = {
-  sm: 'px-3.5 py-2 text-sm rounded-lg gap-1.5',
-  md: 'px-5 py-2.5 text-sm rounded-lg gap-2',
+  sm: 'px-3.5 py-2 text-sm rounded-xl gap-1.5',
+  md: 'px-5 py-2.5 text-sm rounded-xl gap-2',
   lg: 'px-6 py-3 text-base rounded-xl gap-2',
 }
 

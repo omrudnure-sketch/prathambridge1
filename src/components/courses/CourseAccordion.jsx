@@ -34,7 +34,7 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
         <button
           type="button"
           onClick={toggleAll}
-          className="rounded-lg border border-[#DDE5F0] bg-white px-3 py-1.5 text-xs font-medium text-[#334155] transition-colors hover:bg-[#F4F7FB] hover:text-[#171B26] cursor-pointer"
+          className="rounded-lg border border-[#E4E0D8] bg-white px-3 py-1.5 text-xs font-medium text-[#334155] transition-colors hover:bg-[#EFECE5] hover:text-[#171B26] cursor-pointer"
         >
           {allExpanded ? 'Collapse All Modules' : 'Expand All Modules'}
         </button>
@@ -51,7 +51,7 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
               key={mod.id}
               className={cn(
                 'overflow-hidden rounded-xl border bg-white transition-colors',
-                isOpen ? 'border-[#93C5FD]' : 'border-[#DDE5F0]'
+                isOpen ? 'border-[#93C5FD]' : 'border-[#E4E0D8]'
               )}
             >
               <button
@@ -60,10 +60,10 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggleModule(mod.id)}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F8FAFC] cursor-pointer"
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F9F8F4] cursor-pointer"
               >
                 <div className="flex items-center gap-3.5">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E0F2FE] font-mono text-xs font-semibold text-[#0369A1]">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EBF2FA] font-mono text-xs font-semibold text-[#1A4B8C]">
                     {mod.code}
                   </span>
                   <div>
@@ -81,7 +81,7 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
                 <ChevronDown
                   className={cn(
                     'h-5 w-5 shrink-0 text-[#526075] transition-transform duration-200',
-                    isOpen && 'rotate-180 text-[#0369A1]'
+                    isOpen && 'rotate-180 text-[#1A4B8C]'
                   )}
                   aria-hidden="true"
                 />
@@ -99,7 +99,7 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
                     transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="border-t border-[#DDE5F0] bg-[#FAFBFD] px-5 py-5">
+                    <div className="border-t border-[#E4E0D8] bg-[#FAFBFD] px-5 py-5">
                       <p className="text-xs font-semibold uppercase tracking-wider text-[#526075]">
                         Topics Covered
                       </p>
@@ -119,9 +119,9 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
                       </ul>
 
                       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                        <div className="rounded-lg border border-[#DDE5F0] bg-white p-3.5">
+                        <div className="rounded-lg border border-[#E4E0D8] bg-white p-3.5">
                           <div className="flex items-center gap-1.5 text-xs font-semibold text-[#171B26]">
-                            <Wrench className="h-3.5 w-3.5 text-[#0369A1]" aria-hidden="true" />
+                            <Wrench className="h-3.5 w-3.5 text-[#1A4B8C]" aria-hidden="true" />
                             <span>Practical Assignment</span>
                           </div>
                           <p className="mt-1.5 text-xs leading-relaxed text-[#526075]">
@@ -129,7 +129,7 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
                           </p>
                         </div>
 
-                        <div className="rounded-lg border border-[#DDE5F0] bg-white p-3.5">
+                        <div className="rounded-lg border border-[#E4E0D8] bg-white p-3.5">
                           <div className="flex items-center gap-1.5 text-xs font-semibold text-[#171B26]">
                             <FolderGit2 className="h-3.5 w-3.5 text-[#0D9488]" aria-hidden="true" />
                             <span>Applied Project</span>

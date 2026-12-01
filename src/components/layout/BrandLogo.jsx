@@ -16,7 +16,7 @@ export function BrandLogo({ dark = false, className }) {
           width="40"
           height="40"
           rx="10"
-          fill={dark ? '#132E52' : '#0B1E36'}
+          fill={dark ? '#1F2937' : '#141A24'}
         />
         <path
           d="M8 26.5C11.5 19.5 16 15.5 20 15.5C24 15.5 28.5 19.5 32 26.5"
@@ -26,7 +26,7 @@ export function BrandLogo({ dark = false, className }) {
         />
         <path
           d="M11 26.5H29"
-          stroke="#38BDF8"
+          stroke="#60A5FA"
           strokeWidth="2.2"
           strokeLinecap="round"
         />
@@ -38,15 +38,15 @@ export function BrandLogo({ dark = false, className }) {
         <span
           className={cn(
             'font-display text-lg font-bold tracking-tight',
-            dark ? 'text-white' : 'text-[#0F172A]'
+            dark ? 'text-white' : 'text-[#141A24]'
           )}
         >
-          Pratham<span className={dark ? 'text-[#38BDF8]' : 'text-[#0369A1]'}>Bridge</span>
+          Pratham<span className={dark ? 'text-[#60A5FA]' : 'text-[#1A4B8C]'}>Bridge</span>
         </span>
         <span
           className={cn(
             'mt-0.5 text-[10px] font-medium uppercase tracking-wider',
-            dark ? 'text-slate-400' : 'text-[#475569]'
+            dark ? 'text-slate-400' : 'text-[#4B5563]'
           )}
         >
           Campus to Industry

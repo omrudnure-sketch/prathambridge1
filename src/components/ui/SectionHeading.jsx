@@ -20,7 +20,7 @@ export function SectionHeading({
         <p
           className={cn(
             'font-mono text-xs font-medium uppercase tracking-[0.14em]',
-            dark ? 'text-[#5EEAD4]' : 'text-[#0369A1]'
+            dark ? 'text-[#5EEAD4]' : 'text-[#1A4B8C]'
           )}
         >
           {eyebrow}
@@ -29,7 +29,7 @@ export function SectionHeading({
       <h2
         className={cn(
           'mt-2.5 font-display text-2xl font-bold tracking-tight sm:text-3xl lg:text-[2.15rem] lg:leading-[1.18]',
-          dark ? 'text-white' : 'text-[#0F172A]'
+          dark ? 'text-white' : 'text-[#141A24]'
         )}
       >
         {title}
@@ -38,7 +38,7 @@ export function SectionHeading({
         <p
           className={cn(
             'mt-3.5 text-base leading-relaxed sm:text-lg',
-            dark ? 'text-slate-300' : 'text-[#475569]'
+            dark ? 'text-slate-300' : 'text-[#4B5563]'
           )}
         >
           {description}

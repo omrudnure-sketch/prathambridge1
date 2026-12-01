@@ -36,9 +36,9 @@ export function HeroBridgeVisual() {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{ rotateX, rotateY }}
-        className="overflow-hidden rounded-2xl border border-[#CBE0EE] bg-[#4D778D] shadow-[0_26px_64px_-24px_rgba(11,30,54,0.28)]"
+        className="rounded-3xl border border-[#E4E0D8] bg-white p-2.5 shadow-[0_26px_64px_-24px_rgba(20,26,36,0.2)]"
       >
-        <div className="aspect-[16/10] w-full overflow-hidden lg:aspect-[14/10]">
+        <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#4D778D] lg:aspect-[14/10]">
           <motion.img
             src="/images/hero-student.jpg"
             alt="College student confident and ready to bridge academic learning with industry engineering skills"

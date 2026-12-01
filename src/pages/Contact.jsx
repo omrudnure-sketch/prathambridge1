@@ -38,14 +38,14 @@ export default function Contact() {
   return (
     <PageTransition>
       {/* Header */}
-      <section className="border-b border-[#DDE5F0] bg-[#F4F7FB] py-14 sm:py-16">
+      <section className="border-b border-[#E4E0D8] bg-[#EFECE5] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <Badge variant="brand">Admissions &amp; Enquiries</Badge>
-            <h1 className="mt-4 max-w-3xl font-display text-3xl font-extrabold tracking-tight text-[#171B26] sm:text-4xl lg:text-[2.6rem]">
+            <h1 className="mt-4 max-w-3xl font-display text-3xl font-extrabold tracking-tight text-[#141A24] sm:text-4xl lg:text-[2.6rem]">
               Connect With Us
             </h1>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#526075]">
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#4B5563]">
               Submit your course enquiry below and our team will help guide your next step.
             </p>
           </Reveal>
@@ -53,28 +53,28 @@ export default function Contact() {
       </section>
 
       {/* Enquiry Section */}
-      <section className="bg-white py-14 sm:py-18">
+      <section className="bg-[#F9F8F4] py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {hasDirectContact ? (
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="space-y-6 lg:col-span-5">
                 <Reveal>
-                  <div className="rounded-2xl border border-[#DDE5F0] bg-[#FAFBFD] p-6 sm:p-8">
-                    <h2 className="font-display text-xl font-bold text-[#171B26]">
+                  <div className="rounded-2xl border border-[#E4E0D8] bg-[#FFFFFF] p-6 sm:p-8">
+                    <h2 className="font-display text-xl font-bold text-[#141A24]">
                       Contact Information
                     </h2>
 
                     <ul className="mt-6 space-y-5 text-sm">
                       {contact.email && (
                         <li className="flex items-start gap-3.5">
-                          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DDE5F0] bg-white text-[#0369A1]">
+                          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E4E0D8] bg-white text-[#1A4B8C]">
                             <Mail className="h-4 w-4" aria-hidden="true" />
                           </span>
                           <div>
-                            <p className="font-medium text-[#171B26]">Email Address</p>
+                            <p className="font-medium text-[#141A24]">Email Address</p>
                             <a
                               href={`mailto:${contact.email}`}
-                              className="mt-0.5 block break-all text-[#526075] hover:text-[#0369A1]"
+                              className="mt-0.5 block break-all text-[#4B5563] hover:text-[#1A4B8C]"
                             >
                               {contact.email}
                             </a>
@@ -84,14 +84,14 @@ export default function Contact() {
 
                       {contact.phone && (
                         <li className="flex items-start gap-3.5">
-                          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DDE5F0] bg-white text-[#0369A1]">
+                          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E4E0D8] bg-white text-[#1A4B8C]">
                             <Phone className="h-4 w-4" aria-hidden="true" />
                           </span>
                           <div>
-                            <p className="font-medium text-[#171B26]">Phone Number</p>
+                            <p className="font-medium text-[#141A24]">Phone Number</p>
                             <a
                               href={`tel:${contact.phone.replace(/\s+/g, '')}`}
-                              className="mt-0.5 block text-[#526075] hover:text-[#0369A1]"
+                              className="mt-0.5 block text-[#4B5563] hover:text-[#1A4B8C]"
                             >
                               {contact.phone}
                             </a>
@@ -101,32 +101,32 @@ export default function Contact() {
 
                       {contact.address && (
                         <li className="flex items-start gap-3.5">
-                          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DDE5F0] bg-white text-[#0369A1]">
+                          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E4E0D8] bg-white text-[#1A4B8C]">
                             <MapPin className="h-4 w-4" aria-hidden="true" />
                           </span>
                           <div>
-                            <p className="font-medium text-[#171B26]">Office Address</p>
-                            <p className="mt-0.5 text-[#526075]">{contact.address}</p>
+                            <p className="font-medium text-[#141A24]">Office Address</p>
+                            <p className="mt-0.5 text-[#4B5563]">{contact.address}</p>
                           </div>
                         </li>
                       )}
 
                       {contact.officeHours && (
                         <li className="flex items-start gap-3.5">
-                          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#DDE5F0] bg-white text-[#0369A1]">
+                          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E4E0D8] bg-white text-[#1A4B8C]">
                             <Clock className="h-4 w-4" aria-hidden="true" />
                           </span>
                           <div>
-                            <p className="font-medium text-[#171B26]">Support Hours</p>
-                            <p className="mt-0.5 text-[#526075]">{contact.officeHours}</p>
+                            <p className="font-medium text-[#141A24]">Support Hours</p>
+                            <p className="mt-0.5 text-[#4B5563]">{contact.officeHours}</p>
                           </div>
                         </li>
                       )}
                     </ul>
 
                     {contact.socials && contact.socials.length > 0 && (
-                      <div className="mt-8 border-t border-[#DDE5F0] pt-6">
-                        <p className="text-xs font-semibold uppercase tracking-wider text-[#526075]">
+                      <div className="mt-8 border-t border-[#E4E0D8] pt-6">
+                        <p className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
                           Social Profiles
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2">
@@ -136,7 +136,7 @@ export default function Contact() {
                               href={social.href}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DDE5F0] bg-white px-3 py-1.5 text-xs font-medium text-[#334155] transition-colors hover:border-[#0369A1] hover:text-[#0369A1]"
+                              className="inline-flex items-center gap-1.5 rounded-lg border border-[#E4E0D8] bg-white px-3 py-1.5 text-xs font-medium text-[#334155] transition-colors hover:border-[#1A4B8C] hover:text-[#1A4B8C]"
                             >
                               {social.label}
                               <ExternalLink className="h-3 w-3 opacity-70" aria-hidden="true" />

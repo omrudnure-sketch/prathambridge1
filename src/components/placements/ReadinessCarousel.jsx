@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, FileCheck2 } from 'lucide-react'
 import { cn } from '../../utils/cn'
@@ -22,10 +22,10 @@ export function ReadinessCarousel({ items }) {
     <div
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      className="rounded-2xl border border-[#DDE5F0] bg-[#F4F7FB] p-5 sm:p-8"
+      className="rounded-2xl border border-[#E4E0D8] bg-[#EFECE5] p-5 sm:p-8"
     >
       {/* Interactive step pills */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DDE5F0] pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E4E0D8] pb-5">
         <div className="flex flex-wrap gap-2" role="tablist" aria-label="Career readiness pillars">
           {items.map((item, idx) => {
             const selected = idx === active
@@ -39,15 +39,15 @@ export function ReadinessCarousel({ items }) {
                 className={cn(
                   'relative rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer',
                   selected
-                    ? 'border-[#0369A1] text-white'
-                    : 'border-[#DDE5F0] bg-white text-[#475569] hover:border-[#7DD3FC] hover:text-[#0F172A]'
+                    ? 'border-[#1A4B8C] text-white'
+                    : 'border-[#E4E0D8] bg-white text-[#4B5563] hover:border-[#94B3D8] hover:text-[#141A24]'
                 )}
               >
                 {selected && (
                   <motion.span
                     layoutId="readiness-carousel-pill"
                     transition={{ type: 'spring', stiffness: 400, damping: 30 }}
-                    className="absolute inset-0 -z-0 rounded-full bg-[#0369A1]"
+                    className="absolute inset-0 -z-0 rounded-full bg-[#1A4B8C]"
                   />
                 )}
                 <span className="relative z-10">
@@ -63,7 +63,7 @@ export function ReadinessCarousel({ items }) {
             type="button"
             onClick={() => setActive((prev) => (prev - 1 + items.length) % items.length)}
             aria-label="Previous readiness module"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDE5F0] bg-white text-[#0F172A] hover:border-[#0369A1] hover:text-[#0369A1] cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E0D8] bg-white text-[#141A24] hover:border-[#1A4B8C] hover:text-[#1A4B8C] cursor-pointer"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -71,7 +71,7 @@ export function ReadinessCarousel({ items }) {
             type="button"
             onClick={() => setActive((prev) => (prev + 1) % items.length)}
             aria-label="Next readiness module"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#DDE5F0] bg-white text-[#0F172A] hover:border-[#0369A1] hover:text-[#0369A1] cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4E0D8] bg-white text-[#141A24] hover:border-[#1A4B8C] hover:text-[#1A4B8C] cursor-pointer"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -87,7 +87,7 @@ export function ReadinessCarousel({ items }) {
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -24 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="grid grid-cols-1 items-center gap-6 rounded-2xl border border-[#DDE5F0] bg-white p-6 sm:p-8 lg:grid-cols-12"
+            className="grid grid-cols-1 items-center gap-6 rounded-2xl border border-[#E4E0D8] bg-white p-6 sm:p-8 lg:grid-cols-12"
           >
             <div className="lg:col-span-8">
               <div className="flex items-center gap-2.5">
@@ -98,23 +98,23 @@ export function ReadinessCarousel({ items }) {
                   Module 0{active + 1} of 0{items.length}
                 </span>
               </div>
-              <h3 className="mt-4 font-display text-2xl font-bold text-[#0F172A]">
+              <h3 className="mt-4 font-display text-2xl font-bold text-[#141A24]">
                 {current.title}
               </h3>
-              <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#475569] sm:text-base">
+              <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-[#4B5563] sm:text-base">
                 {current.description}
               </p>
             </div>
 
-            <div className="flex items-center justify-center rounded-xl border border-[#E0F2FE] bg-gradient-to-br from-[#F0F9FF] to-[#F0FDFA] p-6 lg:col-span-4">
+            <div className="flex items-center justify-center rounded-xl border border-[#EBF2FA] bg-gradient-to-br from-[#EBF2FA] to-[#F0FDFA] p-6 lg:col-span-4">
               <div className="text-center">
-                <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#0B1E36] text-[#5EEAD4]">
+                <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#141A24] text-[#5EEAD4]">
                   <FileCheck2 className="h-6 w-6" aria-hidden="true" />
                 </span>
-                <p className="mt-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#0369A1]">
+                <p className="mt-3 font-mono text-xs font-semibold uppercase tracking-wider text-[#1A4B8C]">
                   Structured Outcome
                 </p>
-                <p className="mt-1 text-xs font-medium text-[#0F172A]">
+                <p className="mt-1 text-xs font-medium text-[#141A24]">
                   Verified engineering readiness
                 </p>
               </div>

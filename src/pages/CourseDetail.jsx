@@ -35,10 +35,10 @@ export default function CourseDetail() {
       <PageTransition>
         <section className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
           <Badge variant="default">404 · Course Unavailable</Badge>
-          <h1 className="mt-4 font-display text-3xl font-bold text-[#171B26]">
+          <h1 className="mt-4 font-display text-3xl font-bold text-[#141A24]">
             We could not find that course.
           </h1>
-          <p className="mt-3 text-base text-[#526075]">
+          <p className="mt-3 text-base text-[#4B5563]">
             The link may be outdated, or you can browse our full catalogue of 22 programs.
           </p>
           <div className="mt-7 flex justify-center gap-3">
@@ -61,17 +61,17 @@ export default function CourseDetail() {
   return (
     <PageTransition>
       {/* Course Hero Header */}
-      <section className="border-b border-[#DDE5F0] bg-[#F4F7FB] py-12 sm:py-16">
+      <section className="border-b border-[#E4E0D8] bg-[#EFECE5] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#526075]">
-            <Link to="/courses" className="inline-flex items-center gap-1 hover:text-[#0369A1]">
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[#4B5563]">
+            <Link to="/courses" className="inline-flex items-center gap-1 hover:text-[#1A4B8C]">
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               All Courses
             </Link>
             <span aria-hidden="true">/</span>
             <span>{course.category}</span>
             <span aria-hidden="true">/</span>
-            <span className="font-medium text-[#171B26]">{course.title}</span>
+            <span className="font-medium text-[#141A24]">{course.title}</span>
           </nav>
 
           <Reveal>
@@ -85,10 +85,10 @@ export default function CourseDetail() {
               )}
             </div>
 
-            <h1 className="mt-4 max-w-3xl font-display text-3xl font-extrabold tracking-tight text-[#171B26] sm:text-4xl lg:text-[2.6rem]">
+            <h1 className="mt-4 max-w-3xl font-display text-3xl font-extrabold tracking-tight text-[#141A24] sm:text-4xl lg:text-[2.6rem]">
               {course.title}
             </h1>
-            <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#526075] sm:text-lg">
+            <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#4B5563] sm:text-lg">
               {course.overview}
             </p>
           </Reveal>
@@ -96,14 +96,14 @@ export default function CourseDetail() {
       </section>
 
       {/* Main Content + Sticky Enquiry Sidebar */}
-      <section className="border-b border-[#DDE5F0] bg-white py-12 sm:py-16">
+      <section className="border-b border-[#E4E0D8] bg-[#F9F8F4] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Left Main Curriculum Content */}
             <div className="space-y-10 lg:col-span-8">
               {/* Curriculum Notice */}
               {course.isCurriculumPlaceholder && (
-                <div className="rounded-xl border border-[#BAE6FD] bg-[#E0F2FE] px-4 py-3 text-xs leading-relaxed text-[#1E3A8A]">
+                <div className="rounded-xl border border-[#C6D8EF] bg-[#EBF2FA] px-4 py-3 text-xs leading-relaxed text-[#1E3A8A]">
                   <strong>Syllabus Template:</strong> Module outlines below are placeholders—final
                   lecture schedules and duration are confirmed before batch start.
                 </div>
@@ -111,16 +111,16 @@ export default function CourseDetail() {
 
               {/* Technologies Covered */}
               <Reveal>
-                <div className="rounded-2xl border border-[#DDE5F0] bg-[#FAFBFD] p-6">
-                  <div className="flex items-center gap-2 text-sm font-semibold text-[#171B26]">
-                    <Layers className="h-4 w-4 text-[#0369A1]" aria-hidden="true" />
+                <div className="rounded-2xl border border-[#E4E0D8] bg-[#FFFFFF] p-6">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#141A24]">
+                    <Layers className="h-4 w-4 text-[#1A4B8C]" aria-hidden="true" />
                     <span>Important Technologies &amp; Concepts Covered</span>
                   </div>
                   <div className="mt-3.5 flex flex-wrap gap-2">
                     {course.technologies.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-lg border border-[#DDE5F0] bg-white px-3 py-1.5 font-mono text-xs font-medium text-[#171B26]"
+                        className="rounded-lg border border-[#E4E0D8] bg-white px-3 py-1.5 font-mono text-xs font-medium text-[#141A24]"
                       >
                         {tech}
                       </span>
@@ -132,14 +132,14 @@ export default function CourseDetail() {
               {/* Learning Objectives */}
               <Reveal>
                 <div>
-                  <h2 className="font-display text-xl font-bold text-[#171B26] sm:text-2xl">
+                  <h2 className="font-display text-xl font-bold text-[#141A24] sm:text-2xl">
                     Learning Objectives
                   </h2>
                   <ul className="mt-4 space-y-3">
                     {course.learningObjectives.map((obj) => (
                       <li
                         key={obj}
-                        className="flex items-start gap-3 rounded-xl border border-[#DDE5F0] bg-white p-4 text-sm text-[#334155]"
+                        className="flex items-start gap-3 rounded-xl border border-[#E4E0D8] bg-white p-4 text-sm text-[#334155]"
                       >
                         <CheckCircle2
                           className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]"
@@ -164,8 +164,8 @@ export default function CourseDetail() {
               <Reveal>
                 <div>
                   <div className="flex items-center gap-2">
-                    <Sparkles className="h-4 w-4 text-[#0369A1]" aria-hidden="true" />
-                    <h2 className="font-display text-xl font-bold text-[#171B26]">
+                    <Sparkles className="h-4 w-4 text-[#1A4B8C]" aria-hidden="true" />
+                    <h2 className="font-display text-xl font-bold text-[#141A24]">
                       Skills Students Gain
                     </h2>
                   </div>
@@ -186,8 +186,8 @@ export default function CourseDetail() {
 
             {/* Right Sticky Program Summary & Apply Box */}
             <aside className="lg:col-span-4">
-              <div className="sticky top-24 rounded-2xl border border-[#DDE5F0] bg-[#FAFBFD] p-5 sm:p-6">
-                <div className="mb-5 overflow-hidden rounded-xl border border-[#DDE5F0] bg-white">
+              <div className="sticky top-24 rounded-2xl border border-[#E4E0D8] bg-[#FFFFFF] p-5 sm:p-6">
+                <div className="mb-5 overflow-hidden rounded-xl border border-[#E4E0D8] bg-white">
                   <div className="aspect-[16/9] w-full">
                     <img
                       src={course.bannerImage}
@@ -199,29 +199,29 @@ export default function CourseDetail() {
                   </div>
                 </div>
 
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#0369A1]">
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#1A4B8C]">
                   Program Snapshot
                 </p>
-                <h2 className="mt-2 font-display text-xl font-bold text-[#171B26]">
+                <h2 className="mt-2 font-display text-xl font-bold text-[#141A24]">
                   {course.title}
                 </h2>
 
-                <dl className="mt-5 space-y-4 border-t border-[#DDE5F0] pt-5 text-sm">
+                <dl className="mt-5 space-y-4 border-t border-[#E4E0D8] pt-5 text-sm">
                   <div className="flex items-start gap-3">
-                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#526075]" aria-hidden="true" />
+                    <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#4B5563]" aria-hidden="true" />
                     <div>
-                      <dt className="font-medium text-[#171B26]">Course Duration</dt>
-                      <dd className="text-[#526075]">{course.duration || course.durationDisplay}</dd>
+                      <dt className="font-medium text-[#141A24]">Course Duration</dt>
+                      <dd className="text-[#4B5563]">{course.duration || course.durationDisplay}</dd>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
                     <GraduationCap
-                      className="mt-0.5 h-4 w-4 shrink-0 text-[#526075]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#4B5563]"
                       aria-hidden="true"
                     />
                     <div>
-                      <dt className="font-medium text-[#171B26]">Eligibility</dt>
-                      <dd className="text-[#526075]">{course.eligibility}</dd>
+                      <dt className="font-medium text-[#141A24]">Eligibility</dt>
+                      <dd className="text-[#4B5563]">{course.eligibility}</dd>
                     </div>
                   </div>
                 </dl>
@@ -241,7 +241,7 @@ export default function CourseDetail() {
                   </Button>
                 </div>
 
-                <p className="mt-4 text-xs leading-relaxed text-[#667085]">
+                <p className="mt-4 text-xs leading-relaxed text-[#6B7280]">
                   Pre-selects <strong>{course.title}</strong> in your enquiry.
                 </p>
               </div>
@@ -252,9 +252,9 @@ export default function CourseDetail() {
 
       {/* Related Courses */}
       {relatedCourses.length > 0 && (
-        <section className="bg-[#F4F7FB] py-14 sm:py-16">
+        <section className="bg-[#EFECE5] py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <h2 className="font-display text-2xl font-bold text-[#171B26]">
+            <h2 className="font-display text-2xl font-bold text-[#141A24]">
               More in {course.category}
             </h2>
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">

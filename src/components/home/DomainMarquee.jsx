@@ -10,14 +10,14 @@ export function DomainMarquee() {
     return (
       <section
         aria-label="Available program tracks"
-        className="border-b border-[#DDE5F0] bg-[#F4F7FB] py-5"
+        className="border-b border-[#E4E0D8] bg-[#EFECE5] py-5"
       >
         <div className="mx-auto flex max-w-7xl flex-wrap justify-center gap-2.5 px-4 sm:px-6 lg:px-8">
           {items.map((course) => (
             <Link
               key={course.slug}
               to={`/courses/${course.slug}`}
-              className="inline-flex items-center gap-2 rounded-full border border-[#DDE5F0] bg-white px-3.5 py-1.5 text-xs font-medium text-[#0F172A] transition-colors hover:border-[#0369A1] hover:text-[#0369A1]"
+              className="inline-flex items-center gap-2 rounded-full border border-[#DFDBD2] bg-white px-3.5 py-1.5 text-xs font-medium text-[#141A24] transition-colors hover:border-[#1A4B8C] hover:text-[#1A4B8C]"
             >
               <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488]" aria-hidden="true" />
               {course.title}
@@ -31,16 +31,16 @@ export function DomainMarquee() {
   return (
     <section
       aria-label="Program tracks showcase"
-      className="group relative overflow-hidden border-b border-[#DDE5F0] bg-[#F4F7FB] py-4"
+      className="group relative overflow-hidden border-b border-[#E4E0D8] bg-[#EFECE5] py-4"
     >
       {/* Left/Right edge masks */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#F4F7FB] to-transparent sm:w-24"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#EFECE5] to-transparent sm:w-24"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#F4F7FB] to-transparent sm:w-24"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#EFECE5] to-transparent sm:w-24"
       />
 
       <motion.div
@@ -52,7 +52,7 @@ export function DomainMarquee() {
           <Link
             key={`${course.slug}-${idx}`}
             to={`/courses/${course.slug}`}
-            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#DDE5F0] bg-white px-4 py-1.5 text-xs font-medium text-[#0F172A] shadow-2xs transition-colors hover:border-[#0369A1] hover:bg-[#F0F9FF] hover:text-[#0369A1]"
+            className="inline-flex shrink-0 items-center gap-2 rounded-full border border-[#DFDBD2] bg-white px-4 py-1.5 text-xs font-medium text-[#141A24] shadow-2xs transition-colors hover:border-[#1A4B8C] hover:bg-[#EBF2FA] hover:text-[#1A4B8C]"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-[#0D9488]" aria-hidden="true" />
             <span>{course.title}</span>
