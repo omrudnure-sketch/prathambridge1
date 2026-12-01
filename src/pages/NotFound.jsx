@@ -14,10 +14,10 @@ export default function NotFound() {
     <PageTransition>
       <section className="mx-auto max-w-3xl px-4 py-24 text-center sm:px-6">
         <Badge variant="default">404 · Route Not Found</Badge>
-        <h1 className="mt-4 font-display text-3xl font-extrabold text-[#141A24] sm:text-4xl">
+        <h1 className="mt-4 font-display text-3xl font-extrabold text-[var(--pb-ink)] sm:text-4xl">
           This page does not exist.
         </h1>
-        <p className="mt-3 text-base text-[#4B5563]">
+        <p className="mt-3 text-base text-[var(--pb-muted)]">
           Check the URL or head back to explore our technical programs and career support pages.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">

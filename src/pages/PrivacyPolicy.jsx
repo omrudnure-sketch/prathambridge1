@@ -14,23 +14,23 @@ export default function PrivacyPolicy() {
 
   return (
     <PageTransition>
-      <section className="border-b border-[#E4E0D8] bg-[#EFECE5] py-14">
+      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)] py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Badge variant="default">Legal &amp; Data Notice</Badge>
-          <h1 className="mt-4 font-display text-3xl font-extrabold text-[#141A24] sm:text-4xl">
+          <h1 className="mt-4 font-display text-3xl font-extrabold text-[var(--pb-ink)] sm:text-4xl">
             Privacy Policy
           </h1>
-          <p className="mt-3 text-sm text-[#4B5563]">
+          <p className="mt-3 text-sm text-[var(--pb-muted)]">
             Last updated: {SITE_CONTENT.brand.copyrightYear} · Review &amp; adapt with legal counsel
             prior to final production launch.
           </p>
         </div>
       </section>
 
-      <section className="bg-[#F9F8F4] py-14">
-        <div className="mx-auto max-w-4xl space-y-8 px-4 text-sm leading-relaxed text-[#334155] sm:px-6 sm:text-base lg:px-8">
+      <section className="bg-[var(--pb-canvas)] py-14">
+        <div className="mx-auto max-w-4xl space-y-8 px-4 text-sm leading-relaxed text-[var(--pb-muted)] sm:px-6 sm:text-base lg:px-8">
           <div>
-            <h2 className="font-display text-xl font-bold text-[#141A24]">
+            <h2 className="font-display text-xl font-bold text-[var(--pb-ink)]">
               1. Information We Collect Through Enquiries
             </h2>
             <p className="mt-2">
@@ -41,7 +41,7 @@ export default function PrivacyPolicy() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-bold text-[#141A24]">
+            <h2 className="font-display text-xl font-bold text-[var(--pb-ink)]">
               2. How We Use Your Information
             </h2>
             <p className="mt-2">
@@ -52,7 +52,7 @@ export default function PrivacyPolicy() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-bold text-[#141A24]">
+            <h2 className="font-display text-xl font-bold text-[var(--pb-ink)]">
               3. Form Processing &amp; Security
             </h2>
             <p className="mt-2">
@@ -63,7 +63,7 @@ export default function PrivacyPolicy() {
           </div>
 
           <div>
-            <h2 className="font-display text-xl font-bold text-[#141A24]">
+            <h2 className="font-display text-xl font-bold text-[var(--pb-ink)]">
               4. Requesting Updates or Deletion
             </h2>
             <p className="mt-2">
@@ -73,7 +73,7 @@ export default function PrivacyPolicy() {
                   contact us at{' '}
                   <a
                     href={`mailto:${SITE_CONTENT.contact.email}`}
-                    className="font-medium text-[#1A4B8C] underline"
+                    className="font-medium text-[var(--pb-brand-text)] underline"
                   >
                     {SITE_CONTENT.contact.email}
                   </a>
@@ -81,7 +81,7 @@ export default function PrivacyPolicy() {
               ) : (
                 <>
                   submit a request via our{' '}
-                  <Link to="/contact" className="font-medium text-[#1A4B8C] underline">
+                  <Link to="/contact" className="font-medium text-[var(--pb-brand-text)] underline">
                     Contact page
                   </Link>
                 </>

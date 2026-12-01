@@ -1,6 +1,7 @@
 ﻿import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig } from 'framer-motion'
+import { ThemeProvider } from './context/ThemeContext'
 import { MainLayout } from './components/layout/MainLayout'
 import Home from './pages/Home'
 
@@ -25,8 +26,8 @@ function ScrollToTop() {
 function RouteFallback() {
   return (
     <div className="mx-auto flex min-h-[50vh] max-w-7xl items-center justify-center px-4 py-20">
-      <div className="flex items-center gap-2.5 text-sm font-medium text-[#4B5563]">
-        <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#1A4B8C] border-t-transparent" />
+      <div className="flex items-center gap-2.5 text-sm font-medium text-[var(--pb-muted)]">
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--pb-brand)] border-t-transparent" />
         Loading page...
       </div>
     </div>
@@ -57,12 +58,14 @@ function AnimatedRoutes() {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <ScrollToTop />
-        <MainLayout>
-          <AnimatedRoutes />
-        </MainLayout>
-      </BrowserRouter>
+      <ThemeProvider>
+        <BrowserRouter>
+          <ScrollToTop />
+          <MainLayout>
+            <AnimatedRoutes />
+          </MainLayout>
+        </BrowserRouter>
+      </ThemeProvider>
     </MotionConfig>
   )
 }

@@ -1,4 +1,4 @@
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+﻿import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
 
 export function HeroBridgeVisual() {
   const mouseX = useMotionValue(0)
@@ -36,7 +36,7 @@ export function HeroBridgeVisual() {
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{ rotateX, rotateY }}
-        className="rounded-3xl border border-[#E4E0D8] bg-white p-2.5 shadow-[0_26px_64px_-24px_rgba(20,26,36,0.2)]"
+        className="rounded-3xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-2.5 shadow-[0_26px_64px_-24px_rgba(20,26,36,0.22)] transition-colors duration-500"
       >
         <div className="aspect-[16/10] w-full overflow-hidden rounded-2xl bg-[#4D778D] lg:aspect-[14/10]">
           <motion.img

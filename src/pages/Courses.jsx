@@ -58,14 +58,14 @@ export default function Courses() {
   return (
     <PageTransition>
       {/* Header */}
-      <section className="bg-hero-wash border-b border-[#E4E0D8] py-14 sm:py-18">
+      <section className="bg-hero-wash border-b border-[var(--pb-border)] py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <Badge variant="brand">22 Structured Programs · 5 Domains</Badge>
-            <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#141A24] sm:text-4xl lg:text-[2.6rem]">
+            <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[var(--pb-ink)] sm:text-4xl lg:text-[2.6rem]">
               Technical Courses Built for Industry Readiness
             </h1>
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#4B5563]">
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[var(--pb-muted)]">
               Filter by domain or search by technology, then click <strong>Enroll Now</strong> or{' '}
               <strong>Explore Now</strong>.
             </p>
@@ -74,7 +74,7 @@ export default function Courses() {
       </section>
 
       {/* Filter & Search Bar + Course Grid/List */}
-      <section className="border-b border-[#E4E0D8] bg-[#F9F8F4] py-12 sm:py-16">
+      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-canvas)] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             {/* Category pills */}
@@ -95,15 +95,15 @@ export default function Courses() {
                     className={cn(
                       'relative rounded-full border px-4 py-2 text-xs font-medium transition-colors cursor-pointer sm:text-sm',
                       active
-                        ? 'border-[#1A4B8C] text-white'
-                        : 'border-[#E4E0D8] bg-[#EFECE5] text-[#334155] hover:border-[#94B3D8] hover:bg-white'
+                        ? 'border-[var(--pb-brand)] text-white'
+                        : 'border-[var(--pb-border)] bg-[var(--pb-surface)] text-[var(--pb-muted)] hover:border-[#94B3D8] hover:bg-[var(--pb-card)]'
                     )}
                   >
                     {active && (
                       <motion.span
                         layoutId="course-category-pill"
                         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                        className="absolute inset-0 -z-0 rounded-full bg-[#1A4B8C]"
+                        className="absolute inset-0 -z-0 rounded-full bg-[var(--pb-brand)]"
                       />
                     )}
                     <span className="relative z-10">{category}</span>
@@ -116,7 +116,7 @@ export default function Courses() {
             <div className="flex items-center gap-2.5">
               <div className="relative flex-1 lg:w-64">
                 <Search
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#64748B]"
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--pb-muted-soft)]"
                   aria-hidden="true"
                 />
                 <input
@@ -125,14 +125,14 @@ export default function Courses() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search course or tech..."
                   aria-label="Search courses or technologies"
-                  className="w-full rounded-xl border border-[#D8D3C8] bg-white py-2.5 pr-9 pl-10 text-sm text-[#141A24] placeholder:text-[#64748B] focus:border-[#1A4B8C] focus:outline-none"
+                  className="w-full rounded-xl border border-[var(--pb-border-strong)] bg-[var(--pb-card)] py-2.5 pr-9 pl-10 text-sm text-[var(--pb-ink)] placeholder:text-[var(--pb-muted-soft)] focus:border-[var(--pb-brand)] focus:outline-none"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery('')}
                     aria-label="Clear course search"
-                    className="absolute top-1/2 right-3 -translate-y-1/2 text-[#64748B] hover:text-[#141A24] cursor-pointer"
+                    className="absolute top-1/2 right-3 -translate-y-1/2 text-[var(--pb-muted-soft)] hover:text-[var(--pb-ink)] cursor-pointer"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -142,7 +142,7 @@ export default function Courses() {
               <div
                 role="group"
                 aria-label="Course view layout"
-                className="inline-flex rounded-xl border border-[#E4E0D8] bg-[#EFECE5] p-1"
+                className="inline-flex rounded-xl border border-[var(--pb-border)] bg-[var(--pb-surface)] p-1"
               >
                 <button
                   type="button"
@@ -151,7 +151,7 @@ export default function Courses() {
                   aria-label="Grid card view"
                   className={cn(
                     'rounded-lg p-2 transition-colors cursor-pointer',
-                    viewMode === 'grid' ? 'bg-white text-[#1A4B8C] shadow-2xs' : 'text-[#64748B] hover:text-[#141A24]'
+                    viewMode === 'grid' ? 'bg-[var(--pb-card)] text-[var(--pb-brand-text)] shadow-2xs' : 'text-[var(--pb-muted-soft)] hover:text-[var(--pb-ink)]'
                   )}
                 >
                   <LayoutGrid className="h-4 w-4" />
@@ -163,7 +163,7 @@ export default function Courses() {
                   aria-label="Compact list view"
                   className={cn(
                     'rounded-lg p-2 transition-colors cursor-pointer',
-                    viewMode === 'list' ? 'bg-white text-[#1A4B8C] shadow-2xs' : 'text-[#64748B] hover:text-[#141A24]'
+                    viewMode === 'list' ? 'bg-[var(--pb-card)] text-[var(--pb-brand-text)] shadow-2xs' : 'text-[var(--pb-muted-soft)] hover:text-[var(--pb-ink)]'
                   )}
                 >
                   <List className="h-4 w-4" />
@@ -172,9 +172,9 @@ export default function Courses() {
             </div>
           </div>
 
-          <div className="mt-6 flex items-center justify-between border-b border-[#E4E0D8] pb-4 text-xs text-[#4B5563]">
+          <div className="mt-6 flex items-center justify-between border-b border-[var(--pb-border)] pb-4 text-xs text-[var(--pb-muted)]">
             <span>
-              Showing <strong className="text-[#141A24]">{filteredCourses.length}</strong> of{' '}
+              Showing <strong className="text-[var(--pb-ink)]">{filteredCourses.length}</strong> of{' '}
               {COURSES.length} courses
             </span>
           </div>
@@ -216,12 +216,12 @@ export default function Courses() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       transition={{ duration: 0.2 }}
-                      className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#E4E0D8] bg-white p-4 transition-colors hover:border-[#94B3D8] sm:flex-row sm:items-center"
+                      className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-4 transition-colors hover:border-[#94B3D8] sm:flex-row sm:items-center"
                     >
                       <div className="flex items-center gap-4">
                         <Link
                           to={`/courses/${course.slug}`}
-                          className="hidden h-16 w-28 shrink-0 overflow-hidden rounded-lg border border-[#E4E0D8] sm:block"
+                          className="hidden h-16 w-28 shrink-0 overflow-hidden rounded-lg border border-[var(--pb-border)] sm:block"
                         >
                           <img
                             src={course.bannerImage}
@@ -233,15 +233,15 @@ export default function Courses() {
                           />
                         </Link>
                         <div>
-                          <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-[#1A4B8C]">
+                          <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-[var(--pb-brand-text)]">
                             {course.category}
                           </span>
-                          <h3 className="font-display text-lg font-bold text-[#141A24]">
-                            <Link to={`/courses/${course.slug}`} className="hover:text-[#1A4B8C]">
+                          <h3 className="font-display text-lg font-bold text-[var(--pb-ink)]">
+                            <Link to={`/courses/${course.slug}`} className="hover:text-[var(--pb-brand-text)]">
                               {course.title}
                             </Link>
                           </h3>
-                          <p className="mt-0.5 text-sm text-[#4B5563]">{course.shortDescription}</p>
+                          <p className="mt-0.5 text-sm text-[var(--pb-muted)]">{course.shortDescription}</p>
                         </div>
                       </div>
 
@@ -273,12 +273,12 @@ export default function Courses() {
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-10 rounded-2xl border border-dashed border-[#D8D3C8] bg-[#F9F8F4] p-12 text-center"
+              className="mt-10 rounded-2xl border border-dashed border-[var(--pb-border-strong)] bg-[var(--pb-canvas)] p-12 text-center"
             >
-              <h2 className="font-display text-lg font-bold text-[#141A24]">
+              <h2 className="font-display text-lg font-bold text-[var(--pb-ink)]">
                 No matching courses found
               </h2>
-              <p className="mt-2 text-sm text-[#4B5563]">
+              <p className="mt-2 text-sm text-[var(--pb-muted)]">
                 Try clearing your search term or switching back to all program categories.
               </p>
               <button
@@ -287,7 +287,7 @@ export default function Courses() {
                   setSearchQuery('')
                   handleCategoryChange('All Programs')
                 }}
-                className="mt-5 rounded-lg bg-[#1A4B8C] px-4 py-2 text-sm font-medium text-white hover:bg-[#153B6E] cursor-pointer"
+                className="mt-5 rounded-lg bg-[var(--pb-brand)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--pb-brand-hover)] cursor-pointer"
               >
                 Reset Filters
               </button>

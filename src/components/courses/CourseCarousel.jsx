@@ -77,10 +77,10 @@ export function CourseCarousel({ courses, autoPlayInterval = 5200 }) {
       {/* Controls bar */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="font-mono text-xs font-semibold text-[#1A4B8C]">
+          <span className="font-mono text-xs font-semibold text-[var(--pb-brand-text)]">
             {String(safePage + 1).padStart(2, '0')} / {String(totalPages).padStart(2, '0')}
           </span>
-          <span className="text-xs text-[#4B5563]">
+          <span className="text-xs text-[var(--pb-muted)]">
             · {courses.length} tracks in view
           </span>
         </div>
@@ -91,7 +91,7 @@ export function CourseCarousel({ courses, autoPlayInterval = 5200 }) {
               type="button"
               onClick={() => setIsPaused((prev) => !prev)}
               aria-label={isPaused ? 'Resume carousel autoplay' : 'Pause carousel autoplay'}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E4E0D8] bg-white text-[#4B5563] transition-colors hover:border-[#1A4B8C] hover:text-[#1A4B8C] cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--pb-border)] bg-[var(--pb-card)] text-[var(--pb-muted)] transition-colors hover:border-[var(--pb-brand)] hover:text-[var(--pb-brand-text)] cursor-pointer"
             >
               {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
             </button>
@@ -100,7 +100,7 @@ export function CourseCarousel({ courses, autoPlayInterval = 5200 }) {
               type="button"
               onClick={goPrev}
               aria-label="Previous courses slide"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E4E0D8] bg-white text-[#141A24] transition-colors hover:border-[#1A4B8C] hover:bg-[#EBF2FA] hover:text-[#1A4B8C] cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--pb-border)] bg-[var(--pb-card)] text-[var(--pb-ink)] transition-colors hover:border-[var(--pb-brand)] hover:bg-[var(--pb-brand-tint)] hover:text-[var(--pb-brand-text)] cursor-pointer"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -109,7 +109,7 @@ export function CourseCarousel({ courses, autoPlayInterval = 5200 }) {
               type="button"
               onClick={goNext}
               aria-label="Next courses slide"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E4E0D8] bg-white text-[#141A24] transition-colors hover:border-[#1A4B8C] hover:bg-[#EBF2FA] hover:text-[#1A4B8C] cursor-pointer"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--pb-border)] bg-[var(--pb-card)] text-[var(--pb-ink)] transition-colors hover:border-[var(--pb-brand)] hover:bg-[var(--pb-brand-tint)] hover:text-[var(--pb-brand-text)] cursor-pointer"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -162,7 +162,7 @@ export function CourseCarousel({ courses, autoPlayInterval = 5200 }) {
                 aria-current={active ? 'true' : undefined}
                 className={cn(
                   'h-2 rounded-full transition-all duration-300 cursor-pointer',
-                  active ? 'w-8 bg-[#1A4B8C]' : 'w-2.5 bg-[#D8D3C8] hover:bg-[#94A3B8]'
+                  active ? 'w-8 bg-[var(--pb-brand)]' : 'w-2.5 bg-[var(--pb-border-strong)] hover:bg-[#94A3B8]'
                 )}
               />
             )

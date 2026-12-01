@@ -84,10 +84,10 @@ export function EnquiryForm({ preselectedCourse = '' }) {
 
   const inputClass = (fieldName) =>
     cn(
-      'mt-1.5 w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#171B26] placeholder:text-[#667085] transition-colors focus:outline-none',
+      'mt-1.5 w-full rounded-xl border bg-[var(--pb-card)] px-3.5 py-2.5 text-sm text-[#171B26] placeholder:text-[#667085] transition-colors focus:outline-none',
       errors[fieldName]
         ? 'border-[#DC2626] focus:border-[#DC2626]'
-        : 'border-[#D8D3C8] focus:border-[#1A4B8C]'
+        : 'border-[var(--pb-border-strong)] focus:border-[var(--pb-brand)]'
     )
 
   return (
@@ -95,9 +95,9 @@ export function EnquiryForm({ preselectedCourse = '' }) {
       onSubmit={handleSubmit}
       noValidate
       aria-label="Course enquiry form"
-      className="rounded-2xl border border-[#E4E0D8] bg-white p-6 shadow-[0_12px_36px_-18px_rgba(15,33,58,0.12)] sm:p-8"
+      className="rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-6 shadow-[0_12px_36px_-18px_rgba(15,33,58,0.12)] sm:p-8"
     >
-      <div className="border-b border-[#E4E0D8] pb-5">
+      <div className="border-b border-[var(--pb-border)] pb-5">
         <h2 className="font-display text-xl font-bold text-[#171B26] sm:text-2xl">
           Program Enquiry &amp; Application
         </h2>
@@ -319,12 +319,12 @@ export function EnquiryForm({ preselectedCourse = '' }) {
             onChange={handleChange}
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={errors.consent ? `${formId}-consent-error` : undefined}
-            className="mt-1 h-4 w-4 rounded border-[#D8D3C8] text-[#1A4B8C] focus:ring-[#1A4B8C]"
+            className="mt-1 h-4 w-4 rounded border-[var(--pb-border-strong)] text-[var(--pb-brand-text)] focus:ring-[var(--pb-brand)]"
           />
           <span>
             I agree to share my enquiry details so PrathamBridge can contact me regarding course
             information, in line with the{' '}
-            <Link to="/privacy-policy" className="font-medium text-[#1A4B8C] underline">
+            <Link to="/privacy-policy" className="font-medium text-[var(--pb-brand-text)] underline">
               Privacy Policy
             </Link>
             . <span className="text-[#DC2626]">*</span>
@@ -337,7 +337,7 @@ export function EnquiryForm({ preselectedCourse = '' }) {
         )}
       </div>
 
-      <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E4E0D8] pt-6">
+      <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--pb-border)] pt-6">
         <p className="text-xs text-[#667085]">
           All fields marked <span className="text-[#DC2626]">*</span> are required.
         </p>

@@ -1,18 +1,18 @@
-import { motion } from 'framer-motion'
+﻿import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { cn } from '../../utils/cn'
 
 const VARIANTS = {
   primary:
-    'bg-[#1A4B8C] text-white border border-[#1A4B8C] hover:bg-[#153B6E] hover:border-[#153B6E] shadow-xs',
+    'bg-[var(--pb-brand)] text-white border border-[var(--pb-brand)] hover:bg-[var(--pb-brand-hover)] hover:border-[var(--pb-brand-hover)] shadow-xs',
   secondary:
-    'bg-white text-[#141A24] border border-[#D8D3C8] hover:border-[#1A4B8C] hover:bg-[#F4F7FB]',
+    'bg-[var(--pb-card)] text-[var(--pb-ink)] border border-[var(--pb-border-strong)] hover:border-[var(--pb-brand)] hover:bg-[var(--pb-brand-tint)]',
   navy:
-    'bg-[#141A24] text-white border border-[#141A24] hover:bg-[#1F2937] shadow-xs',
+    'bg-[#141A24] text-white border border-[#24324C] hover:bg-[#1F2937] shadow-xs',
   teal:
     'bg-[#0F766E] text-white border border-[#0F766E] hover:bg-[#115E59] shadow-xs',
   ghost:
-    'bg-transparent text-[#141A24] border border-transparent hover:bg-[#EFECE5]',
+    'bg-transparent text-[var(--pb-ink)] border border-transparent hover:bg-[var(--pb-surface)]',
   outlineLight:
     'bg-transparent text-white border border-white/30 hover:bg-white/10 hover:border-white/50',
 }
