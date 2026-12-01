@@ -9,12 +9,11 @@ export const SITE_CONTENT = {
   // Sample contact info supplied temporarily until final client details are provided.
   contact: {
     isSample: true,
-    sampleNotice:
-      'Sample contact details shown while official details are being finalized. Use the enquiry form anytime for program questions.',
+    sampleNotice: 'Sample contact details shown while official details are finalized.',
     email: 'admissions@prathambridge.example',
     phone: '+91 98000 00000',
-    address: 'Sample Innovation Hub, Tech Corridor (Official address updating soon)',
-    officeHours: 'Mon – Sat · 10:00 AM – 6:30 PM IST (Sample hours)',
+    address: 'Sample Innovation Hub, Tech Corridor',
+    officeHours: 'Mon – Sat · 10:00 AM – 6:30 PM IST (Sample)',
     socials: [
       { label: 'LinkedIn', href: '#social-placeholder-linkedin', isPlaceholder: true },
       { label: 'GitHub', href: '#social-placeholder-github', isPlaceholder: true },
@@ -31,138 +30,123 @@ export const SITE_CONTENT = {
   ],
 
   hero: {
-    eyebrow: 'Industry-Oriented Technical Education',
-    headline: 'From Campus Theory to Industry-Ready Engineering.',
+    eyebrow: 'Campus to Industry Tech Training',
+    headline: 'From Campus Theory to Industry Skills.',
     subheadline:
-      'PrathamBridge helps college students close the gap between university syllabi and real software expectations through structured training, hands-on projects, and career preparation.',
+      'Practical courses, real-world projects, and interview prep built to make college students job-ready.',
     primaryCta: { label: 'Explore Courses', to: '/courses' },
     secondaryCta: { label: 'Apply Now', to: '/contact' },
-    corePillars: [
-      '22 Structured Tracks across 5 Core Domains',
-      'Project-First Engineering Curriculum',
-      'Interview & Portfolio Preparation',
-    ],
+    corePillars: ['22 Tech Tracks', 'Hands-On Projects', 'Career Readiness'],
   },
 
   trustIntro: {
-    eyebrow: 'Why PrathamBridge Exists',
-    title: 'Bridging the Gap Between Campus Learning and Industry Requirements.',
-    lead: 'Most students graduate knowing definitions and exam patterns—yet struggle when asked to build production features, debug real systems, or explain architectural tradeoffs in interviews.',
-    paragraphs: [
-      'PrathamBridge is built specifically for college students and fresh graduates who want structured, practical competence across Full Stack Development, Frontend Engineering, Mobile Apps, Core CS & DSA, and Specialized Tracks like Data Science & AI, DevOps, and Cyber Security.',
-      'Instead of passive video marathons, every program focuses on turning foundational theory into verifiable code, guided practical assignments, and portfolio projects aligned with what technology teams actually hire for.',
-    ],
+    eyebrow: 'Why PrathamBridge',
+    title: 'Bridging Campus Learning & Industry Requirements.',
+    lead: 'Degrees teach theory. Industry hires for execution. We turn classroom foundations into production engineering confidence.',
     highlights: [
       {
         label: 'Who It Helps',
-        text: 'Undergraduate students, final-year learners, and recent graduates transitioning into engineering roles.',
+        text: 'College students and graduates stepping into tech careers.',
       },
       {
-        label: 'What We Focus On',
-        text: 'Applied technical depth, clean architecture, structured problem-solving, and workplace readiness.',
+        label: 'How You Learn',
+        text: 'Structured labs, real projects, and clean engineering workflows.',
       },
       {
-        label: 'Broader Technical Scope',
-        text: 'Covering software, data, cloud/DevOps, and emerging engineering disciplines aligned with evolving industry roles.',
+        label: 'Career Focus',
+        text: 'Portfolio builds, DSA reasoning, and interview practice.',
       },
     ],
   },
 
   learningJourney: {
-    eyebrow: 'Structured Progression',
-    title: 'Learn → Build → Practice → Become Industry Ready',
-    subtitle:
-      'A disciplined four-stage pathway engineered to move learners steadily from concept clarity to confident execution.',
+    eyebrow: 'How It Works',
+    title: 'Learn → Build → Practice → Industry Ready',
+    subtitle: 'Four clear stages from core concepts to confident execution.',
     stages: [
       {
         step: '01',
         name: 'Learn',
-        headline: 'Concept Clarity First',
+        headline: 'Core Concepts First',
         description:
-          'Structured lectures break down core computer science principles, language mechanics, and architectural reasoning without skipping fundamentals.',
-        outcome: 'Clear mental models you can explain and adapt',
+          'Master language fundamentals and clean architecture without skipping the why.',
+        outcome: 'Strong technical fundamentals',
       },
       {
         step: '02',
         name: 'Build',
-        headline: 'Guided Practical Projects',
+        headline: 'Real Stack Projects',
         description:
-          'Apply each module immediately through hands-on assignments and real application builds instead of isolated toy snippets.',
-        outcome: 'Working repositories demonstrating engineering craft',
+          'Apply each module immediately by building APIs, UIs, databases, and apps.',
+        outcome: 'Verified GitHub repositories',
       },
       {
         step: '03',
         name: 'Practice',
-        headline: 'Problem Solving & Reviews',
+        headline: 'DSA & Debugging Drills',
         description:
-          'Strengthen debugging confidence, DSA problem-solving fluency, and clean coding habits through repeated structured practice.',
-        outcome: 'Fluency under real technical constraints',
+          'Sharpen algorithmic thinking, SQL fluency, and problem solving under pressure.',
+        outcome: 'Technical assessment fluency',
       },
       {
         step: '04',
         name: 'Industry Ready',
-        headline: 'Portfolio & Career Readiness',
+        headline: 'Portfolio & Interviews',
         description:
-          'Consolidate capstone work, refine resumes and technical portfolios, and practice explaining engineering decisions in mock interviews.',
-        outcome: 'Confident transition from campus to engineering teams',
+          'Polish your capstone, resume, and project walkthroughs for real interviews.',
+        outcome: 'Job-ready engineering confidence',
       },
     ],
   },
 
   whyChooseUs: {
-    eyebrow: 'The Educational Advantage',
-    title: 'Designed Around What Engineering Teams Actually Expect',
-    subtitle:
-      'No inflated shortcuts—just structured curriculum pathways, consistent hands-on output, and focused career readiness.',
+    eyebrow: 'Why Choose Us',
+    title: 'Built for Real Engineering Expectations',
+    subtitle: 'Focused training built around practical output.',
     items: [
       {
         id: 'curriculum',
-        title: 'Industry-Aligned Curriculum Structure',
-        description:
-          'Tracks map directly to modern stacks—from Core CS & DSA fundamentals to FullStack, Mobile, Data Science & AI, and DevOps.',
+        title: 'Industry-Aligned Stacks',
+        description: 'Courses map directly to Java, MERN, Python, Data, Cloud & Core CS.',
         tag: 'Relevance',
       },
       {
         id: 'projects',
-        title: 'Practical Project Experience',
-        description:
-          'Students graduate with concrete assignments and capstone builds that demonstrate implementation skill rather than certificates alone.',
+        title: 'Project-First Learning',
+        description: 'Graduate with real builds and assignments—not just certificates.',
         tag: 'Execution',
       },
       {
         id: 'hands-on',
-        title: 'Hands-On Technical Training',
-        description:
-          'Every concept is reinforced by writing, debugging, structuring databases, and integrating APIs in realistic workflows.',
+        title: 'Hands-On Labs',
+        description: 'Write, debug, query, and connect live services across every module.',
         tag: 'Practice',
       },
       {
         id: 'pathways',
-        title: 'Clear Learning Pathways',
-        description:
-          'Start with foundational Basic Courses (C, Core Java, DSA, RDBMS) or step straight into specialized FullStack, Frontend, Mobile, or Cloud tracks.',
-        tag: 'Progression',
+        title: 'Clear Pathways',
+        description: 'Start from Basic CS & DSA or jump straight into FullStack & Specialized tracks.',
+        tag: 'Structure',
       },
       {
         id: 'career',
-        title: 'Dedicated Career Preparation',
-        description:
-          'Integrated guidance on technical interviews, resume clarity, and engineering portfolio presentation alongside core coursework.',
+        title: 'Career Preparation',
+        description: 'Resume reviews, portfolio guidance, and mock interview practice.',
         tag: 'Readiness',
       },
     ],
   },
 
   placementPreview: {
-    eyebrow: 'Career & Placement Support',
-    title: 'Preparation That Turns Technical Skill Into Interview Confidence',
+    eyebrow: 'Placement Support',
+    title: 'Turn Technical Skill Into Interview Confidence',
     description:
-      'Becoming industry-ready requires more than completing modules. Our career support focuses on structured technical interview preparation, portfolio storytelling, and readiness reviews—without making fabricated placement claims.',
+      'Focused technical interview prep, portfolio coaching, and honest career guidance—with zero inflated claims.',
     points: [
-      'DSA & core engineering interview preparation',
-      'Portfolio, GitHub & project walkthrough coaching',
-      'Structured mock interview & feedback sessions',
-      'Honest career pathway guidance across roles',
+      'DSA & core engineering interview drills',
+      'GitHub & capstone portfolio coaching',
+      'Mock technical interviews & feedback',
+      'Guided role & career pathway clarity',
     ],
     ctaLabel: 'Explore Placement Support',
     ctaTo: '/placements',
@@ -170,94 +154,90 @@ export const SITE_CONTENT = {
 
   about: {
     eyebrow: 'About PrathamBridge',
-    title: 'Closing the Distance Between College Classrooms and Engineering Teams.',
+    title: 'Closing the Gap Between Campus & Industry.',
     intro:
-      'PrathamBridge is an educational technology initiative focused on helping college students transform academic awareness into practical software and technical readiness.',
+      'Practical technical education designed to turn college students into confident, project-ready engineers.',
     story: {
       isPlaceholder: true,
       heading: 'Our Story',
       badge: 'Story Placeholder — Pending Founder Narrative',
       paragraphs: [
-        '[Placeholder for Startup Story] PrathamBridge began with a straightforward observation across campuses: capable students were investing years into degree coursework yet encountering a steep wall when entering technical interviews and real development environments.',
-        '[Placeholder — Expand with verified founding milestones] Rather than adding another passive content library, the initiative is structured around guided technical pathways that unite computer science fundamentals, full-stack & specialized engineering stacks, and disciplined career preparation.',
+        '[Placeholder] PrathamBridge started with one clear insight: capable students learn degree theory but rarely get guided practice building real software systems.',
+        '[Placeholder] We unify CS fundamentals, modern development stacks, and career prep into clear, hands-on learning tracks.',
       ],
     },
     mission: {
       label: 'Our Mission',
-      text: 'To equip college students across technical disciplines with practical engineering habits, real project experience, and the confidence to step directly into modern technology roles.',
+      text: 'Equip students with practical engineering habits, real projects, and career confidence.',
     },
     vision: {
       label: 'Our Vision',
-      text: 'A higher-education ecosystem where every motivated student—regardless of campus tier—has clear, structured access to industry-standard technical training and honest career guidance.',
+      text: 'Make industry-standard technical training accessible to motivated students across every campus.',
     },
     philosophy: {
       heading: 'Educational Philosophy',
       principles: [
         {
           title: 'Depth Over Memorization',
-          description:
-            'Understanding why architectures, queries, and algorithms work beats copying boilerplate patterns.',
+          description: 'Understand how systems, queries, and algorithms work from first principles.',
         },
         {
-          title: 'Learning by Shipping',
-          description:
-            'Students internalize engineering trade-offs fastest when building structured assignments and real multi-part applications.',
+          title: 'Learn by Building',
+          description: 'Turn every concept into working code, APIs, and applied mini-projects.',
         },
         {
-          title: 'Honest Expectations',
-          description:
-            'Real career readiness comes from consistent skill execution, debugging resilience, and clear communication—never shortcuts.',
+          title: 'Honest Guidance',
+          description: 'Real hiring readiness built on skill and execution—never shortcuts.',
         },
       ],
     },
     bridgeComparison: {
-      heading: 'How We Bridge Campus & Industry',
+      heading: 'Campus Theory vs. Industry Standard',
       rows: [
         {
-          dimension: 'Code Execution',
-          campus: 'Isolated lab programs written to pass semester exams',
-          industry: 'Modular, readable applications with Git history, validation, and testing',
+          dimension: 'Code Quality',
+          campus: 'Isolated lab snippets for exams',
+          industry: 'Modular apps with Git, validation & clean structure',
         },
         {
-          dimension: 'Technology Scope',
-          campus: 'Disconnected theory across separate subjects',
-          industry: 'Unified stacks connecting UI, APIs, databases, and deployment workflows',
+          dimension: 'Tech Stack',
+          campus: 'Disconnected theory subjects',
+          industry: 'Connected UI, APIs, databases & deployment',
         },
         {
           dimension: 'Problem Solving',
-          campus: 'Memorized solutions without complexity reasoning',
-          industry: 'Structured DSA thinking and debugging under constraints',
+          campus: 'Rote memorization of answers',
+          industry: 'Algorithmic reasoning & live debugging',
         },
         {
           dimension: 'Career Readiness',
-          campus: 'Generic resumes with academic mini-projects only',
-          industry: 'Verified portfolios, documented projects, and interview fluency',
+          campus: 'Generic academic resumes',
+          industry: 'Documented portfolios & interview fluency',
         },
       ],
     },
     methodology: [
       {
         step: '01',
-        title: 'Structured Core Lectures',
-        detail: 'Clear conceptual sessions mapped directly to foundational and modern tech requirements.',
+        title: 'Core Lectures',
+        detail: 'Clear sessions focused on practical foundations.',
       },
       {
         step: '02',
-        title: 'Practical Assignments',
-        detail: 'Incremental coding tasks designed to reinforce every topic with hands-on implementation.',
+        title: 'Guided Labs',
+        detail: 'Hands-on coding tasks after every topic.',
       },
       {
         step: '03',
-        title: 'Applied Capstone Builds',
-        detail: 'Realistic applications combining frontend, backend, database, or analytical workflows.',
+        title: 'Capstone Builds',
+        detail: 'End-to-end projects mirroring real workflows.',
       },
       {
         step: '04',
-        title: 'Readiness & Career Reviews',
-        detail: 'Technical Q&A practice, project walkthroughs, and structured interview preparation.',
+        title: 'Career Reviews',
+        detail: 'Project walkthroughs and mock interview Q&A.',
       },
     ],
-    // Leave team members empty until verified leadership/faculty profiles are supplied.
     team: {
       showPlaceholderNote: true,
       members: [],
@@ -265,17 +245,17 @@ export const SITE_CONTENT = {
   },
 
   finalCta: {
-    eyebrow: 'Start Your Transition',
-    title: 'Ready to Move Beyond Classroom Theory?',
+    eyebrow: 'Get Started',
+    title: 'Ready to Build Industry-Ready Skills?',
     description:
-      'Explore our structured programs across Full Stack, Frontend, Mobile, Basic CS, and Specialized Tracks—or submit an enquiry to discuss the right pathway for your goals.',
-    primaryCta: { label: 'Browse All 22 Courses', to: '/courses' },
-    secondaryCta: { label: 'Submit an Enquiry', to: '/contact' },
+      'Browse our 22 technical programs or send an enquiry for upcoming batch guidance.',
+    primaryCta: { label: 'Browse All Courses', to: '/courses' },
+    secondaryCta: { label: 'Apply Now', to: '/contact' },
   },
 
   footer: {
     companySummary:
-      'Industry-oriented technology training helping college students build practical skills, real engineering projects, and structured career readiness.',
+      'Helping college students turn academic knowledge into practical engineering skills and career readiness.',
     quickLinks: [
       { label: 'Home', path: '/' },
       { label: 'About Us', path: '/about' },

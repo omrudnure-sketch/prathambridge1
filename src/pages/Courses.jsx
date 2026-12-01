@@ -63,10 +63,9 @@ export default function Courses() {
             <h1 className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[#171B26] sm:text-4xl lg:text-[2.6rem]">
               Technical Courses Built for Industry Readiness
             </h1>
-            <p className="mt-3.5 max-w-2xl text-base leading-relaxed text-[#526075] sm:text-lg">
-              Select a domain or search by technology to inspect module outlines, core tools, and
-              project pathways. Click <strong>Enroll Now</strong> on any course to pre-fill your
-              enquiry.
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-[#526075]">
+              Filter by domain or search by technology, then click <strong>Enroll Now</strong> or{' '}
+              <strong>Explore Now</strong>.
             </p>
           </Reveal>
         </div>
@@ -141,10 +140,7 @@ export default function Courses() {
           <div className="mt-6 flex items-center justify-between border-b border-[#E2E8F0] pb-4 text-xs text-[#526075]">
             <span>
               Showing <strong className="text-[#171B26]">{filteredCourses.length}</strong> of{' '}
-              {COURSES.length} programs
-            </span>
-            <span className="hidden sm:inline">
-              Module syllabi &amp; schedules clearly noted as structured templates pending batch confirmation
+              {COURSES.length} courses
             </span>
           </div>
 

@@ -109,32 +109,22 @@ export default function Home() {
                 </Button>
               </motion.div>
 
-              <motion.ul
-                initial="hidden"
-                animate="visible"
-                variants={{
-                  hidden: {},
-                  visible: { transition: { delayChildren: 0.3, staggerChildren: 0.08 } },
-                }}
-                className="mt-8 space-y-2.5 border-t border-[#E2E8F0] pt-6"
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.45, delay: 0.3 }}
+                className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-[#E2E8F0] pt-6"
               >
                 {SITE_CONTENT.hero.corePillars.map((pillar) => (
-                  <motion.li
-                    key={pillar}
-                    variants={{
-                      hidden: { opacity: 0, x: -10 },
-                      visible: { opacity: 1, x: 0, transition: { duration: 0.35 } },
-                    }}
-                    className="flex items-center gap-2.5 text-sm text-[#334155]"
-                  >
+                  <span key={pillar} className="inline-flex items-center gap-2 text-sm font-medium text-[#334155]">
                     <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
                     <span>{pillar}</span>
-                  </motion.li>
+                  </span>
                 ))}
-              </motion.ul>
+              </motion.div>
             </div>
 
-            {/* Custom interactive educational bridge visual */}
+            {/* Clean editorial visual */}
             <div className="lg:col-span-6">
               <HeroBridgeVisual />
             </div>
@@ -143,9 +133,9 @@ export default function Home() {
       </section>
 
       {/* 2. TRUST & INTRODUCTION SECTION */}
-      <section className="border-b border-[#E2E8F0] bg-[#F6F8FA] py-16 sm:py-22">
+      <section className="border-b border-[#E2E8F0] bg-[#F6F8FA] py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <Reveal className="lg:col-span-5">
               <SectionHeading
                 eyebrow={SITE_CONTENT.trustIntro.eyebrow}
@@ -154,22 +144,14 @@ export default function Home() {
               />
             </Reveal>
 
-            <div className="space-y-6 lg:col-span-7">
-              <Reveal delay={0.08}>
-                <div className="space-y-4 text-base leading-relaxed text-[#334155]">
-                  {SITE_CONTENT.trustIntro.paragraphs.map((para) => (
-                    <p key={para}>{para}</p>
-                  ))}
-                </div>
-              </Reveal>
-
-              <StaggerGroup className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-3">
+            <div className="lg:col-span-7">
+              <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 {SITE_CONTENT.trustIntro.highlights.map((item) => (
                   <StaggerItem key={item.label}>
                     <motion.div
                       whileHover={{ y: -3 }}
                       transition={{ duration: 0.18 }}
-                      className="h-full rounded-xl border border-[#E2E8F0] bg-white p-4 transition-colors hover:border-[#93C5FD]"
+                      className="h-full rounded-xl border border-[#E2E8F0] bg-white p-5 transition-colors hover:border-[#93C5FD]"
                     >
                       <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
                         {item.label}

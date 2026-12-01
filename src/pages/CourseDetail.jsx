@@ -103,13 +103,9 @@ export default function CourseDetail() {
             <div className="space-y-10 lg:col-span-8">
               {/* Curriculum Notice */}
               {course.isCurriculumPlaceholder && (
-                <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-4 text-sm text-[#92400E]">
-                  <p className="font-semibold">Structured Curriculum Placeholder Notice</p>
-                  <p className="mt-1 text-xs leading-relaxed">
-                    Course title and category are confirmed. The module outline, assignments, and
-                    project templates below illustrate how this track is structured until the final
-                    batch syllabus and exact duration are confirmed.
-                  </p>
+                <div className="rounded-xl border border-[#BFDBFE] bg-[#EFF6FF] px-4 py-3 text-xs leading-relaxed text-[#1E3A8A]">
+                  <strong>Syllabus Template:</strong> Module outlines below are placeholders—final
+                  lecture schedules and duration are confirmed before batch start.
                 </div>
               )}
 
@@ -246,8 +242,7 @@ export default function CourseDetail() {
                 </div>
 
                 <p className="mt-4 text-xs leading-relaxed text-[#667085]">
-                  Clicking Apply Now pre-selects <strong>{course.title}</strong> on our enquiry form
-                  so our team can respond with batch schedules and syllabus updates.
+                  Pre-selects <strong>{course.title}</strong> in your enquiry.
                 </p>
               </div>
             </aside>

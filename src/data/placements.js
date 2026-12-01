@@ -1,70 +1,61 @@
 export const PLACEMENTS_CONTENT = {
-  eyebrow: 'Career Development & Placement Readiness',
-  title: 'Structured Preparation for Real Technical Hiring.',
+  eyebrow: 'Career & Placement Support',
+  title: 'Practical Preparation for Real Tech Hiring.',
   intro:
-    'Placements are an outcome of solid technical fundamentals, verifiable project execution, and clear interview communication. Our career support program guides students step by step through each stage of readiness.',
+    'Strong fundamentals, verifiable projects, and clear interview communication—structured step by step.',
 
   preparationProcess: [
     {
       step: '01',
-      title: 'Technical Foundations & Problem Solving',
-      description:
-        'Strengthen core programming, DSA reasoning, RDBMS querying, and domain fundamentals tested in initial technical screening rounds.',
+      title: 'Core & DSA Mastery',
+      description: 'Strengthen coding logic, SQL queries, and problem-solving speed for screening rounds.',
     },
     {
       step: '02',
-      title: 'Portfolio & Project Documentation',
-      description:
-        'Transform coursework into clean, well-documented GitHub repositories with clear READMEs, architecture notes, and live demos where applicable.',
+      title: 'Project & GitHub Polish',
+      description: 'Package coursework into clean repositories with architecture notes and clear READMEs.',
     },
     {
       step: '03',
-      title: 'Resume & Technical Profile Review',
-      description:
-        'Structure concise, honest engineering resumes that spotlight technical skills, real project ownership, and measurable problem solving.',
+      title: 'Resume Review',
+      description: 'Build concise engineering resumes highlighting stack skills and real project ownership.',
     },
     {
       step: '04',
-      title: 'Mock Technical & Project Interviews',
-      description:
-        'Practice explaining system decisions, debugging live problems, and answering core stack questions with structured feedback.',
+      title: 'Mock Interviews',
+      description: 'Practice coding questions and system walkthroughs with structured feedback.',
     },
     {
       step: '05',
-      title: 'Career Strategy & Opportunity Guidance',
-      description:
-        'Receive practical guidance on role alignment, application readiness, and continuous improvement across hiring cycles.',
+      title: 'Career Guidance',
+      description: 'Align your technical strengths with FullStack, Frontend, Mobile, Data, or Cloud roles.',
     },
   ],
 
   supportPillars: [
     {
       id: 'interview-prep',
-      title: 'Technical Interview Preparation',
-      status: 'Core Career Module',
-      description:
-        'Focused practice on data structures, SQL/RDBMS queries, core language internals, and stack-specific engineering questions.',
+      title: 'Technical Interview Prep',
+      status: 'Core Module',
+      description: 'Targeted drills across DSA, SQL/RDBMS, and stack-specific engineering questions.',
     },
     {
       id: 'resume-portfolio',
       title: 'Resume & Portfolio Guidance',
       status: 'Guided Support',
-      description:
-        'Iterative refinement of student resumes, GitHub profiles, and project presentation so recruiters immediately see practical skill.',
+      description: 'Clear presentation of your GitHub repos, capstones, and technical stack.',
     },
     {
       id: 'mock-interviews',
-      title: 'Mock Interviews & Feedback',
-      status: 'Practice Sessions',
-      description:
-        'Simulated technical discussions covering coding logic, project architecture, and communication clarity under realistic interview conditions.',
+      title: 'Mock Interviews',
+      status: 'Practice',
+      description: 'Simulated technical interviews with actionable feedback on clarity and logic.',
     },
     {
       id: 'career-guidance',
-      title: 'Ongoing Career Guidance',
-      status: 'Advisory Support',
-      description:
-        'Clear alignment between student strengths and suitable tracks across full-stack, frontend, mobile, data, cloud, and QA/DevOps roles.',
+      title: 'Career Pathway Guidance',
+      status: 'Advisory',
+      description: 'Practical support matching your skill track to suitable engineering openings.',
     },
   ],
 
@@ -76,24 +67,24 @@ export const PLACEMENTS_CONTENT = {
 
   faqs: [
     {
-      question: 'Does PrathamBridge promise guaranteed job placement?',
+      question: 'Do you promise guaranteed job placements?',
       answer:
-        'No responsible engineering program should sell fake guarantees. We focus on what actually gets students hired: strong foundational skills, practical projects, rigorous technical interview preparation, resume/portfolio guidance, and structured career support.',
+        'No—we avoid fake guarantees and focus on what gets candidates hired: hands-on skills, real projects, interview drills, and portfolio guidance.',
     },
     {
-      question: 'When does career and placement preparation begin?',
+      question: 'When does placement preparation start?',
       answer:
-        'Readiness habits—clean code, Git workflows, and project documentation—start during technical training itself, followed by dedicated resume reviews, DSA reinforcement, and mock interviews as projects mature.',
+        'Clean coding and Git habits start from Module 1, followed by dedicated resume reviews and mock interviews as your projects mature.',
     },
     {
-      question: 'Which students benefit most from these career preparation tracks?',
+      question: 'Who is this program built for?',
       answer:
-        'College students across CS, IT, and allied technical branches—as well as recent graduates looking to bridge gaps in practical stack skills, DSA, or portfolio depth—benefit from structured preparation.',
+        'College students and recent graduates looking to turn classroom concepts into job-ready engineering portfolios.',
     },
     {
-      question: 'How do I choose between FullStack, Basic Courses, and Specialized tracks?',
+      question: 'How do I pick the right course track?',
       answer:
-        'If you are early in college or strengthening fundamentals, Basic Courses (C, Core Java, DSA, RDBMS) build essential groundwork. If you are ready for end-to-end engineering or domain roles, explore FullStack, Frontend, Mobile, or Specialized tracks—or reach out via our Contact page for guidance.',
+        'Start with Basic Courses (C, Core Java, DSA, RDBMS) for fundamentals, or pick FullStack, Frontend, Mobile, or Specialized tracks based on your goal.',
     },
   ],
 }
