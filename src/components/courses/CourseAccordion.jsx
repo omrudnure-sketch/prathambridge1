@@ -1,0 +1,152 @@
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { CheckCircle2, ChevronDown, FolderGit2, Wrench } from 'lucide-react'
+import { cn } from '../../utils/cn'
+
+export function CourseAccordion({ modules, isPlaceholder = false }) {
+  const [openIds, setOpenIds] = useState(() => (modules[0] ? [modules[0].id] : []))
+
+  const toggleModule = (id) => {
+    setOpenIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    )
+  }
+
+  const allExpanded = openIds.length === modules.length
+
+  const toggleAll = () => {
+    setOpenIds(allExpanded ? [] : modules.map((mod) => mod.id))
+  }
+
+  return (
+    <div>
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className="font-display text-lg font-bold text-[#171B26] sm:text-xl">
+            Structured Curriculum Modules
+          </h3>
+          {isPlaceholder && (
+            <p className="mt-1 text-xs text-[#526075]">
+              Structured syllabus template shown below — final module details are confirmed prior to cohort start.
+            </p>
+          )}
+        </div>
+        <button
+          type="button"
+          onClick={toggleAll}
+          className="rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-medium text-[#334155] transition-colors hover:bg-[#F6F8FA] hover:text-[#171B26] cursor-pointer"
+        >
+          {allExpanded ? 'Collapse All Modules' : 'Expand All Modules'}
+        </button>
+      </div>
+
+      <div className="space-y-3">
+        {modules.map((mod) => {
+          const isOpen = openIds.includes(mod.id)
+          const panelId = `panel-${mod.id}`
+          const buttonId = `button-${mod.id}`
+
+          return (
+            <div
+              key={mod.id}
+              className={cn(
+                'overflow-hidden rounded-xl border bg-white transition-colors',
+                isOpen ? 'border-[#93C5FD]' : 'border-[#E2E8F0]'
+              )}
+            >
+              <button
+                id={buttonId}
+                type="button"
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                onClick={() => toggleModule(mod.id)}
+                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[#F8FAFC] cursor-pointer"
+              >
+                <div className="flex items-center gap-3.5">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#EFF6FF] font-mono text-xs font-semibold text-[#1D4ED8]">
+                    {mod.code}
+                  </span>
+                  <div>
+                    <span className="block font-display text-sm font-semibold text-[#171B26] sm:text-base">
+                      {mod.title}
+                    </span>
+                    {mod.isPlaceholder && (
+                      <span className="mt-0.5 inline-block font-mono text-[11px] text-[#667085]">
+                        Curriculum Template (Pending Final Syllabus)
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <ChevronDown
+                  className={cn(
+                    'h-5 w-5 shrink-0 text-[#526075] transition-transform duration-200',
+                    isOpen && 'rotate-180 text-[#1D4ED8]'
+                  )}
+                  aria-hidden="true"
+                />
+              </button>
+
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="border-t border-[#E2E8F0] bg-[#FAFBFD] px-5 py-5">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#526075]">
+                        Topics Covered
+                      </p>
+                      <ul className="mt-2.5 space-y-2">
+                        {mod.topics.map((topic) => (
+                          <li
+                            key={topic}
+                            className="flex items-start gap-2.5 text-sm text-[#334155]"
+                          >
+                            <CheckCircle2
+                              className="mt-0.5 h-4 w-4 shrink-0 text-[#0D9488]"
+                              aria-hidden="true"
+                            />
+                            <span>{topic}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <div className="rounded-lg border border-[#E2E8F0] bg-white p-3.5">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#171B26]">
+                            <Wrench className="h-3.5 w-3.5 text-[#1D4ED8]" aria-hidden="true" />
+                            <span>Practical Assignment</span>
+                          </div>
+                          <p className="mt-1.5 text-xs leading-relaxed text-[#526075]">
+                            {mod.assignment}
+                          </p>
+                        </div>
+
+                        <div className="rounded-lg border border-[#E2E8F0] bg-white p-3.5">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#171B26]">
+                            <FolderGit2 className="h-3.5 w-3.5 text-[#0D9488]" aria-hidden="true" />
+                            <span>Applied Project</span>
+                          </div>
+                          <p className="mt-1.5 text-xs leading-relaxed text-[#526075]">
+                            {mod.project}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          )
+        })}
+      </div>
+    </div>
+  )
+}

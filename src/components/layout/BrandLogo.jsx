@@ -1,0 +1,57 @@
+import { cn } from '../../utils/cn'
+
+export function BrandLogo({ dark = false, className }) {
+  return (
+    <span className={cn('inline-flex items-center gap-2.5', className)}>
+      <svg
+        width="36"
+        height="36"
+        viewBox="0 0 40 40"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        className="shrink-0"
+      >
+        <rect
+          width="40"
+          height="40"
+          rx="10"
+          fill={dark ? '#1E3A5F' : '#0F213A'}
+        />
+        <path
+          d="M8 26.5C11.5 19.5 16 15.5 20 15.5C24 15.5 28.5 19.5 32 26.5"
+          stroke="#FFFFFF"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+        <path
+          d="M11 26.5H29"
+          stroke="#38BDF8"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+        <circle cx="11" cy="26.5" r="2.2" fill="#0D9488" />
+        <circle cx="29" cy="26.5" r="2.2" fill="#0D9488" />
+        <circle cx="20" cy="15.5" r="2.2" fill="#FFFFFF" />
+      </svg>
+      <span className="flex flex-col leading-none">
+        <span
+          className={cn(
+            'font-display text-lg font-bold tracking-tight',
+            dark ? 'text-white' : 'text-[#171B26]'
+          )}
+        >
+          Pratham<span className={dark ? 'text-[#60A5FA]' : 'text-[#1D4ED8]'}>Bridge</span>
+        </span>
+        <span
+          className={cn(
+            'mt-0.5 text-[10px] font-medium tracking-wider uppercase',
+            dark ? 'text-slate-400' : 'text-[#667085]'
+          )}
+        >
+          Campus to Industry
+        </span>
+      </span>
+    </span>
+  )
+}
