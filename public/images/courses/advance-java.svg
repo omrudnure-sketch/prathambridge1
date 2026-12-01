@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B192E"/>
+      <stop offset="100%" stop-color="#1D3557"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+    <rect width="640" height="360" fill="url(#grid)"/>
+    <g transform="translate(88, 72)">
+      <rect width="128" height="44" rx="10" fill="#1D4ED8"/><text x="64" y="27" text-anchor="middle" fill="#FFF" font-family="monospace" font-size="14">HTTP Client</text>
+      <rect x="168" width="136" height="44" rx="10" fill="#0F766E"/><text x="236" y="27" text-anchor="middle" fill="#FFF" font-family="monospace" font-size="14">Servlets / JSP</text>
+      <rect x="344" width="124" height="44" rx="10" fill="#334155"/><text x="406" y="27" text-anchor="middle" fill="#FFF" font-family="monospace" font-size="14">JDBC + SQL</text>
+      <line x1="128" y1="22" x2="168" y2="22" stroke="#93C5FD" stroke-width="3"/>
+      <line x1="304" y1="22" x2="344" y2="22" stroke="#5EEAD4" stroke-width="3"/>
+    </g>
+    <text x="320" y="212" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="44" font-weight="800">Advance Java</text>
+    <text x="320" y="248" text-anchor="middle" fill="#93C5FD" font-family="monospace" font-size="14">JDBC · SERVLETS · JSP · MVC WEB FLOW</text>
+</svg>

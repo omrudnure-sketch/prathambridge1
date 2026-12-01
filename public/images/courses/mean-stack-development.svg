@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+    <rect width="640" height="360" fill="url(#grid)"/>
+    <line x1="125" y1="162" x2="515" y2="162" stroke="#334155" stroke-width="3" stroke-dasharray="6 6"/>
+    <g transform="translate(80, 114)">
+      <rect width="90" height="96" rx="16" fill="#064E3B" stroke="#10B981" stroke-width="2"/>
+      <text x="45" y="58" text-anchor="middle" fill="#34D399" font-family="system-ui, sans-serif" font-size="38" font-weight="800">M</text>
+      <text x="45" y="80" text-anchor="middle" fill="#A7F3D0" font-family="monospace" font-size="11">MongoDB</text>
+    </g>
+    <g transform="translate(205, 114)">
+      <rect width="90" height="96" rx="16" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+      <text x="45" y="58" text-anchor="middle" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="38" font-weight="800">E</text>
+      <text x="45" y="80" text-anchor="middle" fill="#CBD5E1" font-family="monospace" font-size="11">Express</text>
+    </g>
+    <g transform="translate(330, 114)">
+      <rect width="90" height="96" rx="16" fill="#7F1D1D" stroke="#F87171" stroke-width="2"/>
+      <text x="45" y="58" text-anchor="middle" fill="#FCA5A5" font-family="system-ui, sans-serif" font-size="38" font-weight="800">A</text>
+      <text x="45" y="80" text-anchor="middle" fill="#FECACA" font-family="monospace" font-size="11">Angular</text>
+    </g>
+    <g transform="translate(455, 114)">
+      <rect width="90" height="96" rx="16" fill="#14532D" stroke="#4ADE80" stroke-width="2"/>
+      <text x="45" y="58" text-anchor="middle" fill="#86EFAC" font-family="system-ui, sans-serif" font-size="38" font-weight="800">N</text>
+      <text x="45" y="80" text-anchor="middle" fill="#BBF7D0" font-family="monospace" font-size="11">Node.js</text>
+    </g>
+    <text x="320" y="280" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="28" font-weight="800">MEAN Stack Engineering</text>
+</svg>

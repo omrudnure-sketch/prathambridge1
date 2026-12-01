@@ -190,7 +190,19 @@ export default function CourseDetail() {
 
             {/* Right Sticky Program Summary & Apply Box */}
             <aside className="lg:col-span-4">
-              <div className="sticky top-24 rounded-2xl border border-[#E2E8F0] bg-[#FAFBFD] p-6">
+              <div className="sticky top-24 rounded-2xl border border-[#E2E8F0] bg-[#FAFBFD] p-5 sm:p-6">
+                <div className="mb-5 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white">
+                  <div className="aspect-[16/9] w-full">
+                    <img
+                      src={course.bannerImage}
+                      alt={course.bannerAlt}
+                      width={640}
+                      height={360}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                </div>
+
                 <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
                   Program Snapshot
                 </p>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#171B26"/>
+      <stop offset="100%" stop-color="#1E3A5F"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+    <rect width="640" height="360" fill="url(#grid)"/>
+    <rect x="64" y="68" width="512" height="224" rx="18" fill="rgba(15,23,42,0.75)" stroke="rgba(148,163,184,0.25)"/>
+    <text x="104" y="142" fill="#F97316" font-family="monospace" font-size="15">public class CoreJava {</text>
+    <text x="128" y="176" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="44" font-weight="800">Core Java</text>
+    <text x="128" y="212" fill="#7DD3FC" font-family="monospace" font-size="14">OOP · Collections · Exceptions · JVM</text>
+    <text x="104" y="248" fill="#F97316" font-family="monospace" font-size="15">}</text>
+</svg>

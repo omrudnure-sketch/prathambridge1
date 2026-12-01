@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#14233C"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+    <rect width="640" height="360" fill="url(#grid)"/>
+    <g opacity="0.48" font-family="monospace" font-size="13">
+      <text x="28" y="44" fill="#64748B">from django.urls import path</text>
+      <text x="28" y="68" fill="#38BDF8">class FullStackView(APIView):</text>
+      <text x="48" y="92" fill="#94A3B8">def get(self, request):</text>
+      <text x="68" y="116" fill="#34D399">return Response({"status": "ready"})</text>
+      <text x="28" y="298" fill="#64748B"># Python · Django · Frontend · REST APIs</text>
+      <text x="28" y="322" fill="#475569">urlpatterns = [path("api/", FullStackView.as_view())]</text>
+    </g>
+    <rect x="130" y="120" width="380" height="118" rx="18" fill="rgba(11,18,32,0.82)" stroke="rgba(148,163,184,0.22)"/>
+    <!-- Python Emblem -->
+    <g transform="translate(172, 144)">
+      <path d="M34 4C18 4 19 11 19 11V19H35V22H13C13 22 4 21 4 35C4 49 12 48 12 48H17V40C17 40 16.5 32 25 32H40C40 32 48 32 48 24V12C48 12 49 4 34 4ZM27 9.5C28.8 9.5 30.2 10.9 30.2 12.7C30.2 14.5 28.8 15.9 27 15.9C25.2 15.9 23.8 14.5 23.8 12.7C23.8 10.9 25.2 9.5 27 9.5Z" fill="#387EB8"/>
+      <path d="M35 66C51 66 50 59 50 59V51H34V48H56C56 48 65 49 65 35C65 21 57 22 57 22H52V30C52 30 52.5 38 44 38H29C29 38 21 38 21 46V58C21 58 20 66 35 66ZM42 60.5C40.2 60.5 38.8 59.1 38.8 57.3C38.8 55.5 40.2 54.1 42 54.1C43.8 54.1 45.2 55.5 45.2 57.3C45.2 59.1 43.8 60.5 42 60.5Z" fill="#FFC331"/>
+    </g>
+    <text x="262" y="191" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="44" font-weight="700" letter-spacing="-1">python</text>
+    <text x="264" y="217" fill="#94A3B8" font-family="monospace" font-size="13" letter-spacing="1.5">FULLSTACK TRACK</text>
+</svg>

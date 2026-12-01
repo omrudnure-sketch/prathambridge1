@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E1018"/>
+      <stop offset="100%" stop-color="#171B26"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+    <rect width="640" height="360" fill="url(#grid)"/>
+    <g transform="translate(152, 74)">
+      <polygon points="80,8 152,34 140,132 80,164 20,132 8,34" fill="#DD0031"/>
+      <polygon points="80,8 152,34 140,132 80,164" fill="#C3002F"/>
+      <path d="M80 34L42 122H57L65 102H95L103 122H118L80 34ZM71 89L80 65L89 89H71Z" fill="#FFFFFF"/>
+    </g>
+    <text x="342" y="158" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="40" font-weight="800">Angular</text>
+    <text x="344" y="190" fill="#FDA4AF" font-family="monospace" font-size="14">TypeScript · RxJS · SPA</text>
+    <rect x="344" y="212" width="142" height="28" rx="6" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
+    <text x="415" y="230" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="12">@Component({ ... })</text>
+</svg>

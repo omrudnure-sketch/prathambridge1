@@ -563,6 +563,8 @@ const RAW_COURSES = [
 
 export const COURSES = RAW_COURSES.map((course) => ({
   ...course,
+  bannerImage: `/images/courses/${course.slug}.svg`,
+  bannerAlt: `${course.title} — ${course.category} program visual`,
   duration: null,
   durationDisplay: 'Schedule shared on enquiry',
   isDurationPlaceholder: true,

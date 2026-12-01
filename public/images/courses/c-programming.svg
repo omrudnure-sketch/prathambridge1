@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+    <rect width="640" height="360" fill="url(#grid)"/>
+    <polygon points="210,82 288,126 288,214 210,258 132,214 132,126" fill="#1D4ED8" stroke="#60A5FA" stroke-width="4"/>
+    <text x="210" y="198" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="88" font-weight="900">C</text>
+    <text x="330" y="146" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="34" font-weight="800">C Programming</text>
+    <text x="332" y="182" fill="#93C5FD" font-family="monospace" font-size="14">int *ptr = &amp;logic;</text>
+    <text x="332" y="210" fill="#94A3B8" font-family="monospace" font-size="13">Pointers · Arrays · Memory</text>
+</svg>

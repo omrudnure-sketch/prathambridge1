@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8"/>
+      <stop offset="100%" stop-color="#0A2463"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+    <rect width="640" height="360" fill="url(#grid)"/>
+    <!-- Tilted glass platform -->
+    <polygon points="355,215 565,165 615,245 405,305" fill="rgba(255,255,255,0.18)" stroke="rgba(255,255,255,0.45)" stroke-width="3"/>
+    <text x="36" y="156" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="800" letter-spacing="0.5">DOT NET</text>
+    <text x="36" y="204" fill="#E0F2FE" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700">Development</text>
+    <text x="455" y="220" text-anchor="middle" fill="#0B1220" font-family="system-ui, -apple-system, sans-serif" font-size="96" font-weight="900" letter-spacing="-4">.net</text>
+    <text x="36" y="314" fill="#93C5FD" font-family="monospace" font-size="13" letter-spacing="1.5">C# · ASP.NET · SQL SERVER · FULLSTACK</text>
+</svg>

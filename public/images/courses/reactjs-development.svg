@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1324"/>
+      <stop offset="100%" stop-color="#112240"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+    <rect width="640" height="360" fill="url(#grid)"/>
+    <!-- React Atom -->
+    <g transform="translate(185, 160)" stroke="#38BDF8" stroke-width="4" fill="none">
+      <circle cx="0" cy="0" r="10" fill="#38BDF8" stroke="none"/>
+      <ellipse rx="68" ry="26"/>
+      <ellipse rx="68" ry="26" transform="rotate(60)"/>
+      <ellipse rx="68" ry="26" transform="rotate(120)"/>
+    </g>
+    <text x="292" y="160" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="44" font-weight="800">React.js</text>
+    <text x="294" y="192" fill="#7DD3FC" font-family="monospace" font-size="14">Hooks · Router · Modern UI</text>
+    <text x="294" y="226" fill="#94A3B8" font-family="monospace" font-size="13">&lt;Component state={ready} /&gt;</text>
+</svg>

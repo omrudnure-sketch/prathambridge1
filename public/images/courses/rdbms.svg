@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B2229"/>
+      <stop offset="100%" stop-color="#0F213A"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+    <rect width="640" height="360" fill="url(#grid)"/>
+    <!-- DB cylinder -->
+    <g transform="translate(115, 92)">
+      <ellipse cx="64" cy="24" rx="56" ry="18" fill="#0D9488"/>
+      <path d="M8 24V136C8 146 33 154 64 154C95 154 120 146 120 136V24" fill="#115E59" stroke="#5EEAD4" stroke-width="3"/>
+      <ellipse cx="64" cy="24" rx="56" ry="18" fill="#14B8A6" stroke="#99F6E4" stroke-width="3"/>
+      <path d="M8 62C8 72 33 80 64 80C95 80 120 72 120 62" stroke="#5EEAD4" stroke-width="3" fill="none"/>
+      <path d="M8 100C8 110 33 118 64 118C95 118 120 110 120 100" stroke="#5EEAD4" stroke-width="3" fill="none"/>
+    </g>
+    <text x="285" y="156" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="48" font-weight="800">RDBMS</text>
+    <text x="287" y="192" fill="#5EEAD4" font-family="monospace" font-size="15">SELECT * FROM tables</text>
+    <text x="287" y="220" fill="#CBD5E1" font-family="monospace" font-size="13">SQL · Joins · Normalization</text>
+</svg>

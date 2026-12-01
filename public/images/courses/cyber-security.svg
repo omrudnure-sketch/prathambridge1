@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#07111E"/>
+      <stop offset="100%" stop-color="#11243E"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+    <rect width="640" height="360" fill="url(#grid)"/>
+    <!-- Security shield & lock -->
+    <g transform="translate(120, 82)">
+      <path d="M72 8L136 32V84C136 126 106 158 72 172C38 158 8 126 8 84V32L72 8Z" fill="#0F2942" stroke="#38BDF8" stroke-width="4"/>
+      <rect x="50" y="76" width="44" height="36" rx="6" fill="#0D9488"/>
+      <path d="M58 76V64C58 55 64 50 72 50C80 50 86 55 86 64V76" stroke="#FFFFFF" stroke-width="4" fill="none"/>
+    </g>
+    <text x="294" y="156" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="38" font-weight="800">Cyber Security</text>
+    <text x="296" y="190" fill="#5EEAD4" font-family="monospace" font-size="14">Network Defense · OWASP</text>
+    <text x="296" y="218" fill="#94A3B8" font-family="monospace" font-size="13">Security Testing · Linux</text>
+</svg>

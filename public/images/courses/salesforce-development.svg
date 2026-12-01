@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B2447"/>
+      <stop offset="100%" stop-color="#19376D"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+    <rect width="640" height="360" fill="url(#grid)"/>
+    <!-- Cloud mark -->
+    <path d="M235 190C205 190 184 170 184 144C184 120 202 100 226 98C236 74 260 58 288 58C324 58 352 84 356 116C382 118 402 138 402 162C402 186 382 190 356 190H235Z" transform="translate(26, 20)" fill="#00A1E0"/>
+    <text x="320" y="160" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="30" font-weight="800">salesforce</text>
+    <text x="320" y="264" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="26" font-weight="700">Salesforce Development</text>
+    <text x="320" y="294" text-anchor="middle" fill="#7DD3FC" font-family="monospace" font-size="13">CRM Admin · Apex · SOQL · Lightning</text>
+</svg>

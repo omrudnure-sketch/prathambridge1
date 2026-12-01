@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+    <rect width="640" height="360" fill="url(#grid)"/>
+    <!-- Infinity CI/CD loop -->
+    <path d="M235 152C200 112 140 120 140 162C140 204 200 212 235 172L305 112C340 72 400 80 400 122C400 164 340 172 305 132" transform="translate(50, 12)" stroke="#38BDF8" stroke-width="10" stroke-linecap="round" fill="none" opacity="0.25"/>
+    <g transform="translate(95, 76)">
+      <rect width="120" height="44" rx="10" fill="#1D4ED8"/><text x="60" y="27" text-anchor="middle" fill="#FFF" font-family="monospace" font-size="13">Git &amp; Linux</text>
+      <rect x="165" width="120" height="44" rx="10" fill="#0284C7"/><text x="225" y="27" text-anchor="middle" fill="#FFF" font-family="monospace" font-size="13">Docker</text>
+      <rect x="330" width="120" height="44" rx="10" fill="#0D9488"/><text x="390" y="27" text-anchor="middle" fill="#FFF" font-family="monospace" font-size="13">CI/CD Cloud</text>
+    </g>
+    <text x="320" y="220" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="48" font-weight="900">DevOps</text>
+    <text x="320" y="256" text-anchor="middle" fill="#7DD3FC" font-family="monospace" font-size="14">CONTAINERS · AUTOMATION · DEPLOYMENT</text>
+</svg>

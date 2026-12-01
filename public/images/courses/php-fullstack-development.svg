@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#313B6E"/>
+      <stop offset="100%" stop-color="#1E2547"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+    <rect width="640" height="360" fill="url(#grid)"/>
+    <ellipse cx="320" cy="176" rx="220" ry="118" fill="#777BB3" stroke="#C7CBE8" stroke-width="6"/>
+    <ellipse cx="320" cy="176" rx="204" ry="104" fill="#6166A3" stroke="#282E58" stroke-width="3"/>
+    <text x="320" y="205" text-anchor="middle" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="112" font-weight="900" font-style="italic" letter-spacing="-4">php</text>
+    <text x="320" y="328" text-anchor="middle" fill="#E2E8F0" font-family="monospace" font-size="13" letter-spacing="2">PHP · LARAVEL · MYSQL · MVC</text>
+</svg>
