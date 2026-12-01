@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig } from 'framer-motion'
-import { CourseTransitionProvider } from './context/CourseTransitionContext'
 import { MainLayout } from './components/layout/MainLayout'
 import Home from './pages/Home'
 
@@ -60,11 +59,9 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
         <ScrollToTop />
-        <CourseTransitionProvider>
-          <MainLayout>
-            <AnimatedRoutes />
-          </MainLayout>
-        </CourseTransitionProvider>
+        <MainLayout>
+          <AnimatedRoutes />
+        </MainLayout>
       </BrowserRouter>
     </MotionConfig>
   )
