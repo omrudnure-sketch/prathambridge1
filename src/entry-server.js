@@ -29,3 +29,4 @@ export function renderRoute(url, { siteUrl = '' } = {}) {
     seo: capturedSeo,
   }
 }
+

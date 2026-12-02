@@ -7,3 +7,4 @@ export function SeoProvider({ onResolveSeo = null, siteUrl, children }) {
     </SeoCollectorContext.Provider>
   )
 }
+

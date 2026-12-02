@@ -84,15 +84,24 @@ export default function Home() {
         </div>
 
         <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <div>
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          >
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--pb-border)] bg-[var(--pb-card)] px-4 py-1.5 text-xs font-medium text-[var(--pb-ink)] shadow-2xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--pb-ink)]" aria-hidden="true" />
               {SITE_CONTENT.hero.eyebrow}
             </span>
-          </div>
+          </motion.div>
 
           {/* Expressive Two-Line Display Headline with Inline Animated UI Pills */}
-          <h1 className="mt-7 font-display text-[2.45rem] font-semibold tracking-[-0.04em] text-[var(--pb-ink)] leading-[1.08] sm:text-6xl lg:text-[4.85rem]">
+          <motion.h1
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-7 font-display text-[2.45rem] font-semibold tracking-[-0.04em] text-[var(--pb-ink)] leading-[1.08] sm:text-6xl lg:text-[4.85rem]"
+          >
             <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-4">
               <span>{SITE_CONTENT.hero.headlineLine1Start}</span>
               <motion.span
@@ -122,13 +131,23 @@ export default function Home() {
               </motion.span>
               <span>{SITE_CONTENT.hero.headlineLine2End}</span>
             </span>
-          </h1>
+          </motion.h1>
 
-          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[var(--pb-muted)] sm:text-lg">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[var(--pb-muted)] sm:text-lg"
+          >
             {SITE_CONTENT.hero.subheadline}
-          </p>
+          </motion.p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.48, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
+          >
             <Button
               to={SITE_CONTENT.hero.primaryCta.to}
               variant="secondary"
@@ -146,7 +165,7 @@ export default function Home() {
               Apply Now
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Button>
-          </div>
+          </motion.div>
         </div>
       </section>
 
@@ -384,7 +403,7 @@ export default function Home() {
             })}
           </div>
 
-          <AnimatePresence initial={false} mode="wait">
+          <AnimatePresence mode="wait">
             <motion.div
               key={currentStage.step}
               initial={{ opacity: 0, y: 10 }}

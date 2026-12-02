@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2, ChevronDown, FolderGit2, Wrench } from 'lucide-react'
 import { cn } from '../../utils/cn'

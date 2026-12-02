@@ -125,7 +125,7 @@ export function PlatformShowcase() {
                   </Link>
                 </div>
 
-                <AnimatePresence initial={false} mode="wait">
+                <AnimatePresence mode="wait">
                   <motion.div
                     key={activeTab.id}
                     initial={{ opacity: 0, y: 10 }}

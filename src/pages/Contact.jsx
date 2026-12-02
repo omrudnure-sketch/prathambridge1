@@ -1,4 +1,4 @@
-﻿import { useMemo } from 'react'
+import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
 import { SITE_CONTENT } from '../data/siteContent'

@@ -1,4 +1,4 @@
-﻿import { useMemo } from 'react'
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { buildBreadcrumbSchema } from '../data/seo'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'

@@ -40,7 +40,7 @@ export function ImpactBento() {
           </div>
 
           <div className="my-6">
-            <AnimatePresence initial={false} mode="wait">
+            <AnimatePresence mode="wait">
               <motion.div
                 key={current.label}
                 initial={{ opacity: 0, y: 12 }}
