@@ -59,7 +59,7 @@ export default function Contact() {
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
               <div className="space-y-6 lg:col-span-5">
                 <Reveal>
-                  <div className="rounded-2xl border border-[var(--pb-border)] bg-[#FFFFFF] p-6 sm:p-8">
+                  <div className="rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-6 sm:p-8">
                     <h2 className="font-display text-xl font-bold text-[var(--pb-ink)]">
                       Contact Information
                     </h2>

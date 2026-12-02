@@ -22,11 +22,11 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
     <div>
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="font-display text-lg font-bold text-[#171B26] sm:text-xl">
+          <h3 className="font-display text-lg font-bold text-[var(--pb-ink)] sm:text-xl">
             Structured Curriculum Modules
           </h3>
           {isPlaceholder && (
-            <p className="mt-1 text-xs text-[#526075]">
+            <p className="mt-1 text-xs text-[var(--pb-muted)]">
               Structured syllabus template shown below — final module details are confirmed prior to cohort start.
             </p>
           )}
@@ -34,7 +34,7 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
         <button
           type="button"
           onClick={toggleAll}
-          className="rounded-lg border border-[var(--pb-border)] bg-[var(--pb-card)] px-3 py-1.5 text-xs font-medium text-[var(--pb-muted)] transition-colors hover:bg-[var(--pb-surface)] hover:text-[#171B26] cursor-pointer"
+          className="rounded-lg border border-[var(--pb-border)] bg-[var(--pb-card)] px-3 py-1.5 text-xs font-medium text-[var(--pb-muted)] transition-colors hover:bg-[var(--pb-surface)] hover:text-[var(--pb-ink)] cursor-pointer"
         >
           {allExpanded ? 'Collapse All Modules' : 'Expand All Modules'}
         </button>
@@ -51,7 +51,7 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
               key={mod.id}
               className={cn(
                 'overflow-hidden rounded-xl border bg-[var(--pb-card)] transition-colors',
-                isOpen ? 'border-[#93C5FD]' : 'border-[var(--pb-border)]'
+                isOpen ? 'border-[var(--pb-brand-border)]' : 'border-[var(--pb-border)]'
               )}
             >
               <button
@@ -67,11 +67,11 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
                     {mod.code}
                   </span>
                   <div>
-                    <span className="block font-display text-sm font-semibold text-[#171B26] sm:text-base">
+                    <span className="block font-display text-sm font-semibold text-[var(--pb-ink)] sm:text-base">
                       {mod.title}
                     </span>
                     {mod.isPlaceholder && (
-                      <span className="mt-0.5 inline-block font-mono text-[11px] text-[#667085]">
+                      <span className="mt-0.5 inline-block font-mono text-[11px] text-[var(--pb-muted-soft)]">
                         Curriculum Template (Pending Final Syllabus)
                       </span>
                     )}
@@ -80,7 +80,7 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
 
                 <ChevronDown
                   className={cn(
-                    'h-5 w-5 shrink-0 text-[#526075] transition-transform duration-200',
+                    'h-5 w-5 shrink-0 text-[var(--pb-muted)] transition-transform duration-200',
                     isOpen && 'rotate-180 text-[var(--pb-brand-text)]'
                   )}
                   aria-hidden="true"
@@ -99,8 +99,8 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
                     transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="border-t border-[var(--pb-border)] bg-[#FAFBFD] px-5 py-5">
-                      <p className="text-xs font-semibold uppercase tracking-wider text-[#526075]">
+                    <div className="border-t border-[var(--pb-border)] bg-[var(--pb-card-subtle)] px-5 py-5">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[var(--pb-muted)]">
                         Topics Covered
                       </p>
                       <ul className="mt-2.5 space-y-2">
@@ -120,21 +120,21 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
 
                       <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div className="rounded-lg border border-[var(--pb-border)] bg-[var(--pb-card)] p-3.5">
-                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#171B26]">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--pb-ink)]">
                             <Wrench className="h-3.5 w-3.5 text-[var(--pb-brand-text)]" aria-hidden="true" />
                             <span>Practical Assignment</span>
                           </div>
-                          <p className="mt-1.5 text-xs leading-relaxed text-[#526075]">
+                          <p className="mt-1.5 text-xs leading-relaxed text-[var(--pb-muted)]">
                             {mod.assignment}
                           </p>
                         </div>
 
                         <div className="rounded-lg border border-[var(--pb-border)] bg-[var(--pb-card)] p-3.5">
-                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#171B26]">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--pb-ink)]">
                             <FolderGit2 className="h-3.5 w-3.5 text-[#0D9488]" aria-hidden="true" />
                             <span>Applied Project</span>
                           </div>
-                          <p className="mt-1.5 text-xs leading-relaxed text-[#526075]">
+                          <p className="mt-1.5 text-xs leading-relaxed text-[var(--pb-muted)]">
                             {mod.project}
                           </p>
                         </div>

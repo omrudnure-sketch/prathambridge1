@@ -102,7 +102,7 @@ export default function CourseDetail() {
 
               {/* Technologies Covered */}
               <Reveal>
-                <div className="rounded-2xl border border-[var(--pb-border)] bg-[#FFFFFF] p-6">
+                <div className="rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-6">
                   <div className="flex items-center gap-2 text-sm font-semibold text-[var(--pb-ink)]">
                     <Layers className="h-4 w-4 text-[var(--pb-brand-text)]" aria-hidden="true" />
                     <span>Important Technologies &amp; Concepts Covered</span>
@@ -164,7 +164,7 @@ export default function CourseDetail() {
                     {course.skillsGained.map((skill) => (
                       <div
                         key={skill}
-                        className="flex items-center gap-2.5 rounded-xl border border-[#CCFBF1] bg-[var(--pb-teal-tint)]/60 px-4 py-3 text-sm font-medium text-[var(--pb-teal-ink)]"
+                        className="flex items-center gap-2.5 rounded-xl border border-[var(--pb-teal-border)] bg-[var(--pb-teal-tint)]/60 px-4 py-3 text-sm font-medium text-[var(--pb-teal-ink)]"
                       >
                         <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0D9488]" aria-hidden="true" />
                         <span>{skill}</span>
@@ -177,7 +177,7 @@ export default function CourseDetail() {
 
             {/* Right Sticky Program Summary & Apply Box */}
             <aside className="lg:col-span-4">
-              <div className="sticky top-24 rounded-2xl border border-[var(--pb-border)] bg-[#FFFFFF] p-5 sm:p-6">
+              <div className="sticky top-24 rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-5 sm:p-6">
                 <div className="mb-5 overflow-hidden rounded-xl border border-[var(--pb-border)] bg-[var(--pb-card)]">
                   <div className="aspect-[16/9] w-full">
                     <img

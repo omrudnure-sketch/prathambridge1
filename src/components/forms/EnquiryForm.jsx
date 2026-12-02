@@ -84,24 +84,29 @@ export function EnquiryForm({ preselectedCourse = '' }) {
 
   const inputClass = (fieldName) =>
     cn(
-      'mt-1.5 w-full rounded-xl border bg-[var(--pb-card)] px-3.5 py-2.5 text-sm text-[#171B26] placeholder:text-[#667085] transition-colors focus:outline-none',
+      'mt-1.5 w-full rounded-xl border bg-[var(--pb-card-subtle)] px-3.5 py-2.5 text-sm text-[var(--pb-ink)] placeholder:text-[var(--pb-muted-soft)] caret-[var(--pb-brand-text)] transition-colors focus:outline-none focus:ring-2',
       errors[fieldName]
-        ? 'border-[#DC2626] focus:border-[#DC2626]'
-        : 'border-[var(--pb-border-strong)] focus:border-[var(--pb-brand)]'
+        ? 'border-[#DC2626] focus:border-[#DC2626] focus:ring-[#DC2626]/20 dark:border-[#F87171]'
+        : 'border-[var(--pb-border-strong)] focus:border-[var(--pb-brand-text)] focus:ring-[var(--pb-brand-text)]/20'
     )
+
+  const labelClass = 'block text-sm font-medium text-[var(--pb-ink)]'
+  const requiredClass = 'text-[#DC2626] dark:text-[#F87171]'
+  const errorClass = 'mt-1.5 text-xs text-[#DC2626] dark:text-[#F87171]'
 
   return (
     <form
       onSubmit={handleSubmit}
       noValidate
       aria-label="Course enquiry form"
-      className="rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-6 shadow-[0_12px_36px_-18px_rgba(15,33,58,0.12)] sm:p-8"
+      style={{ boxShadow: 'var(--pb-card-shadow)' }}
+      className="rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-6 sm:p-8"
     >
       <div className="border-b border-[var(--pb-border)] pb-5">
-        <h2 className="font-display text-xl font-bold text-[#171B26] sm:text-2xl">
+        <h2 className="font-display text-xl font-bold text-[var(--pb-ink)] sm:text-2xl">
           Program Enquiry &amp; Application
         </h2>
-        <p className="mt-1.5 text-sm text-[#526075]">
+        <p className="mt-1.5 text-sm text-[var(--pb-muted)]">
           Share your details and preferred track. We will reply with upcoming batch schedules and
           program guidance.
         </p>
@@ -150,8 +155,8 @@ export function EnquiryForm({ preselectedCourse = '' }) {
       <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
         {/* Full Name */}
         <div>
-          <label htmlFor={`${formId}-fullName`} className="block text-sm font-medium text-[#171B26]">
-            Full Name <span className="text-[#DC2626]">*</span>
+          <label htmlFor={`${formId}-fullName`} className={labelClass}>
+            Full Name <span className={requiredClass}>*</span>
           </label>
           <input
             id={`${formId}-fullName`}
@@ -167,7 +172,7 @@ export function EnquiryForm({ preselectedCourse = '' }) {
             className={inputClass('fullName')}
           />
           {errors.fullName && (
-            <p id={`${formId}-fullName-error`} className="mt-1.5 text-xs text-[#DC2626]">
+            <p id={`${formId}-fullName-error`} className={errorClass}>
               {errors.fullName}
             </p>
           )}
@@ -175,8 +180,8 @@ export function EnquiryForm({ preselectedCourse = '' }) {
 
         {/* Email Address */}
         <div>
-          <label htmlFor={`${formId}-email`} className="block text-sm font-medium text-[#171B26]">
-            Email Address <span className="text-[#DC2626]">*</span>
+          <label htmlFor={`${formId}-email`} className={labelClass}>
+            Email Address <span className={requiredClass}>*</span>
           </label>
           <input
             id={`${formId}-email`}
@@ -192,7 +197,7 @@ export function EnquiryForm({ preselectedCourse = '' }) {
             className={inputClass('email')}
           />
           {errors.email && (
-            <p id={`${formId}-email-error`} className="mt-1.5 text-xs text-[#DC2626]">
+            <p id={`${formId}-email-error`} className={errorClass}>
               {errors.email}
             </p>
           )}
@@ -200,8 +205,8 @@ export function EnquiryForm({ preselectedCourse = '' }) {
 
         {/* Phone Number */}
         <div>
-          <label htmlFor={`${formId}-phone`} className="block text-sm font-medium text-[#171B26]">
-            Phone Number <span className="text-[#DC2626]">*</span>
+          <label htmlFor={`${formId}-phone`} className={labelClass}>
+            Phone Number <span className={requiredClass}>*</span>
           </label>
           <input
             id={`${formId}-phone`}
@@ -217,7 +222,7 @@ export function EnquiryForm({ preselectedCourse = '' }) {
             className={inputClass('phone')}
           />
           {errors.phone && (
-            <p id={`${formId}-phone-error`} className="mt-1.5 text-xs text-[#DC2626]">
+            <p id={`${formId}-phone-error`} className={errorClass}>
               {errors.phone}
             </p>
           )}
@@ -225,8 +230,8 @@ export function EnquiryForm({ preselectedCourse = '' }) {
 
         {/* College Name */}
         <div>
-          <label htmlFor={`${formId}-college`} className="block text-sm font-medium text-[#171B26]">
-            College / University Name <span className="text-[#DC2626]">*</span>
+          <label htmlFor={`${formId}-college`} className={labelClass}>
+            College / University Name <span className={requiredClass}>*</span>
           </label>
           <input
             id={`${formId}-college`}
@@ -241,7 +246,7 @@ export function EnquiryForm({ preselectedCourse = '' }) {
             className={inputClass('college')}
           />
           {errors.college && (
-            <p id={`${formId}-college-error`} className="mt-1.5 text-xs text-[#DC2626]">
+            <p id={`${formId}-college-error`} className={errorClass}>
               {errors.college}
             </p>
           )}
@@ -250,8 +255,8 @@ export function EnquiryForm({ preselectedCourse = '' }) {
 
       {/* Interested Course */}
       <div className="mt-5">
-        <label htmlFor={`${formId}-course`} className="block text-sm font-medium text-[#171B26]">
-          Interested Course <span className="text-[#DC2626]">*</span>
+        <label htmlFor={`${formId}-course`} className={labelClass}>
+          Interested Course <span className={requiredClass}>*</span>
         </label>
         <select
           id={`${formId}-course`}
@@ -261,16 +266,32 @@ export function EnquiryForm({ preselectedCourse = '' }) {
           onChange={handleChange}
           aria-invalid={Boolean(errors.course)}
           aria-describedby={errors.course ? `${formId}-course-error` : undefined}
-          className={inputClass('course')}
+          className={cn(
+            inputClass('course'),
+            values.course ? 'text-[var(--pb-ink)]' : 'text-[var(--pb-muted-soft)]'
+          )}
         >
-          <option value="">Select a course or counselling option...</option>
-          <option value="General Counselling / Track Guidance">
+          <option value="" className="bg-[var(--pb-card)] text-[var(--pb-muted-soft)]">
+            Select a course or counselling option...
+          </option>
+          <option
+            value="General Counselling / Track Guidance"
+            className="bg-[var(--pb-card)] text-[var(--pb-ink)]"
+          >
             General Counselling / Help Me Choose a Track
           </option>
           {categoriesSummary.map((group) => (
-            <optgroup key={group.name} label={group.name}>
+            <optgroup
+              key={group.name}
+              label={group.name}
+              className="bg-[var(--pb-card)] font-semibold text-[var(--pb-ink)]"
+            >
               {group.courses.map((course) => (
-                <option key={course.slug} value={course.title}>
+                <option
+                  key={course.slug}
+                  value={course.title}
+                  className="bg-[var(--pb-card)] font-normal text-[var(--pb-ink)]"
+                >
                   {course.title}
                 </option>
               ))}
@@ -278,7 +299,7 @@ export function EnquiryForm({ preselectedCourse = '' }) {
           ))}
         </select>
         {errors.course && (
-          <p id={`${formId}-course-error`} className="mt-1.5 text-xs text-[#DC2626]">
+          <p id={`${formId}-course-error`} className={errorClass}>
             {errors.course}
           </p>
         )}
@@ -286,8 +307,8 @@ export function EnquiryForm({ preselectedCourse = '' }) {
 
       {/* Message */}
       <div className="mt-5">
-        <label htmlFor={`${formId}-message`} className="block text-sm font-medium text-[#171B26]">
-          Message <span className="text-[#DC2626]">*</span>
+        <label htmlFor={`${formId}-message`} className={labelClass}>
+          Message <span className={requiredClass}>*</span>
         </label>
         <textarea
           id={`${formId}-message`}
@@ -302,7 +323,7 @@ export function EnquiryForm({ preselectedCourse = '' }) {
           className={inputClass('message')}
         />
         {errors.message && (
-          <p id={`${formId}-message-error`} className="mt-1.5 text-xs text-[#DC2626]">
+          <p id={`${formId}-message-error`} className={errorClass}>
             {errors.message}
           </p>
         )}
@@ -310,7 +331,7 @@ export function EnquiryForm({ preselectedCourse = '' }) {
 
       {/* Privacy Consent */}
       <div className="mt-5">
-        <label className="flex items-start gap-3 text-xs leading-relaxed text-[#526075] cursor-pointer sm:text-sm">
+        <label className="flex items-start gap-3 text-xs leading-relaxed text-[var(--pb-muted)] cursor-pointer sm:text-sm">
           <input
             id={`${formId}-consent`}
             name="consent"
@@ -319,7 +340,7 @@ export function EnquiryForm({ preselectedCourse = '' }) {
             onChange={handleChange}
             aria-invalid={Boolean(errors.consent)}
             aria-describedby={errors.consent ? `${formId}-consent-error` : undefined}
-            className="mt-1 h-4 w-4 rounded border-[var(--pb-border-strong)] text-[var(--pb-brand-text)] focus:ring-[var(--pb-brand)]"
+            className="mt-1 h-4 w-4 rounded border-[var(--pb-border-strong)] bg-[var(--pb-card-subtle)] text-[var(--pb-brand-text)] focus:ring-[var(--pb-brand)]"
           />
           <span>
             I agree to share my enquiry details so PrathamBridge can contact me regarding course
@@ -327,19 +348,19 @@ export function EnquiryForm({ preselectedCourse = '' }) {
             <Link to="/privacy-policy" className="font-medium text-[var(--pb-brand-text)] underline">
               Privacy Policy
             </Link>
-            . <span className="text-[#DC2626]">*</span>
+            . <span className={requiredClass}>*</span>
           </span>
         </label>
         {errors.consent && (
-          <p id={`${formId}-consent-error`} className="mt-1.5 text-xs text-[#DC2626]">
+          <p id={`${formId}-consent-error`} className={errorClass}>
             {errors.consent}
           </p>
         )}
       </div>
 
       <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--pb-border)] pt-6">
-        <p className="text-xs text-[#667085]">
-          All fields marked <span className="text-[#DC2626]">*</span> are required.
+        <p className="text-xs text-[var(--pb-muted-soft)]">
+          All fields marked <span className={requiredClass}>*</span> are required.
         </p>
         <Button type="submit" variant="primary" size="lg" disabled={isSubmitting}>
           {isSubmitting ? (

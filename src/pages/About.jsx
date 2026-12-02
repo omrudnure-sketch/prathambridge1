@@ -129,7 +129,7 @@ export default function About() {
             />
           </Reveal>
 
-          <StaggerGroup className="mt-10 divide-y divide-[var(--pb-border)] rounded-2xl border border-[var(--pb-border)] bg-[#FFFFFF]">
+          <StaggerGroup className="mt-10 divide-y divide-[var(--pb-border)] rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)]">
             {about.philosophy.principles.map((item, index) => (
               <StaggerItem key={item.title}>
                 <div className="grid grid-cols-1 gap-4 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
@@ -163,7 +163,7 @@ export default function About() {
           </Reveal>
 
           <Reveal delay={0.08} className="mt-10 overflow-hidden rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)]">
-            <div className="hidden grid-cols-12 border-b border-[var(--pb-border)] bg-[#FFFFFF] px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[var(--pb-muted)] md:grid">
+            <div className="hidden grid-cols-12 border-b border-[var(--pb-border)] bg-[var(--pb-card-subtle)] px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[var(--pb-muted)] md:grid">
               <div className="col-span-3">Dimension</div>
               <div className="col-span-4">Typical Campus Exposure</div>
               <div className="col-span-5 text-[var(--pb-brand-text)]">PrathamBridge Industry Approach</div>
