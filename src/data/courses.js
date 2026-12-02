@@ -7,59 +7,65 @@ export const COURSE_CATEGORIES = [
   'Other Specialized Courses',
 ]
 
-function buildPlaceholderCurriculum(courseTitle, technologies, focusArea) {
+function buildPlaceholderCurriculum(course) {
+  const { title, category, technologies = [], learningObjectives = [], skillsGained = [] } = course
+  const techPrimary = technologies[0] || title
+  const techSecondary = technologies[1] || technologies[0] || category
+  const techThird = technologies[2] || 'REST APIs'
+  const techRest = technologies.slice(2).join(', ') || technologies.join(', ')
+
   return [
     {
       id: 'mod-1',
       code: '01',
-      title: `${courseTitle} Foundations`,
+      title: `${title}: ${techPrimary} Foundations`,
       isPlaceholder: true,
       topics: [
-        `Setup, Git workflows, and ${technologies[0] || focusArea} essentials`,
-        'Core syntax, problem logic, and clean coding structure',
-        'Debugging basics and guided lab practice',
+        `Environment setup, Git workflow, and ${techPrimary} core concepts`,
+        learningObjectives[0] || `Write modular, debuggable ${techPrimary} solutions`,
+        `Hands-on exercises covering ${technologies.slice(0, 2).join(' & ')}`,
       ],
-      assignment: `Core ${focusArea} guided lab exercises`,
-      project: 'Guided starter mini-project',
+      assignment: `${techPrimary} fundamentals & debugging drill`,
+      project: `${title} starter console/module milestone`,
     },
     {
       id: 'mod-2',
       code: '02',
-      title: `Applied ${focusArea} Architecture`,
+      title: `Applied ${techSecondary} & Core Architecture`,
       isPlaceholder: true,
       topics: [
-        `Hands-on builds with ${technologies.slice(0, 3).join(', ')}`,
-        'Modular code structure, data handling, and error handling',
-        'Converting real specs into working features',
+        `Structured workflows with ${techSecondary} and ${techThird}`,
+        learningObjectives[1] || `Design maintainable ${category} components`,
+        `Practical skill focus: ${skillsGained[0] || title} & ${skillsGained[1] || 'Clean Architecture'}`,
       ],
-      assignment: 'Feature build with structured review',
-      project: 'Multi-feature intermediate project',
+      assignment: `${techSecondary} multi-component lab implementation`,
+      project: `Interactive ${techSecondary} intermediate build`,
     },
     {
       id: 'mod-3',
       code: '03',
-      title: 'Integration & Production Habits',
+      title: `Integration Across ${technologies.slice(0, 3).join(', ')}`,
       isPlaceholder: true,
       topics: [
-        `Connecting ${technologies.slice(1, 4).join(', ') || 'core tools'} end to end`,
-        'Testing, security basics, and clean code reviews',
-        'Repository organization and documentation',
+        `Connecting ${techRest} end-to-end cleanly`,
+        learningObjectives[2] || `Validation, edge-case handling, and structured code reviews`,
+        `Applying ${skillsGained[2] || 'System Integration'} in realistic scenarios`,
       ],
-      assignment: 'End-to-end integration lab',
-      project: 'Integrated module milestone',
+      assignment: `${title} integration & code-review lab`,
+      project: `Integrated ${techPrimary} + ${techSecondary} project sprint`,
     },
     {
       id: 'mod-4',
       code: '04',
-      title: 'Capstone & Interview Readiness',
+      title: `${title} Capstone & Interview Readiness`,
       isPlaceholder: true,
       topics: [
-        'Capstone application built to industry standards',
-        'GitHub documentation and live architecture walkthrough',
-        'Technical Q&A mapped to project choices',
+        `End-to-end capstone showcasing ${skillsGained.join(', ')}`,
+        `Repository cleanup, README documentation & architecture walkthrough`,
+        `Mock technical Q&A covering ${technologies.slice(0, 3).join(', ')} decisions`,
       ],
-      assignment: 'Capstone review & defense practice',
-      project: `${courseTitle} Capstone Project`,
+      assignment: `${skillsGained[3] || title} review & technical Q&A prep`,
+      project: `${title} Production Capstone Build`,
     },
   ]
 }
@@ -547,7 +553,7 @@ export const COURSES = RAW_COURSES.map((course) => ({
   isDurationPlaceholder: true,
   eligibility: 'College students & graduates (track fit confirmed during counselling)',
   isCurriculumPlaceholder: true,
-  curriculum: buildPlaceholderCurriculum(course.title, course.technologies, course.category),
+  curriculum: buildPlaceholderCurriculum(course),
 }))
 
 export const FEATURED_COURSES = COURSES.filter((course) => course.featured)

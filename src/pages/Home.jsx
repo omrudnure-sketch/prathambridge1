@@ -47,9 +47,9 @@ export default function Home() {
   const homeSchemas = useMemo(() => buildHomeSchemas(seoCollector?.siteUrl), [seoCollector?.siteUrl])
 
   useDocumentMeta({
-    exactTitle: 'PrathamBridge | Industry-Ready Engineering Skills for College Students',
+    exactTitle: 'PrathamBridge | Practical Tech & Engineering Skills',
     description:
-      'Bridge college learning and tech careers through practical training in AI & ML, AI Agents, Software Development, Data Science, Robotics, and live projects.',
+      'Bridge campus learning and tech careers through applied projects in AI & ML, AI Agents, Software Development, Data Science, and Robotics.',
     path: '/',
     schemas: homeSchemas,
   })
@@ -85,9 +85,9 @@ export default function Home() {
 
         <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 1, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--pb-border)] bg-[var(--pb-card)] px-4 py-1.5 text-xs font-medium text-[var(--pb-ink)] shadow-2xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--pb-ink)]" aria-hidden="true" />
@@ -97,13 +97,13 @@ export default function Home() {
 
           {/* Expressive Two-Line Display Headline with Inline Animated UI Pills */}
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 1, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
             className="mt-7 font-display text-[2.45rem] font-semibold tracking-[-0.04em] text-[var(--pb-ink)] leading-[1.08] sm:text-6xl lg:text-[4.85rem]"
           >
             <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-4">
-              <span>{SITE_CONTENT.hero.headlineLine1Start}</span>
+              <span>{SITE_CONTENT.hero.headlineLine1Start}</span>{' '}
               <motion.span
                 aria-hidden="true"
                 animate={{ y: [0, -4, 0] }}
@@ -115,12 +115,12 @@ export default function Home() {
                 <span className="h-7 w-1.5 rounded-full bg-[#6366F1]" />
                 <span className="h-4 w-1.5 rounded-full bg-[#0D9488]" />
                 <span className="h-6 w-1.5 rounded-full bg-[#38BDF8]" />
-              </motion.span>
+              </motion.span>{' '}
               <span>{SITE_CONTENT.hero.headlineLine1End}</span>
-            </span>
+            </span>{' '}
 
             <span className="mt-1.5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:mt-2 sm:gap-x-4">
-              <span>{SITE_CONTENT.hero.headlineLine2Start}</span>
+              <span>{SITE_CONTENT.hero.headlineLine2Start}</span>{' '}
               <motion.span
                 aria-hidden="true"
                 animate={{ y: [0, 4, 0] }}
@@ -128,24 +128,24 @@ export default function Home() {
                 className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#06B6D4] via-[#2563EB] to-[#6366F1] text-white shadow-lg sm:h-14 sm:w-14"
               >
                 <Sparkles className="h-5 w-5 sm:h-6 sm:w-6" />
-              </motion.span>
+              </motion.span>{' '}
               <span>{SITE_CONTENT.hero.headlineLine2End}</span>
             </span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 1, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[var(--pb-muted)] sm:text-lg"
           >
             {SITE_CONTENT.hero.subheadline}
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 1, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.42, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
           >
             <Button

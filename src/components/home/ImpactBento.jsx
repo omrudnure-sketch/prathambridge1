@@ -39,7 +39,7 @@ export function ImpactBento() {
             </span>
           </div>
 
-          <div className="my-6">
+          <div className="my-6 min-h-[155px]">
             <AnimatePresence mode="wait">
               <motion.div
                 key={current.label}
@@ -102,6 +102,8 @@ export function ImpactBento() {
           <div className="relative h-full min-h-[280px] w-full overflow-hidden rounded-[22px] bg-[#F8FAFC]">
             <img
               src="/images/hero-editorial.jpg"
+              srcSet="/images/hero-editorial-sm.jpg 720w, /images/hero-editorial.jpg 1200w"
+              sizes="(max-width: 1024px) 100vw, 40vw"
               alt="College engineering students collaborating on software architecture and project builds"
               width={1200}
               height={896}

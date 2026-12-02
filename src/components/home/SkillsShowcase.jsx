@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
-import { Bot, BrainCircuit, Code2, Cpu, Database } from 'lucide-react'
+import { ArrowRight, Bot, BrainCircuit, Code2, Cpu, Database } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { SITE_CONTENT } from '../../data/siteContent'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
@@ -52,15 +53,26 @@ export function SkillsShowcase() {
                     </p>
                   </div>
 
-                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[var(--pb-border)] pt-4">
-                    {domain.tools.map((tool) => (
-                      <span
-                        key={tool}
-                        className="rounded-full border border-[var(--pb-border)] bg-[var(--pb-card-subtle)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--pb-ink)]"
+                  <div className="mt-5 space-y-3 border-t border-[var(--pb-border)] pt-4">
+                    <div className="flex flex-wrap gap-1.5">
+                      {domain.tools.map((tool) => (
+                        <span
+                          key={tool}
+                          className="rounded-full border border-[var(--pb-border)] bg-[var(--pb-card-subtle)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--pb-ink)]"
+                        >
+                          {tool}
+                        </span>
+                      ))}
+                    </div>
+                    {domain.recommendedLink && (
+                      <Link
+                        to={domain.recommendedLink.to}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--pb-brand-text)] hover:underline"
                       >
-                        {tool}
-                      </span>
-                    ))}
+                        <span>{domain.recommendedLink.label}</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    )}
                   </div>
                 </motion.div>
               </Reveal>

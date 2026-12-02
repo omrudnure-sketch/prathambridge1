@@ -34,7 +34,7 @@ export function AnimatedCounter({ value, suffix = '', prefix = '' }) {
   const shownValue = prefersReducedMotion ? numericValue : display
 
   return (
-    <span ref={ref} aria-label={`${prefix}${numericValue}${suffix}`}>
+    <span ref={ref} aria-label={`${prefix}${numericValue}${suffix}`} className="tabular-nums">
       {prefix}
       {shownValue}
       {suffix}

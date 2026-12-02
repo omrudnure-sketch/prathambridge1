@@ -36,9 +36,9 @@ export default function Contact() {
   )
 
   useDocumentMeta({
-    title: 'Contact & Program Enquiry',
+    exactTitle: 'Admissions & Program Enquiry Desk | PrathamBridge',
     description:
-      'Submit a course enquiry or track counselling request to PrathamBridge for curriculum details and upcoming cohort guidance across 22 engineering programs.',
+      'Submit a program enquiry to PrathamBridge for batch schedules, prerequisites, and track guidance across our 22 engineering courses.',
     path: '/contact',
     schemas,
   })

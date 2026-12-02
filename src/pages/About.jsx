@@ -36,9 +36,9 @@ export default function About() {
   )
 
   useDocumentMeta({
-    title: 'About Us',
+    exactTitle: 'About PrathamBridge | Campus-to-Industry Tech Education',
     description:
-      'Learn how PrathamBridge bridges university computer science with practical software, AI, and engineering readiness through hands-on labs and projects.',
+      'Learn how PrathamBridge connects college computer science fundamentals with practical software, AI, and data engineering readiness.',
     path: '/about',
     schemas,
   })
@@ -91,6 +91,8 @@ export default function About() {
                 <div className="aspect-[4/3] w-full">
                   <img
                     src="/images/hero-editorial.jpg"
+                    srcSet="/images/hero-editorial-sm.jpg 720w, /images/hero-editorial.jpg 1200w"
+                    sizes="(max-width: 1024px) 100vw, 48vw"
                     alt="Students collaborating on software architecture bridging campus learning and industry teams"
                     width={1200}
                     height={896}

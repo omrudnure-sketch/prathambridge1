@@ -168,6 +168,7 @@ export const SITE_CONTENT = {
         description:
           'Model training, feature engineering, evaluation metrics, and applied machine learning workflows.',
         tools: ['Python', 'NumPy & Pandas', 'Scikit-Learn', 'Model Evaluation'],
+        recommendedLink: { label: 'Explore Data Science & AI', to: '/courses/data-science-and-ai' },
       },
       {
         id: 'ai-agents',
@@ -176,6 +177,7 @@ export const SITE_CONTENT = {
         description:
           'Design automated multi-step reasoning pipelines, API tool-calling agents, and workflow orchestration.',
         tools: ['Agent Workflows', 'APIs & Webhooks', 'Automation Logic', 'Evaluation'],
+        recommendedLink: { label: 'Explore Python FullStack', to: '/courses/python-fullstack-development' },
       },
       {
         id: 'software',
@@ -184,6 +186,7 @@ export const SITE_CONTENT = {
         description:
           'End-to-end FullStack, Frontend, Mobile, and core CS systems built with clean architecture.',
         tools: ['Java / Python', 'MERN & MEAN', 'React & Flutter', 'DSA & RDBMS'],
+        recommendedLink: { label: 'Explore Java FullStack', to: '/courses/java-fullstack-development' },
       },
       {
         id: 'data',
@@ -192,6 +195,7 @@ export const SITE_CONTENT = {
         description:
           'Transform raw datasets into statistical insights, SQL pipelines, and clear visual narratives.',
         tools: ['Analytical SQL', 'Exploratory Data', 'Visualization', 'BI Dashboards'],
+        recommendedLink: { label: 'Explore Data Analyst', to: '/courses/data-analyst' },
       },
       {
         id: 'robotics',
@@ -200,6 +204,7 @@ export const SITE_CONTENT = {
         description:
           'Combine C programming, control logic, sensor integration, and automated hardware workflows.',
         tools: ['C Programming', 'Control Logic', 'Automation Loops', 'System Design'],
+        recommendedLink: { label: 'Explore C Programming', to: '/courses/c-programming' },
       },
     ],
   },

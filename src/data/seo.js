@@ -26,6 +26,41 @@ export function buildMetaDescription(primaryText, maxLen = 158) {
   return `${lastSpace > 90 ? sliced.slice(0, lastSpace) : sliced}…`
 }
 
+const COURSE_TITLE_OVERRIDES = {
+  dsa: 'DSA Course — Algorithms & Interview Prep | PrathamBridge',
+  devops: 'DevOps Course — Linux, Docker & CI/CD | PrathamBridge',
+  rdbms: 'RDBMS & SQL Database Engineering Course | PrathamBridge',
+  'ui-ux': 'UI / UX Design & Prototyping Course | PrathamBridge',
+  'core-java': 'Core Java OOP & Foundations Course | PrathamBridge',
+  'advance-java': 'Advance Java, JDBC & MVC Web Course | PrathamBridge',
+  'c-programming': 'C Programming & Memory Logic Course | PrathamBridge',
+  'data-analyst': 'Data Analyst — SQL & BI Dashboards | PrathamBridge',
+  'cyber-security': 'Cyber Security & OWASP Defense Course | PrathamBridge',
+  'digital-marketing': 'Digital Marketing, SEO & Analytics | PrathamBridge',
+  'data-science-and-ai': 'Data Science & AI Modeling Course | PrathamBridge',
+}
+
+export function buildCourseSeoTitle(course) {
+  if (!course) return 'Course Not Found | PrathamBridge'
+  if (COURSE_TITLE_OVERRIDES[course.slug]) {
+    return COURSE_TITLE_OVERRIDES[course.slug]
+  }
+  const candidate = `${course.title} Course | PrathamBridge`
+  if (candidate.length <= 60) return candidate
+  return `${course.title} | PrathamBridge`
+}
+
+export function buildCourseSeoDescription(course) {
+  if (!course) {
+    return 'Requested course was not found on PrathamBridge. Browse all 22 practical software, data, mobile, and core CS programs.'
+  }
+  // Keep every course description complete (no trailing ellipsis) and bounded under 158 chars
+  const withPrefix = `${course.title}: ${course.overview}`
+  if (withPrefix.length <= 156) return withPrefix
+  if (course.overview.length <= 156) return course.overview
+  return `${course.shortDescription} Build real capstone projects at PrathamBridge.`
+}
+
 function buildAbsoluteUrl(siteUrl, path) {
   if (!siteUrl) return null
   const normalizedPath = path === '/' ? '/' : path.startsWith('/') ? path : `/${path}`
@@ -182,9 +217,9 @@ export function resolvePageSeo(
     exactTitle ||
     (title
       ? `${title} | ${SITE_CONTENT.brand.name}`
-      : `${SITE_CONTENT.brand.name} | Industry-Ready Engineering Skills for College Students`)
+      : `${SITE_CONTENT.brand.name} | Practical Tech & Engineering Skills`)
 
-  const cleanDescription = buildMetaDescription(description)
+  const cleanDescription = buildMetaDescription(description, 158)
   const canonicalUrl = noindex ? null : buildAbsoluteUrl(siteUrl, path)
   const shareImagePath = '/images/hero-editorial.jpg'
   const ogImage = siteUrl ? `${siteUrl}${shareImagePath}` : shareImagePath

@@ -26,9 +26,9 @@ export default function PrivacyPolicy() {
   )
 
   useDocumentMeta({
-    title: 'Privacy Policy',
+    exactTitle: 'Privacy Policy & Student Data Notice | PrathamBridge',
     description:
-      'Read the PrathamBridge Privacy Policy explaining student enquiry data collection, HTTPS Web3Forms transmission, limited retention, and deletion requests.',
+      'Read the PrathamBridge Privacy Policy covering student enquiry data collection, HTTPS Web3Forms delivery, and deletion requests.',
     path: '/privacy-policy',
     schemas,
   })

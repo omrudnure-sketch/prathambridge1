@@ -39,9 +39,9 @@ export default function Placements() {
   )
 
   useDocumentMeta({
-    title: 'Placements & Career Support',
+    exactTitle: 'Career Preparation & Placement Support | PrathamBridge',
     description:
-      'Discover how PrathamBridge prepares college students for technical interviews through DSA drills, GitHub portfolio coaching, mock interviews, and career guidance.',
+      'See how PrathamBridge prepares college students for engineering interviews via DSA drills, GitHub project reviews, and mock interviews.',
     path: '/placements',
     schemas,
   })

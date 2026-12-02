@@ -11,7 +11,12 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { COURSES, getCourseBySlug } from '../data/courses'
-import { buildBreadcrumbSchema, buildCourseSchema } from '../data/seo'
+import {
+  buildBreadcrumbSchema,
+  buildCourseSchema,
+  buildCourseSeoDescription,
+  buildCourseSeoTitle,
+} from '../data/seo'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
 import { useSeoCollector } from '../hooks/useSeoCollector'
 import { PageTransition } from '../components/ui/PageTransition'
@@ -44,10 +49,8 @@ export default function CourseDetail() {
   }, [course, siteUrl])
 
   useDocumentMeta({
-    title: course ? `${course.title} Course` : 'Course Not Found',
-    description: course
-      ? `${course.title} (${course.category}) at PrathamBridge: ${course.overview}`
-      : 'The requested program could not be found on PrathamBridge. Browse all 22 structured technical tracks.',
+    exactTitle: buildCourseSeoTitle(course),
+    description: buildCourseSeoDescription(course),
     path: course ? `/courses/${course.slug}` : `/courses/${slug || 'not-found'}`,
     noindex: !course,
     schemas,
@@ -67,9 +70,27 @@ export default function CourseDetail() {
     )
   }
 
-  const relatedCourses = COURSES.filter(
-    (item) => item.category === course.category && item.slug !== course.slug
-  ).slice(0, 3)
+  // Rotate related picks across category peers and supplement small 2-course categories cleanly
+  const sameCategory = COURSES.filter((item) => item.category === course.category)
+  const selfIdx = Math.max(
+    0,
+    sameCategory.findIndex((item) => item.slug === course.slug)
+  )
+  const peers = sameCategory.filter((item) => item.slug !== course.slug)
+  const rotatedPeers = peers.map((_, idx) => peers[(selfIdx + idx) % peers.length])
+  const crossPool = COURSES.filter(
+    (item) => item.category !== course.category && item.slug !== course.slug
+  )
+  const globalIdx = Math.max(
+    0,
+    COURSES.findIndex((item) => item.slug === course.slug)
+  )
+  const fallbackFill = [
+    crossPool[globalIdx % crossPool.length],
+    crossPool[(globalIdx + 5) % crossPool.length],
+  ].filter(Boolean)
+
+  const relatedCourses = [...rotatedPeers, ...fallbackFill].slice(0, 3)
 
   return (
     <PageTransition>

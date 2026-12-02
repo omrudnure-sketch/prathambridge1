@@ -22,9 +22,9 @@ export default function Courses() {
   )
 
   useDocumentMeta({
-    title: 'Courses & Technical Programs',
+    exactTitle: '22 Technical Courses & Career Tracks | PrathamBridge',
     description:
-      'Explore all 22 PrathamBridge programs across FullStack Development, Frontend Development, Mobile Application, Basic Courses, AI & Data Science, DevOps, Cyber Security, and UI/UX.',
+      'Explore 22 industry-focused programs across FullStack, Frontend, Mobile, Basic CS, AI, Data Science, DevOps, Cyber Security, and UI/UX.',
     path: '/courses',
     schemas,
   })
