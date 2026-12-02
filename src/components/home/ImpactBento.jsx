@@ -40,7 +40,7 @@ export function ImpactBento() {
           </div>
 
           <div className="my-6">
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false} mode="wait">
               <motion.div
                 key={current.label}
                 initial={{ opacity: 0, y: 12 }}
@@ -104,8 +104,9 @@ export function ImpactBento() {
               src="/images/hero-editorial.jpg"
               alt="College engineering students collaborating on software architecture and project builds"
               width={1200}
-              height={900}
+              height={896}
               loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
             <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/40 bg-white/90 px-4 py-3 backdrop-blur-md dark:border-white/15 dark:bg-[#0B1220]/90">

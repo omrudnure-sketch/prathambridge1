@@ -1,15 +1,36 @@
-﻿import { Link } from 'react-router-dom'
+﻿import { useMemo } from 'react'
+import { Link } from 'react-router-dom'
+import { buildBreadcrumbSchema } from '../data/seo'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
+import { useSeoCollector } from '../hooks/useSeoCollector'
 import { PageTransition } from '../components/ui/PageTransition'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { SITE_CONTENT } from '../data/siteContent'
 
 export default function PrivacyPolicy() {
+  const seoCollector = useSeoCollector()
+  const siteUrl = seoCollector?.siteUrl
+
+  const schemas = useMemo(
+    () => [
+      buildBreadcrumbSchema(
+        [
+          { name: 'Home', path: '/' },
+          { name: 'Privacy Policy', path: '/privacy-policy' },
+        ],
+        siteUrl
+      ),
+    ],
+    [siteUrl]
+  )
+
   useDocumentMeta({
     title: 'Privacy Policy',
-    description: 'Privacy Policy and student enquiry data handling notice for PrathamBridge.',
+    description:
+      'Read the PrathamBridge Privacy Policy explaining student enquiry data collection, HTTPS Web3Forms transmission, limited retention, and deletion requests.',
     path: '/privacy-policy',
+    schemas,
   })
 
   return (
@@ -21,8 +42,7 @@ export default function PrivacyPolicy() {
             Privacy Policy
           </h1>
           <p className="mt-3 text-sm text-[var(--pb-muted)]">
-            Last updated: {SITE_CONTENT.brand.copyrightYear} · Review &amp; adapt with legal counsel
-            prior to final production launch.
+            Last updated: {SITE_CONTENT.brand.copyrightYear} · Student Enquiry Data &amp; Privacy Notice
           </p>
         </div>
       </section>

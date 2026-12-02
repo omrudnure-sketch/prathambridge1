@@ -15,7 +15,9 @@ import {
 } from 'lucide-react'
 import { SITE_CONTENT } from '../data/siteContent'
 import { COURSES, FEATURED_COURSES } from '../data/courses'
+import { buildHomeSchemas } from '../data/seo'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
+import { useSeoCollector } from '../hooks/useSeoCollector'
 import { PageTransition } from '../components/ui/PageTransition'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
@@ -41,11 +43,15 @@ const CAROUSEL_FILTERS = [
 ]
 
 export default function Home() {
+  const seoCollector = useSeoCollector()
+  const homeSchemas = useMemo(() => buildHomeSchemas(seoCollector?.siteUrl), [seoCollector?.siteUrl])
+
   useDocumentMeta({
-    title: 'Industry Skills for Your Tech Career',
+    exactTitle: 'PrathamBridge | Industry-Ready Engineering Skills for College Students',
     description:
-      'PrathamBridge bridges campus learning and the tech industry through AI & ML, AI Agents, Software Development, Data Science, Robotics, practical projects, and career preparation.',
+      'Bridge college learning and tech careers through practical training in AI & ML, AI Agents, Software Development, Data Science, Robotics, and live projects.',
     path: '/',
+    schemas: homeSchemas,
   })
 
   const [activeStage, setActiveStage] = useState(0)
@@ -78,24 +84,15 @@ export default function Home() {
         </div>
 
         <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <div>
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--pb-border)] bg-[var(--pb-card)] px-4 py-1.5 text-xs font-medium text-[var(--pb-ink)] shadow-2xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--pb-ink)]" aria-hidden="true" />
               {SITE_CONTENT.hero.eyebrow}
             </span>
-          </motion.div>
+          </div>
 
           {/* Expressive Two-Line Display Headline with Inline Animated UI Pills */}
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-7 font-display text-[2.45rem] font-semibold tracking-[-0.04em] text-[var(--pb-ink)] leading-[1.08] sm:text-6xl lg:text-[4.85rem]"
-          >
+          <h1 className="mt-7 font-display text-[2.45rem] font-semibold tracking-[-0.04em] text-[var(--pb-ink)] leading-[1.08] sm:text-6xl lg:text-[4.85rem]">
             <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-4">
               <span>{SITE_CONTENT.hero.headlineLine1Start}</span>
               <motion.span
@@ -125,23 +122,13 @@ export default function Home() {
               </motion.span>
               <span>{SITE_CONTENT.hero.headlineLine2End}</span>
             </span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.16, ease: [0.22, 1, 0.36, 1] }}
-            className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[var(--pb-muted)] sm:text-lg"
-          >
+          <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[var(--pb-muted)] sm:text-lg">
             {SITE_CONTENT.hero.subheadline}
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
-          >
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <Button
               to={SITE_CONTENT.hero.primaryCta.to}
               variant="secondary"
@@ -159,7 +146,7 @@ export default function Home() {
               Apply Now
               <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
             </Button>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -222,6 +209,7 @@ export default function Home() {
                       width={1024}
                       height={435}
                       loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover object-[48%_15%]"
                     />
                   </div>
@@ -280,7 +268,7 @@ export default function Home() {
           </div>
 
           <div
-            role="tablist"
+            role="group"
             aria-label="Filter home course carousel"
             onMouseLeave={() => setHoveredTab(null)}
             className="glass-pill-track mt-7 inline-flex flex-wrap gap-1 rounded-full p-1.5"
@@ -292,8 +280,7 @@ export default function Home() {
                 <button
                   key={tab}
                   type="button"
-                  role="tab"
-                  aria-selected={active}
+                  aria-pressed={active}
                   onMouseEnter={() => setHoveredTab(tab)}
                   onClick={() => setCarouselTab(tab)}
                   className={cn(
@@ -397,7 +384,7 @@ export default function Home() {
             })}
           </div>
 
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false} mode="wait">
             <motion.div
               key={currentStage.step}
               initial={{ opacity: 0, y: 10 }}

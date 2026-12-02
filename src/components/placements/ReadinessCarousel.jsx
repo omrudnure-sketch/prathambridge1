@@ -80,7 +80,7 @@ export function ReadinessCarousel({ items }) {
 
       {/* Sliding spotlight card */}
       <div className="mt-6 overflow-hidden">
-        <AnimatePresence mode="wait">
+        <AnimatePresence initial={false} mode="wait">
           <motion.div
             key={current.id}
             initial={{ opacity: 0, x: 24 }}

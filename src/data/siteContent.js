@@ -307,11 +307,11 @@ export const SITE_CONTENT = {
       'Practical technical education designed to turn college students into confident, project-ready engineers.',
     story: {
       isPlaceholder: true,
-      heading: 'Our Story',
-      badge: 'Story Placeholder — Pending Founder Narrative',
+      heading: 'Our Purpose',
+      badge: 'DEV Placeholder — Pending Founder Story',
       paragraphs: [
-        '[Placeholder] PrathamBridge started with one clear insight: capable students learn degree theory but rarely get guided practice building real software and AI systems.',
-        '[Placeholder] We unify CS fundamentals, modern development stacks, AI & automation, and career prep into clear, hands-on learning tracks.',
+        'PrathamBridge focuses on closing a practical gap in higher education: students learn degree fundamentals but need guided practice building real software and AI systems.',
+        'We unify CS fundamentals, modern development stacks, AI & automation, data systems, and career prep into clear, hands-on learning tracks.',
       ],
     },
     mission: {

@@ -1,6 +1,6 @@
 # PrathamBridge Website
 
-Modern educational technology website built with React, Vite, Tailwind CSS, Framer Motion, React Router, and Web3Forms.
+Modern educational technology website built with React, Vite, Tailwind CSS, Framer Motion, React Router, static HTML prerendering, Schema.org JSON-LD, and Web3Forms.
 
 ## Quick Start
 
@@ -11,32 +11,30 @@ npm run dev
 
 ## Environment Variables
 
-Copy `.env.example` to `.env` and add your public Web3Forms access key:
+Copy `.env.example` to `.env` and configure:
 
 ```env
 VITE_WEB3FORMS_ACCESS_KEY=your_web3forms_public_access_key
-VITE_SITE_URL=https://yourdomain.com
+VITE_SITE_URL=https://www.yourdomain.com
 ```
 
 > **Security Note:** Variables prefixed with `VITE_` are bundled into public client JavaScript. Never place private API secrets or email passwords in frontend environment variables.
+>
+> **Canonical & Sitemap Behavior:** When `VITE_SITE_URL` is configured at build time, `npm run build` automatically emits `<link rel="canonical">`, absolute Open Graph URLs, Schema.org URLs, `dist/sitemap.xml` (28 canonical routes), and an absolute `Sitemap:` entry in `dist/robots.txt`.
 
-## Updating Content & Placeholders
-
-All structured data is separated from presentation inside `src/data/`:
-
-- `src/data/courses.js` — All 22 programs across 5 categories (`FullStack Development`, `Frontend Development`, `Mobile Application`, `Basic Courses`, `Other Specialized Courses`). Update `duration`, `eligibility`, and `curriculum` modules when final batch syllabi are confirmed.
-- `src/data/siteContent.js` — Brand details, sample contact info (`contact`), navigation, homepage sections, and About page narrative (`about.story` & `about.team`).
-- `src/data/placements.js` — Career preparation roadmap, FAQs, and data-guarded `verifiedStats`, `hiringPartners`, and `studentStories` arrays.
-- `src/components/layout/BrandLogo.jsx` & `public/logo/prathambridge-mark.svg` — Replace with the finalized official logo asset.
-
-## Production Build & Deployment
+## Production Build & Static Prerendering
 
 ```bash
 npm run lint
 npm run build
 ```
 
-The production build outputs to `dist/`.
+`npm run build` compiles the client bundle, builds a temporary SSR bundle (`dist-ssr/`, removed automatically afterward), and prerenders static HTML files in `dist/` for `/`, `/about`, `/courses`, `/placements`, `/contact`, `/privacy-policy`, all 22 `/courses/<slug>` pages, and `dist/404.html` (`noindex, nofollow`).
 
-### SPA Routing Note
-Because this project uses client-side routing (`BrowserRouter`), configure your static hosting provider to serve `index.html` for unknown paths so direct visits or browser refreshes on nested routes (e.g. `/courses/mern-stack-development`, `/about`, `/placements`) load properly. Adapt the rewrite rule once your hosting provider (Vercel, Netlify, Cloudflare Pages, Nginx, Apache, etc.) is finalized.
+## Hosting & Deployment Notes
+
+- Deployment templates are included in [vercel.json](./vercel.json) and [netlify.toml](./netlify.toml):
+  - Unknown paths fall through to `404.html` with true **HTTP `404`** status (avoiding SPA soft-404s).
+  - Baseline HTTP security headers and `/assets/*` immutable caching are pre-configured.
+  - Netlify deploy previews apply `X-Robots-Tag: noindex, nofollow`.
+- Third-party open-source attribution notices are included in [public/THIRD-PARTY-LICENSES.txt](./public/THIRD-PARTY-LICENSES.txt) and served at `/THIRD-PARTY-LICENSES.txt`.

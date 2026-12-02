@@ -143,10 +143,13 @@ export function Footer() {
           <p>
             © {brand.copyrightYear} {brand.name}. All rights reserved.
           </p>
-          <div className="flex items-center gap-5">
+          <div className="flex flex-wrap items-center gap-5">
             <Link to="/privacy-policy" className="transition-colors hover:text-white">
               Privacy Policy
             </Link>
+            <a href="/THIRD-PARTY-LICENSES.txt" className="transition-colors hover:text-white">
+              Open-Source Notices
+            </a>
             <Link to="/contact" className="transition-colors hover:text-white">
               Admissions &amp; Enquiries
             </Link>

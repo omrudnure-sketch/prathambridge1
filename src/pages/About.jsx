@@ -1,7 +1,10 @@
+import { useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { CheckCircle2, Info, Users } from 'lucide-react'
 import { SITE_CONTENT } from '../data/siteContent'
+import { buildBreadcrumbSchema } from '../data/seo'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
+import { useSeoCollector } from '../hooks/useSeoCollector'
 import { PageTransition } from '../components/ui/PageTransition'
 import { Badge } from '../components/ui/Badge'
 import { SectionHeading } from '../components/ui/SectionHeading'
@@ -9,11 +12,35 @@ import { Reveal, StaggerGroup, StaggerItem } from '../components/ui/Reveal'
 import { CtaBanner } from '../components/layout/CtaBanner'
 
 export default function About() {
+  const seoCollector = useSeoCollector()
+  const siteUrl = seoCollector?.siteUrl
+
+  const schemas = useMemo(
+    () => [
+      buildBreadcrumbSchema(
+        [
+          { name: 'Home', path: '/' },
+          { name: 'About Us', path: '/about' },
+        ],
+        siteUrl
+      ),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: 'About PrathamBridge',
+        description:
+          'PrathamBridge bridges campus education and industry engineering through guided software, AI, data, and robotics skill tracks.',
+      },
+    ],
+    [siteUrl]
+  )
+
   useDocumentMeta({
     title: 'About Us',
     description:
-      'Learn about PrathamBridge’s mission, vision, educational philosophy, and structured methodology bridging campus education with industry engineering.',
+      'Learn how PrathamBridge bridges university computer science with practical software, AI, and engineering readiness through hands-on labs and projects.',
     path: '/about',
+    schemas,
   })
 
   const { about } = SITE_CONTENT
@@ -46,7 +73,7 @@ export default function About() {
               <h2 className="mt-2.5 font-display text-2xl font-bold text-[var(--pb-ink)] sm:text-3xl">
                 {about.story.heading}
               </h2>
-              {about.story.isPlaceholder && (
+              {about.story.isPlaceholder && import.meta.env.DEV && (
                 <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-3 py-1.5 text-xs font-medium text-[#92400E] dark:border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-200">
                   <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{about.story.badge}</span>
@@ -66,8 +93,9 @@ export default function About() {
                     src="/images/hero-editorial.jpg"
                     alt="Students collaborating on software architecture bridging campus learning and industry teams"
                     width={1200}
-                    height={900}
+                    height={896}
                     loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -268,11 +296,11 @@ export default function About() {
                       Academic Mentors &amp; Leadership Profiles
                     </h3>
                     <p className="mt-1 text-sm text-[var(--pb-muted)]">
-                      Verified educator and engineering mentor bios will be published here once finalized.
+                      Verified educator and engineering mentor bios are shared during cohort onboarding.
                     </p>
                   </div>
                 </div>
-                <Badge variant="default">Placeholder Slot</Badge>
+                {import.meta.env.DEV && <Badge variant="default">DEV Placeholder — Pending Bios</Badge>}
               </div>
             )}
           </Reveal>

@@ -111,9 +111,9 @@ export function PlatformShowcase() {
                     <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--pb-muted-soft)]">
                       Curriculum Workspace
                     </p>
-                    <h3 className="mt-0.5 font-display text-xl font-bold text-[var(--pb-ink)] sm:text-2xl">
+                    <h2 className="mt-0.5 font-display text-xl font-bold text-[var(--pb-ink)] sm:text-2xl">
                       {activeTab.label} Skill Progression
-                    </h3>
+                    </h2>
                   </div>
 
                   <Link
@@ -125,7 +125,7 @@ export function PlatformShowcase() {
                   </Link>
                 </div>
 
-                <AnimatePresence mode="wait">
+                <AnimatePresence initial={false} mode="wait">
                   <motion.div
                     key={activeTab.id}
                     initial={{ opacity: 0, y: 10 }}
