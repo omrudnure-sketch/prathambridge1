@@ -3,9 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, LayoutGrid, List, Search, X } from 'lucide-react'
 import { COURSE_CATEGORIES, COURSES } from '../data/courses'
-import { buildCoursesCollectionSchemas } from '../data/seo'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
-import { useSeoCollector } from '../hooks/useSeoCollector'
 import { PageTransition } from '../components/ui/PageTransition'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
@@ -15,18 +13,11 @@ import { CtaBanner } from '../components/layout/CtaBanner'
 import { cn } from '../utils/cn'
 
 export default function Courses() {
-  const seoCollector = useSeoCollector()
-  const schemas = useMemo(
-    () => buildCoursesCollectionSchemas(seoCollector?.siteUrl),
-    [seoCollector?.siteUrl]
-  )
-
   useDocumentMeta({
-    title: 'Courses & Technical Programs',
+    title: 'Courses & Programs',
     description:
-      'Explore all 22 PrathamBridge programs across FullStack Development, Frontend Development, Mobile Application, Basic Courses, AI & Data Science, DevOps, Cyber Security, and UI/UX.',
+      'Explore all 22 PrathamBridge programs across FullStack Development, Frontend Development, Mobile Application, Basic Courses, and Specialized Tracks.',
     path: '/courses',
-    schemas,
   })
 
   const [searchParams, setSearchParams] = useSearchParams()
@@ -86,11 +77,10 @@ export default function Courses() {
       {/* Filter & Search Bar + Course Grid/List */}
       <section className="border-b border-[var(--pb-border)] bg-[var(--pb-canvas)] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="sr-only">Filter and Browse All 22 Courses</h2>
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             {/* Glassmorphism cursor-tracking category pills */}
             <div
-              role="group"
+              role="tablist"
               aria-label="Filter courses by category"
               onMouseLeave={() => setHoveredCategory(null)}
               className="glass-pill-track inline-flex flex-wrap gap-1 rounded-full p-1.5"
@@ -102,7 +92,8 @@ export default function Courses() {
                   <button
                     key={category}
                     type="button"
-                    aria-pressed={active}
+                    role="tab"
+                    aria-selected={active}
                     onMouseEnter={() => setHoveredCategory(category)}
                     onClick={() => handleCategoryChange(category)}
                     className={cn(

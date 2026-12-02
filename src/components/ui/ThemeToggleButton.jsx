@@ -20,7 +20,7 @@ export function ThemeToggleButton({ className }) {
         'relative inline-flex h-9 items-center gap-2 rounded-full border px-3 text-xs font-semibold transition-all duration-300 cursor-pointer disabled:opacity-70',
         isDark
           ? 'border-white/15 bg-[#121926] text-slate-100 hover:border-[#38BDF8]'
-          : 'border-[var(--pb-border)] bg-[var(--pb-card)] text-[var(--pb-ink)] hover:border-[var(--pb-brand-text)]',
+          : 'border-[#E4E0D8] bg-white text-[#141A24] hover:border-[#1A4B8C]',
         className
       )}
     >

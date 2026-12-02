@@ -11,7 +11,7 @@ function applyDocumentTheme(nextTheme) {
   document.documentElement.classList.toggle('dark', isDark)
   const metaTheme = document.querySelector('meta[name="theme-color"]')
   if (metaTheme) {
-    metaTheme.setAttribute('content', isDark ? '#0C0F14' : '#F8F7F4')
+    metaTheme.setAttribute('content', isDark ? '#07090F' : '#F9F8F4')
   }
 }
 

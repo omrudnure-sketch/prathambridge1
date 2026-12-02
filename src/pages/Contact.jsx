@@ -1,46 +1,19 @@
-import { useMemo } from 'react'
-import { useSearchParams } from 'react-router-dom'
+﻿import { useSearchParams } from 'react-router-dom'
 import { Clock, ExternalLink, Mail, MapPin, Phone } from 'lucide-react'
 import { SITE_CONTENT } from '../data/siteContent'
 import { COURSES } from '../data/courses'
-import { buildBreadcrumbSchema } from '../data/seo'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
-import { useSeoCollector } from '../hooks/useSeoCollector'
 import { PageTransition } from '../components/ui/PageTransition'
 import { Badge } from '../components/ui/Badge'
 import { Reveal } from '../components/ui/Reveal'
 import { EnquiryForm } from '../components/forms/EnquiryForm'
 
 export default function Contact() {
-  const seoCollector = useSeoCollector()
-  const siteUrl = seoCollector?.siteUrl
-
-  const schemas = useMemo(
-    () => [
-      buildBreadcrumbSchema(
-        [
-          { name: 'Home', path: '/' },
-          { name: 'Contact & Apply', path: '/contact' },
-        ],
-        siteUrl
-      ),
-      {
-        '@context': 'https://schema.org',
-        '@type': 'ContactPage',
-        name: 'Contact PrathamBridge & Program Enquiry',
-        description:
-          'Submit a program enquiry or track guidance request to PrathamBridge for batch availability and syllabus details.',
-      },
-    ],
-    [siteUrl]
-  )
-
   useDocumentMeta({
-    title: 'Contact & Program Enquiry',
+    title: 'Contact & Apply',
     description:
-      'Submit a course enquiry or track counselling request to PrathamBridge for curriculum details and upcoming cohort guidance across 22 engineering programs.',
+      'Submit an admissions or course enquiry to PrathamBridge for curriculum details and batch guidance.',
     path: '/contact',
-    schemas,
   })
 
   const [searchParams] = useSearchParams()

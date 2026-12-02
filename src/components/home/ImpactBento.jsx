@@ -1,56 +1,123 @@
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { ChevronLeft, ChevronRight, Layers } from 'lucide-react'
 import { SITE_CONTENT } from '../../data/siteContent'
 import { AnimatedCounter } from '../ui/AnimatedCounter'
 
 export function ImpactBento() {
-  const { eyebrow, title, description, metrics, cadence } = SITE_CONTENT.impactShowcase
+  const prefersReducedMotion = useReducedMotion()
+  const slides = SITE_CONTENT.impactShowcase.slides
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (prefersReducedMotion || paused || slides.length <= 1) return
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % slides.length)
+    }, 4400)
+    return () => clearInterval(timer)
+  }, [prefersReducedMotion, paused, slides.length])
+
+  const current = slides[index]
+  const progressPct = ((index + 1) / slides.length) * 100
 
   return (
-    <section
-      aria-label="Program structure and lecture cadence"
-      className="border-b border-[var(--pb-border)] bg-[var(--pb-canvas)] py-16 sm:py-20"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[var(--pb-brand-text)]">
-              {eyebrow}
+    <section aria-label="Platform highlights" className="px-4 py-4 sm:px-6 lg:px-8">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-5 lg:grid-cols-12">
+        {/* Left Deep Navy-to-Cyan Counter Card matching frame 00:18-00:21 */}
+        <div
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[30px] bg-gradient-to-br from-[#070B19] via-[#0F2A6B] to-[#38BDF8] p-7 text-white shadow-[0_24px_60px_-24px_rgba(15,42,107,0.5)] sm:min-h-[390px] sm:p-10 lg:col-span-7"
+        >
+          <div className="flex items-start justify-between gap-4">
+            <p className="max-w-xs text-sm font-medium text-slate-200 sm:text-base">
+              Curriculum numbers that define our structure
             </p>
-            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--pb-ink)] sm:text-3xl">
-              {title}
-            </h2>
+            <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/12 backdrop-blur-md">
+              <Layers className="h-5 w-5 text-white" aria-hidden="true" />
+            </span>
           </div>
-          <p className="text-sm leading-relaxed text-[var(--pb-muted)] sm:text-base lg:col-span-5">
-            {description}
-          </p>
+
+          <div className="my-6">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.label}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <p className="text-sm font-semibold text-cyan-200 sm:text-base">
+                  {current.label}
+                </p>
+                <div className="mt-1 bg-gradient-to-b from-white via-white/90 to-white/20 bg-clip-text font-display text-7xl font-bold tracking-tighter text-transparent sm:text-8xl">
+                  <AnimatedCounter value={current.value} suffix={current.suffix} />
+                </div>
+                <p className="mt-2 max-w-md text-xs leading-relaxed text-slate-200/90 sm:text-sm">
+                  {current.caption}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Bottom Progress Line & Arrows */}
+          <div className="flex items-center justify-between gap-5">
+            <div className="h-[2.5px] flex-1 overflow-hidden rounded-full bg-white/20">
+              <motion.div
+                className="h-full rounded-full bg-white"
+                animate={{ width: `${progressPct}%` }}
+                transition={{ duration: 0.35, ease: 'easeOut' }}
+              />
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setIndex((prev) => (prev - 1 + slides.length) % slides.length)}
+                aria-label="Previous metric"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/25 cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setIndex((prev) => (prev + 1) % slides.length)}
+                aria-label="Next metric"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition-colors hover:bg-white/25 cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Hairline-divided Metric Ledger (replaces generic gradient stat carousel) */}
-        <div className="mt-10 grid grid-cols-1 divide-y divide-[var(--pb-border)] rounded-2xl border border-[var(--pb-border-strong)] bg-[var(--pb-card)] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-          {metrics.map((metric) => (
-            <div key={metric.label} className="p-6 sm:p-7">
-              <p className="font-display text-4xl font-bold tracking-tight text-[var(--pb-ink)] sm:text-5xl">
-                <AnimatedCounter value={metric.value} suffix={metric.suffix} />
+        {/* Right Visual Engineering Showcase Card */}
+        <motion.div
+          whileHover={{ y: -4 }}
+          transition={{ type: 'spring', stiffness: 320, damping: 24 }}
+          style={{ boxShadow: 'var(--pb-card-shadow)' }}
+          className="group relative overflow-hidden rounded-[30px] border border-[var(--pb-border)] bg-[var(--pb-card)] p-3 lg:col-span-5"
+        >
+          <div className="relative h-full min-h-[280px] w-full overflow-hidden rounded-[22px] bg-[#F8FAFC]">
+            <img
+              src="/images/hero-editorial.jpg"
+              alt="College engineering students collaborating on software architecture and project builds"
+              width={1200}
+              height={900}
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/40 bg-white/90 px-4 py-3 backdrop-blur-md dark:border-white/15 dark:bg-[#0B1220]/90">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--pb-brand-text)]">
+                Applied Engineering Studio
               </p>
-              <p className="mt-2 font-display text-sm font-bold text-[var(--pb-brand-text)]">
-                {metric.label}
+              <p className="mt-0.5 font-display text-sm font-bold text-[var(--pb-ink)]">
+                Built around real workflows, code reviews &amp; capstones
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[var(--pb-muted)]">{metric.detail}</p>
             </div>
-          ))}
-        </div>
-
-        {/* Lecture & Cohort Structure Strip */}
-        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {cadence.map((item) => (
-            <div
-              key={item.phase}
-              className="border-l-2 border-[var(--pb-brand)] pl-4"
-            >
-              <h3 className="font-display text-sm font-bold text-[var(--pb-ink)]">{item.phase}</h3>
-              <p className="mt-1 text-sm leading-relaxed text-[var(--pb-muted)]">{item.text}</p>
-            </div>
-          ))}
-        </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   )

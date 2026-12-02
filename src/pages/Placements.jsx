@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+﻿import { useRef, useState } from 'react'
 import { AnimatePresence, motion, useScroll } from 'framer-motion'
 import {
   Award,
@@ -8,9 +8,7 @@ import {
   ShieldCheck,
 } from 'lucide-react'
 import { PLACEMENTS_CONTENT } from '../data/placements'
-import { buildBreadcrumbSchema, buildFaqSchema } from '../data/seo'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
-import { useSeoCollector } from '../hooks/useSeoCollector'
 import { PageTransition } from '../components/ui/PageTransition'
 import { Badge } from '../components/ui/Badge'
 import { SectionHeading } from '../components/ui/SectionHeading'
@@ -21,29 +19,11 @@ import { CtaBanner } from '../components/layout/CtaBanner'
 import { cn } from '../utils/cn'
 
 export default function Placements() {
-  const seoCollector = useSeoCollector()
-  const siteUrl = seoCollector?.siteUrl
-
-  const schemas = useMemo(
-    () => [
-      buildBreadcrumbSchema(
-        [
-          { name: 'Home', path: '/' },
-          { name: 'Placements & Career Support', path: '/placements' },
-        ],
-        siteUrl
-      ),
-      buildFaqSchema(PLACEMENTS_CONTENT.faqs),
-    ],
-    [siteUrl]
-  )
-
   useDocumentMeta({
     title: 'Placements & Career Support',
     description:
-      'Discover how PrathamBridge prepares college students for technical interviews through DSA drills, GitHub portfolio coaching, mock interviews, and career guidance.',
+      'Discover how PrathamBridge prepares college students for technical interviews, portfolio presentation, and engineering hiring readiness.',
     path: '/placements',
-    schemas,
   })
 
   const [openFaq, setOpenFaq] = useState(0)
@@ -118,7 +98,7 @@ export default function Placements() {
             >
               <motion.div
                 style={{ scaleY: timelineProgress }}
-                className="h-full w-full origin-top bg-[var(--pb-brand)]"
+                className="h-full w-full origin-top bg-gradient-to-b from-[var(--pb-brand)] to-[#0D9488]"
               />
             </div>
 

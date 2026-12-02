@@ -3,26 +3,36 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { PLACEMENTS_CONTENT } from '../../data/placements'
 import { SectionHeading } from '../ui/SectionHeading'
+import { Reveal } from '../ui/Reveal'
 import { cn } from '../../utils/cn'
 
 export function FaqSection() {
   const [openFaq, setOpenFaq] = useState(0)
 
   return (
-    <section id="faq" className="bg-[var(--pb-canvas)] py-16 sm:py-20">
-      <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="FAQ"
-          title="Common Questions From Students"
-          description="Clear answers on tracks, guided projects, prerequisites, and career preparation."
-          align="center"
-        />
+    <section id="faq" className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <div className="mx-auto max-w-4xl">
+        <Reveal>
+          <SectionHeading
+            eyebrow="FAQ"
+            title="Common Questions From Students"
+            description="Clear, honest answers about tracks, projects, and career preparation."
+            align="center"
+          />
+        </Reveal>
 
-        <div className="mt-10 divide-y divide-[var(--pb-border)] border-y border-[var(--pb-border-strong)] bg-[var(--pb-card)]">
+        <div className="mt-10 space-y-3">
           {PLACEMENTS_CONTENT.faqs.map((faq, index) => {
             const isOpen = openFaq === index
             return (
-              <div key={faq.question}>
+              <div
+                key={faq.question}
+                style={{ boxShadow: 'var(--pb-card-shadow)' }}
+                className={cn(
+                  'overflow-hidden rounded-2xl border bg-[var(--pb-card)] transition-colors',
+                  isOpen ? 'border-[var(--pb-brand-border)]' : 'border-[var(--pb-border)]'
+                )}
+              >
                 <button
                   type="button"
                   aria-expanded={isOpen}
@@ -47,10 +57,10 @@ export function FaqSection() {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <div className="px-6 pb-5 text-sm leading-relaxed text-[var(--pb-muted)]">
+                      <div className="border-t border-[var(--pb-border)] px-6 py-4 text-sm leading-relaxed text-[var(--pb-muted)]">
                         {faq.answer}
                       </div>
                     </motion.div>

@@ -1,4 +1,3 @@
-import { useMemo } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -11,9 +10,7 @@ import {
   Sparkles,
 } from 'lucide-react'
 import { COURSES, getCourseBySlug } from '../data/courses'
-import { buildBreadcrumbSchema, buildCourseSchema } from '../data/seo'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
-import { useSeoCollector } from '../hooks/useSeoCollector'
 import { PageTransition } from '../components/ui/PageTransition'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
@@ -25,32 +22,13 @@ import { CourseCard } from '../components/courses/CourseCard'
 export default function CourseDetail() {
   const { slug } = useParams()
   const course = getCourseBySlug(slug)
-  const seoCollector = useSeoCollector()
-  const siteUrl = seoCollector?.siteUrl
-
-  const schemas = useMemo(() => {
-    if (!course) return []
-    return [
-      buildBreadcrumbSchema(
-        [
-          { name: 'Home', path: '/' },
-          { name: 'Courses', path: '/courses' },
-          { name: course.title, path: `/courses/${course.slug}` },
-        ],
-        siteUrl
-      ),
-      buildCourseSchema(course, siteUrl),
-    ]
-  }, [course, siteUrl])
 
   useDocumentMeta({
-    title: course ? `${course.title} Course` : 'Course Not Found',
+    title: course ? course.title : 'Course Not Found',
     description: course
-      ? `${course.title} (${course.category}) at PrathamBridge: ${course.overview}`
-      : 'The requested program could not be found on PrathamBridge. Browse all 22 structured technical tracks.',
-    path: course ? `/courses/${course.slug}` : `/courses/${slug || 'not-found'}`,
-    noindex: !course,
-    schemas,
+      ? course.shortDescription
+      : 'Explore structured technical courses offered by PrathamBridge.',
+    path: course ? `/courses/${course.slug}` : '/courses',
   })
 
   if (!course) {
@@ -90,10 +68,10 @@ export default function CourseDetail() {
           <Reveal>
             <div className="flex flex-wrap items-center gap-2.5">
               <Badge variant="brand">{course.category}</Badge>
-              {course.isCurriculumPlaceholder && import.meta.env.DEV && (
+              {course.isCurriculumPlaceholder && (
                 <Badge variant="amber">
                   <Info className="h-3 w-3" aria-hidden="true" />
-                  DEV Syllabus Template
+                  Syllabus Preview (Template)
                 </Badge>
               )}
             </div>
@@ -117,8 +95,8 @@ export default function CourseDetail() {
               {/* Curriculum Notice */}
               {course.isCurriculumPlaceholder && (
                 <div className="rounded-xl border border-[var(--pb-brand-border)] bg-[var(--pb-brand-tint)] px-4 py-3 text-xs leading-relaxed text-[var(--pb-ink)]">
-                  <strong>Curriculum Overview:</strong> Standard module structure shown below — final
-                  cohort schedule and pacing details are confirmed prior to enrollment.
+                  <strong>Syllabus Template:</strong> Module outlines below are placeholders—final
+                  lecture schedules and duration are confirmed before batch start.
                 </div>
               )}
 
@@ -215,9 +193,9 @@ export default function CourseDetail() {
                 <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--pb-brand-text)]">
                   Program Snapshot
                 </p>
-                <p className="mt-2 font-display text-xl font-bold text-[var(--pb-ink)]">
+                <h2 className="mt-2 font-display text-xl font-bold text-[var(--pb-ink)]">
                   {course.title}
-                </p>
+                </h2>
 
                 <dl className="mt-5 space-y-4 border-t border-[var(--pb-border)] pt-5 text-sm">
                   <div className="flex items-start gap-3">

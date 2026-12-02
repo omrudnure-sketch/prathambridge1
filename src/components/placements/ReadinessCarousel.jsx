@@ -80,7 +80,7 @@ export function ReadinessCarousel({ items }) {
 
       {/* Sliding spotlight card */}
       <div className="mt-6 overflow-hidden">
-        <AnimatePresence initial={false} mode="wait">
+        <AnimatePresence mode="wait">
           <motion.div
             key={current.id}
             initial={{ opacity: 0, x: 24 }}
@@ -91,7 +91,7 @@ export function ReadinessCarousel({ items }) {
           >
             <div className="lg:col-span-8">
               <div className="flex items-center gap-2.5">
-                <span className="rounded-md bg-[var(--pb-teal-tint)] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pb-teal-ink)]">
+                <span className="rounded-md bg-[#CCFBF1] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pb-teal-ink)]">
                   {current.status}
                 </span>
                 <span className="font-mono text-xs text-[var(--pb-muted-soft)]">
@@ -106,7 +106,7 @@ export function ReadinessCarousel({ items }) {
               </p>
             </div>
 
-            <div className="flex items-center justify-center rounded-xl border border-[var(--pb-border)] bg-[var(--pb-card-subtle)] p-6 lg:col-span-4">
+            <div className="flex items-center justify-center rounded-xl border border-[var(--pb-brand-tint)] bg-gradient-to-br from-[var(--pb-brand-tint)] to-[var(--pb-teal-tint)] p-6 lg:col-span-4">
               <div className="text-center">
                 <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#24324C] bg-[#141A24] text-[#5EEAD4]">
                   <FileCheck2 className="h-6 w-6" aria-hidden="true" />

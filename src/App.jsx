@@ -1,17 +1,17 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { AnimatePresence, MotionConfig } from 'framer-motion'
 import { ThemeProvider } from './context/ThemeContext'
-import { SeoProvider } from './context/SeoContext'
 import { MainLayout } from './components/layout/MainLayout'
 import Home from './pages/Home'
-import About from './pages/About'
-import Courses from './pages/Courses'
-import CourseDetail from './pages/CourseDetail'
-import Placements from './pages/Placements'
-import Contact from './pages/Contact'
-import PrivacyPolicy from './pages/PrivacyPolicy'
-import NotFound from './pages/NotFound'
+
+const About = lazy(() => import('./pages/About'))
+const Courses = lazy(() => import('./pages/Courses'))
+const CourseDetail = lazy(() => import('./pages/CourseDetail'))
+const Placements = lazy(() => import('./pages/Placements'))
+const Contact = lazy(() => import('./pages/Contact'))
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'))
+const NotFound = lazy(() => import('./pages/NotFound'))
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -23,44 +23,49 @@ function ScrollToTop() {
   return null
 }
 
+function RouteFallback() {
+  return (
+    <div className="mx-auto flex min-h-[50vh] max-w-7xl items-center justify-center px-4 py-20">
+      <div className="flex items-center gap-2.5 text-sm font-medium text-[var(--pb-muted)]">
+        <span className="h-4 w-4 animate-spin rounded-full border-2 border-[var(--pb-brand)] border-t-transparent" />
+        Loading page...
+      </div>
+    </div>
+  )
+}
+
 function AnimatedRoutes() {
   const location = useLocation()
 
   return (
-    <AnimatePresence initial={false} mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/courses" element={<Courses />} />
-        <Route path="/courses/:slug" element={<CourseDetail />} />
-        <Route path="/placements" element={<Placements />} />
-        <Route path="/contact" element={<Contact />} />
-        <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-    </AnimatePresence>
-  )
-}
-
-export function AppContent({ onResolveSeo = null, siteUrl }) {
-  return (
-    <MotionConfig reducedMotion="user">
-      <SeoProvider onResolveSeo={onResolveSeo} siteUrl={siteUrl}>
-        <ThemeProvider>
-          <ScrollToTop />
-          <MainLayout>
-            <AnimatedRoutes />
-          </MainLayout>
-        </ThemeProvider>
-      </SeoProvider>
-    </MotionConfig>
+    <Suspense fallback={<RouteFallback />}>
+      <AnimatePresence mode="wait">
+        <Routes location={location} key={location.pathname}>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/courses/:slug" element={<CourseDetail />} />
+          <Route path="/placements" element={<Placements />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </AnimatePresence>
+    </Suspense>
   )
 }
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppContent />
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <ThemeProvider>
+        <BrowserRouter>
+          <ScrollToTop />
+          <MainLayout>
+            <AnimatedRoutes />
+          </MainLayout>
+        </BrowserRouter>
+      </ThemeProvider>
+    </MotionConfig>
   )
 }
