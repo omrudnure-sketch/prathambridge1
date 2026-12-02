@@ -26,6 +26,7 @@
   --pb-ink: #111318;
   --pb-muted: #525866;
   --pb-muted-soft: #6b7280;
+  --pb-eyebrow: #334155;
   --pb-border: #e4e7ef;
   --pb-border-strong: #d0d5e0;
   --pb-brand: #111318;
@@ -54,6 +55,7 @@ html.dark {
   --pb-ink: #f8fafc;
   --pb-muted: #cbd5e1;
   --pb-muted-soft: #94a3b8;
+  --pb-eyebrow: #e2e8f0;
   --pb-border: rgba(148, 163, 184, 0.16);
   --pb-border-strong: rgba(148, 163, 184, 0.28);
   --pb-brand: #0284c7;
@@ -132,6 +134,51 @@ html.dark {
 html.dark .bg-dotted-canvas {
   background-image: radial-gradient(rgba(148, 163, 184, 0.14) 1.15px, transparent 1.15px);
   background-size: 20px 20px;
+}
+
+/* Cursor-illuminated stationary dot grid highlight layer */
+.bg-dotted-canvas-highlight {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.5) 1.35px, transparent 1.35px);
+  background-size: 20px 20px;
+}
+
+html.dark .bg-dotted-canvas-highlight {
+  background-image: radial-gradient(rgba(56, 189, 248, 0.42) 1.35px, transparent 1.35px);
+  background-size: 20px 20px;
+}
+
+/* Subtle interactive cursor sheen across elevated cards (desktop pointer devices only) */
+.cursor-spotlight-card {
+  position: relative;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cursor-spotlight-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    background: radial-gradient(
+      260px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(37, 99, 235, 0.085),
+      transparent 72%
+    );
+  }
+
+  html.dark .cursor-spotlight-card::after {
+    background: radial-gradient(
+      280px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(56, 189, 248, 0.14),
+      transparent 72%
+    );
+  }
+
+  .cursor-spotlight-card:hover::after {
+    opacity: 1;
+  }
 }
 
 .bg-engineering-grid {

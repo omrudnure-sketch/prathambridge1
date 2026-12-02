@@ -91,7 +91,7 @@ export function ReadinessCarousel({ items }) {
           >
             <div className="lg:col-span-8">
               <div className="flex items-center gap-2.5">
-                <span className="rounded-md bg-[#CCFBF1] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pb-teal-ink)]">
+                <span className="rounded-md border border-[var(--pb-teal-border)] bg-[var(--pb-teal-tint)] px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--pb-teal-ink)]">
                   {current.status}
                 </span>
                 <span className="font-display text-xs font-semibold tabular-nums text-[var(--pb-muted-soft)]">
@@ -111,7 +111,7 @@ export function ReadinessCarousel({ items }) {
                 <span className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#24324C] bg-[#141A24] text-[#5EEAD4]">
                   <FileCheck2 className="h-6 w-6" aria-hidden="true" />
                 </span>
-                <p className="mt-3 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--pb-brand-text)]">
+                <p className="mt-3 font-display text-xs font-bold uppercase tracking-[0.12em] text-[var(--pb-eyebrow)]">
                   Structured Outcome
                 </p>
                 <p className="mt-1 text-xs font-medium text-[var(--pb-ink)]">

@@ -63,7 +63,7 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
                 className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[var(--pb-canvas)] cursor-pointer"
               >
                 <div className="flex items-center gap-3.5">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--pb-brand-tint)] font-display text-xs font-bold tabular-nums text-[var(--pb-brand-text)]">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--pb-border)] bg-[var(--pb-card-subtle)] font-display text-xs font-bold tabular-nums text-[var(--pb-eyebrow)]">
                     {mod.code}
                   </span>
                   <div>
@@ -71,7 +71,7 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
                       {mod.title}
                     </span>
                     {mod.isPlaceholder && (
-                      <span className="mt-0.5 inline-block font-mono text-[11px] text-[var(--pb-muted-soft)]">
+                      <span className="mt-0.5 inline-block font-display text-[11px] font-medium text-[var(--pb-muted-soft)]">
                         Core Module Outline
                       </span>
                     )}

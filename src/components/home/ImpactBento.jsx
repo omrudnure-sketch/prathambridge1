@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ChevronLeft, ChevronRight, Layers } from 'lucide-react'
 import { SITE_CONTENT } from '../../data/siteContent'
 import { AnimatedCounter } from '../ui/AnimatedCounter'
+import { handleCursorSpotlight } from '../../utils/spotlight'
 
 export function ImpactBento() {
   const prefersReducedMotion = useReducedMotion()
@@ -94,10 +95,11 @@ export function ImpactBento() {
 
         {/* Right Visual Engineering Showcase Card */}
         <motion.div
+          onPointerMove={handleCursorSpotlight}
           whileHover={{ y: -4 }}
           transition={{ type: 'spring', stiffness: 320, damping: 24 }}
           style={{ boxShadow: 'var(--pb-card-shadow)' }}
-          className="group relative overflow-hidden rounded-[30px] border border-[var(--pb-border)] bg-[var(--pb-card)] p-3 lg:col-span-5"
+          className="cursor-spotlight-card group relative overflow-hidden rounded-[30px] border border-[var(--pb-border)] bg-[var(--pb-card)] p-3 lg:col-span-5"
         >
           <div className="relative h-full min-h-[280px] w-full overflow-hidden rounded-[22px] bg-[#F8FAFC]">
             <img
@@ -112,7 +114,7 @@ export function ImpactBento() {
               className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
             <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/40 bg-white/90 px-4 py-3 backdrop-blur-md dark:border-white/15 dark:bg-[#0B1220]/90">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--pb-brand-text)]">
+              <p className="font-display text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--pb-eyebrow)]">
                 Applied Engineering Studio
               </p>
               <p className="mt-0.5 font-display text-sm font-bold text-[var(--pb-ink)]">

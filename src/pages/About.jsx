@@ -67,7 +67,7 @@ export default function About() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-6">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[var(--pb-brand-text)]">
+              <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[var(--pb-eyebrow)]">
                 Company Story &amp; Context
               </p>
               <h2 className="mt-2.5 font-display text-2xl font-bold text-[var(--pb-ink)] sm:text-3xl">
@@ -114,7 +114,7 @@ export default function About() {
             <Reveal>
               <div className="flex h-full flex-col justify-between rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-8 sm:p-10">
                 <div>
-                  <span className="font-display text-xs font-bold uppercase tracking-[0.14em] tabular-nums text-[var(--pb-brand-text)]">
+                  <span className="font-display text-xs font-bold uppercase tracking-[0.14em] tabular-nums text-[var(--pb-eyebrow)]">
                     01 · {about.mission.label}
                   </span>
                   <h3 className="mt-3 font-display text-2xl font-bold text-[var(--pb-ink)]">
@@ -164,7 +164,7 @@ export default function About() {
               <StaggerItem key={item.title}>
                 <div className="grid grid-cols-1 gap-4 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
                   <div className="flex items-center gap-4 lg:col-span-5">
-                    <span className="font-display text-sm font-bold tabular-nums text-[var(--pb-brand-text)]">
+                    <span className="font-display text-sm font-bold tabular-nums text-[var(--pb-eyebrow)]">
                       0{index + 1}
                     </span>
                     <h3 className="font-display text-lg font-bold text-[var(--pb-ink)] sm:text-xl">
@@ -196,7 +196,7 @@ export default function About() {
             <div className="hidden grid-cols-12 border-b border-[var(--pb-border)] bg-[var(--pb-card-subtle)] px-6 py-4 text-xs font-semibold uppercase tracking-wider text-[var(--pb-muted)] md:grid">
               <div className="col-span-3">Dimension</div>
               <div className="col-span-4">Typical Campus Exposure</div>
-              <div className="col-span-5 text-[var(--pb-brand-text)]">PrathamBridge Industry Approach</div>
+              <div className="col-span-5 text-[var(--pb-eyebrow)]">PrathamBridge Industry Approach</div>
             </div>
 
             <div className="divide-y divide-[var(--pb-border)]">
@@ -248,7 +248,7 @@ export default function About() {
                   style={{ boxShadow: 'var(--pb-card-shadow)' }}
                   className="h-full rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-6 transition-colors hover:border-[var(--pb-brand-border)]"
                 >
-                  <span className="inline-flex rounded-md bg-[var(--pb-brand-tint)] px-2.5 py-1 font-display text-xs font-bold tabular-nums text-[var(--pb-brand-text)]">
+                  <span className="inline-flex rounded-md border border-[var(--pb-border)] bg-[var(--pb-card-subtle)] px-2.5 py-1 font-display text-xs font-bold tabular-nums text-[var(--pb-eyebrow)]">
                     Phase {item.step}
                   </span>
                   <h3 className="mt-4 font-display text-lg font-bold text-[var(--pb-ink)]">

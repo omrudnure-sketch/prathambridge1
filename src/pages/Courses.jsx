@@ -87,13 +87,13 @@ export default function Courses() {
       <section className="border-b border-[var(--pb-border)] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="sr-only">Filter and Browse All 22 Courses</h2>
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-5">
             {/* Glassmorphism cursor-tracking category pills */}
             <div
               role="group"
               aria-label="Filter courses by category"
               onMouseLeave={() => setHoveredCategory(null)}
-              className="glass-pill-track inline-flex flex-wrap gap-1 rounded-full p-1.5"
+              className="glass-pill-track inline-flex w-fit max-w-full flex-wrap gap-1 rounded-2xl p-1.5 lg:flex-nowrap lg:rounded-full"
             >
               {COURSE_CATEGORIES.map((category) => {
                 const active = selectedCategory === category
@@ -106,7 +106,7 @@ export default function Courses() {
                     onMouseEnter={() => setHoveredCategory(category)}
                     onClick={() => handleCategoryChange(category)}
                     className={cn(
-                      'relative z-10 rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:text-sm',
+                      'relative z-10 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:text-[13px] lg:rounded-full',
                       active || hoveredCategory === category
                         ? 'text-[var(--pb-brand-text)]'
                         : 'text-[var(--pb-muted)] hover:text-[var(--pb-ink)]'
@@ -116,7 +116,7 @@ export default function Courses() {
                       <motion.span
                         layoutId="course-category-pill"
                         transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.78 }}
-                        className="glass-pill-capsule absolute inset-0 -z-10 rounded-full"
+                        className="glass-pill-capsule absolute inset-0 -z-10 rounded-xl lg:rounded-full"
                       />
                     )}
                     <span>{category}</span>
@@ -125,71 +125,71 @@ export default function Courses() {
               })}
             </div>
 
-            {/* Search input + Grid/List switcher */}
-            <div className="flex items-center gap-2.5">
-              <div className="relative flex-1 lg:w-64">
-                <Search
-                  className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--pb-muted-soft)]"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search course or tech..."
-                  aria-label="Search courses or technologies"
-                  className="w-full rounded-xl border border-[var(--pb-border-strong)] bg-[var(--pb-card)] py-2.5 pr-9 pl-10 text-sm text-[var(--pb-ink)] placeholder:text-[var(--pb-muted-soft)] focus:border-[var(--pb-brand)] focus:outline-none"
-                />
-                {searchQuery && (
+            {/* Course count + Search input + Grid/List switcher */}
+            <div className="flex flex-col gap-3.5 border-b border-[var(--pb-border)] pb-5 sm:flex-row sm:items-center sm:justify-between">
+              <span className="text-xs text-[var(--pb-muted)] tabular-nums">
+                Showing <strong className="text-[var(--pb-ink)]">{filteredCourses.length}</strong> of{' '}
+                {COURSES.length} courses
+              </span>
+
+              <div className="flex items-center gap-2.5">
+                <div className="relative flex-1 sm:w-64 lg:w-72">
+                  <Search
+                    className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[var(--pb-muted-soft)]"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search course or tech..."
+                    aria-label="Search courses or technologies"
+                    className="w-full rounded-xl border border-[var(--pb-border-strong)] bg-[var(--pb-card)] py-2 pr-9 pl-10 text-sm text-[var(--pb-ink)] placeholder:text-[var(--pb-muted-soft)] focus:border-[var(--pb-brand)] focus:outline-none"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery('')}
+                      aria-label="Clear course search"
+                      className="absolute top-1/2 right-3 -translate-y-1/2 text-[var(--pb-muted-soft)] hover:text-[var(--pb-ink)] cursor-pointer"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
+
+                <div
+                  role="group"
+                  aria-label="Course view layout"
+                  className="inline-flex rounded-xl border border-[var(--pb-border)] bg-[var(--pb-surface)] p-1"
+                >
                   <button
                     type="button"
-                    onClick={() => setSearchQuery('')}
-                    aria-label="Clear course search"
-                    className="absolute top-1/2 right-3 -translate-y-1/2 text-[var(--pb-muted-soft)] hover:text-[var(--pb-ink)] cursor-pointer"
+                    onClick={() => setViewMode('grid')}
+                    aria-pressed={viewMode === 'grid'}
+                    aria-label="Grid card view"
+                    className={cn(
+                      'rounded-lg p-2 transition-colors cursor-pointer',
+                      viewMode === 'grid' ? 'bg-[var(--pb-card)] text-[var(--pb-brand-text)] shadow-2xs' : 'text-[var(--pb-muted-soft)] hover:text-[var(--pb-ink)]'
+                    )}
                   >
-                    <X className="h-4 w-4" />
+                    <LayoutGrid className="h-4 w-4" />
                   </button>
-                )}
-              </div>
-
-              <div
-                role="group"
-                aria-label="Course view layout"
-                className="inline-flex rounded-xl border border-[var(--pb-border)] bg-[var(--pb-surface)] p-1"
-              >
-                <button
-                  type="button"
-                  onClick={() => setViewMode('grid')}
-                  aria-pressed={viewMode === 'grid'}
-                  aria-label="Grid card view"
-                  className={cn(
-                    'rounded-lg p-2 transition-colors cursor-pointer',
-                    viewMode === 'grid' ? 'bg-[var(--pb-card)] text-[var(--pb-brand-text)] shadow-2xs' : 'text-[var(--pb-muted-soft)] hover:text-[var(--pb-ink)]'
-                  )}
-                >
-                  <LayoutGrid className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('list')}
-                  aria-pressed={viewMode === 'list'}
-                  aria-label="Compact list view"
-                  className={cn(
-                    'rounded-lg p-2 transition-colors cursor-pointer',
-                    viewMode === 'list' ? 'bg-[var(--pb-card)] text-[var(--pb-brand-text)] shadow-2xs' : 'text-[var(--pb-muted-soft)] hover:text-[var(--pb-ink)]'
-                  )}
-                >
-                  <List className="h-4 w-4" />
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('list')}
+                    aria-pressed={viewMode === 'list'}
+                    aria-label="Compact list view"
+                    className={cn(
+                      'rounded-lg p-2 transition-colors cursor-pointer',
+                      viewMode === 'list' ? 'bg-[var(--pb-card)] text-[var(--pb-brand-text)] shadow-2xs' : 'text-[var(--pb-muted-soft)] hover:text-[var(--pb-ink)]'
+                    )}
+                  >
+                    <List className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div className="mt-6 flex items-center justify-between border-b border-[var(--pb-border)] pb-4 text-xs text-[var(--pb-muted)]">
-            <span>
-              Showing <strong className="text-[var(--pb-ink)]">{filteredCourses.length}</strong> of{' '}
-              {COURSES.length} courses
-            </span>
           </div>
 
           {/* Courses Grid or Compact List */}
@@ -246,7 +246,7 @@ export default function Courses() {
                           />
                         </Link>
                         <div>
-                          <span className="font-mono text-[10.5px] font-medium uppercase tracking-wider text-[var(--pb-brand-text)]">
+                          <span className="font-display text-[10.5px] font-bold uppercase tracking-[0.12em] text-[var(--pb-eyebrow)]">
                             {course.category}
                           </span>
                           <h3 className="font-display text-lg font-bold text-[var(--pb-ink)]">

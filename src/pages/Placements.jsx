@@ -71,7 +71,7 @@ export default function Placements() {
       <section className="bg-hero-wash border-b border-[var(--pb-border)] py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
-            <Badge variant="teal">{eyebrow}</Badge>
+            <Badge variant="brand">{eyebrow}</Badge>
             <h1 className="mt-4 max-w-3xl font-display text-3xl font-extrabold tracking-tight text-[var(--pb-ink)] sm:text-4xl lg:text-[2.6rem]">
               {title}
             </h1>
@@ -187,7 +187,7 @@ export default function Placements() {
                 </div>
               ) : (
                 <div className="mt-5 rounded-xl border border-dashed border-[var(--pb-border-strong)] bg-[var(--pb-card)] p-5">
-                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--pb-muted-soft)]">
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[var(--pb-muted-soft)]">
                     Awaiting Verified Cohort Data
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--pb-muted)]">
@@ -220,7 +220,7 @@ export default function Placements() {
                 </div>
               ) : (
                 <div className="mt-5 rounded-xl border border-dashed border-[var(--pb-border-strong)] bg-[var(--pb-card)] p-5">
-                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--pb-muted-soft)]">
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[var(--pb-muted-soft)]">
                     Verified Employer Directory
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--pb-muted)]">
@@ -256,7 +256,7 @@ export default function Placements() {
                 </div>
               ) : (
                 <div className="mt-5 rounded-xl border border-dashed border-[var(--pb-border-strong)] bg-[var(--pb-card)] p-5">
-                  <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--pb-muted-soft)]">
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[var(--pb-muted-soft)]">
                     Verified Graduate Voices
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--pb-muted)]">

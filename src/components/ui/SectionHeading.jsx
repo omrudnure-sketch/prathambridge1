@@ -19,8 +19,8 @@ export function SectionHeading({
       {eyebrow && (
         <p
           className={cn(
-            'font-mono text-xs font-medium uppercase tracking-[0.14em]',
-            dark ? 'text-[#5EEAD4]' : 'text-[var(--pb-brand-text)]'
+            'font-display text-xs font-bold uppercase tracking-[0.14em]',
+            dark ? 'text-[#5EEAD4]' : 'text-[var(--pb-eyebrow)]'
           )}
         >
           {eyebrow}

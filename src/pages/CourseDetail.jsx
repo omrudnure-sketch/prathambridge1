@@ -233,7 +233,7 @@ export default function CourseDetail() {
                   </div>
                 </div>
 
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--pb-brand-text)]">
+                <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[var(--pb-eyebrow)]">
                   Program Snapshot
                 </p>
                 <p className="mt-2 font-display text-xl font-bold text-[var(--pb-ink)]">

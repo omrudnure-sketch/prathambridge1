@@ -27,7 +27,7 @@ export function CtaBanner({
 
             <div className="relative max-w-2xl">
               {eyebrow && (
-                <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#5EEAD4]">
+                <p className="font-display text-xs font-bold uppercase tracking-[0.14em] text-[#5EEAD4]">
                   {eyebrow}
                 </p>
               )}

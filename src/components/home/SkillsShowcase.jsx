@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { SITE_CONTENT } from '../../data/siteContent'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
+import { handleCursorSpotlight } from '../../utils/spotlight'
 import { cn } from '../../utils/cn'
 
 const DOMAIN_ICONS = [BrainCircuit, Bot, Code2, Database, Cpu]
@@ -30,17 +31,18 @@ export function SkillsShowcase() {
                 className={cn(isTopRow ? 'md:col-span-3' : 'md:col-span-2')}
               >
                 <motion.div
+                  onPointerMove={handleCursorSpotlight}
                   whileHover={{ y: -5 }}
                   transition={{ type: 'spring', stiffness: 360, damping: 25 }}
                   style={{ boxShadow: 'var(--pb-card-shadow)' }}
-                  className="group flex h-full flex-col justify-between rounded-[26px] border border-[var(--pb-border)] bg-[var(--pb-card)] p-6 transition-colors hover:border-[var(--pb-brand-border)]"
+                  className="cursor-spotlight-card group flex h-full flex-col justify-between rounded-[26px] border border-[var(--pb-border)] bg-[var(--pb-card)] p-6 transition-colors hover:border-[var(--pb-brand-border)]"
                 >
                   <div>
                     <div className="flex items-center justify-between">
                       <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card-subtle)] text-[var(--pb-brand-text)] transition-colors group-hover:bg-[var(--pb-brand)] group-hover:text-white">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </span>
-                      <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--pb-muted-soft)]">
+                      <span className="font-display text-[11px] font-bold uppercase tracking-[0.12em] tabular-nums text-[var(--pb-muted-soft)]">
                         {domain.tag}
                       </span>
                     </div>

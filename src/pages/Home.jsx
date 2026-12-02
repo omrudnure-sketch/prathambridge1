@@ -1,5 +1,12 @@
 import { useMemo, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from 'framer-motion'
 import {
   ArrowRight,
   BookOpenCheck,
@@ -30,6 +37,7 @@ import { SkillsShowcase } from '../components/home/SkillsShowcase'
 import { FaqSection } from '../components/home/FaqSection'
 import { CourseCarousel } from '../components/courses/CourseCarousel'
 import { EnquiryForm } from '../components/forms/EnquiryForm'
+import { handleCursorSpotlight } from '../utils/spotlight'
 import { cn } from '../utils/cn'
 
 const STAGE_ICONS = [BookOpenCheck, Code2, TerminalSquare, BriefcaseBusiness]
@@ -58,6 +66,33 @@ export default function Home() {
   const [carouselTab, setCarouselTab] = useState('Featured Tracks')
   const [hoveredTab, setHoveredTab] = useState(null)
 
+  const prefersReducedMotion = useReducedMotion()
+  const mouseX = useMotionValue(0)
+  const mouseY = useMotionValue(0)
+  const smoothX = useSpring(mouseX, { stiffness: 160, damping: 24, mass: 0.6 })
+  const smoothY = useSpring(mouseY, { stiffness: 160, damping: 24, mass: 0.6 })
+
+  const ringX = useTransform(smoothX, [-0.5, 0.5], [-16, 16])
+  const ringY = useTransform(smoothY, [-0.5, 0.5], [-12, 12])
+  const pill1X = useTransform(smoothX, [-0.5, 0.5], [-7, 7])
+  const pill1Y = useTransform(smoothY, [-0.5, 0.5], [-5, 5])
+  const pill1Rotate = useTransform(smoothX, [-0.5, 0.5], [-4, 4])
+  const pill2X = useTransform(smoothX, [-0.5, 0.5], [7, -7])
+  const pill2Y = useTransform(smoothY, [-0.5, 0.5], [5, -5])
+  const pill2Rotate = useTransform(smoothX, [-0.5, 0.5], [5, -5])
+
+  const handleHeroPointerMove = (event) => {
+    if (prefersReducedMotion || event.pointerType === 'touch') return
+    const rect = event.currentTarget.getBoundingClientRect()
+    mouseX.set((event.clientX - rect.left) / rect.width - 0.5)
+    mouseY.set((event.clientY - rect.top) / rect.height - 0.5)
+  }
+
+  const handleHeroPointerLeave = () => {
+    mouseX.set(0)
+    mouseY.set(0)
+  }
+
   const currentStage = SITE_CONTENT.learningJourney.stages[activeStage]
 
   const carouselCourses = useMemo(() => {
@@ -73,21 +108,33 @@ export default function Home() {
   return (
     <PageTransition>
       {/* 1. CENTERED HERO SECTION (Reference 00:00 - 00:09) */}
-      <section className="bg-hero-wash relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+      <section
+        onPointerMove={handleHeroPointerMove}
+        onPointerLeave={handleHeroPointerLeave}
+        className="bg-hero-wash relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24"
+      >
         {/* Faint concentric architectural rings behind Hero headline */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
         >
-          <div className="h-[340px] w-[340px] rounded-full border border-[var(--pb-border)] opacity-55 sm:h-[460px] sm:w-[460px]" />
-          <div className="absolute inset-[-70px] rounded-full border border-[var(--pb-border)] opacity-35" />
+          <motion.div
+            style={prefersReducedMotion ? undefined : { x: ringX, y: ringY }}
+            initial={prefersReducedMotion ? false : { opacity: 0.25, scale: 0.78 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.95, ease: [0.16, 1, 0.3, 1] }}
+            className="relative"
+          >
+            <div className="h-[340px] w-[340px] rounded-full border border-[var(--pb-border)] opacity-55 sm:h-[460px] sm:w-[460px]" />
+            <div className="absolute inset-[-70px] rounded-full border border-[var(--pb-border)] opacity-35" />
+          </motion.div>
         </div>
 
         <div className="relative mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
           <motion.div
-            initial={{ opacity: 1, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            initial={prefersReducedMotion ? false : { opacity: 1, y: -16, scale: 0.94 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
           >
             <span className="inline-flex items-center gap-2 rounded-full border border-[var(--pb-border)] bg-[var(--pb-card)] px-4 py-1.5 text-xs font-medium text-[var(--pb-ink)] shadow-2xs">
               <span className="h-1.5 w-1.5 rounded-full bg-[var(--pb-ink)]" aria-hidden="true" />
@@ -97,17 +144,23 @@ export default function Home() {
 
           {/* Expressive Two-Line Display Headline with Inline Animated UI Pills */}
           <motion.h1
-            initial={{ opacity: 1, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            initial={prefersReducedMotion ? false : { opacity: 1, y: 34, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.72, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
             className="mt-7 font-display text-[2.45rem] font-semibold tracking-[-0.04em] text-[var(--pb-ink)] leading-[1.08] sm:text-6xl lg:text-[4.85rem]"
           >
             <span className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-4">
               <span>{SITE_CONTENT.hero.headlineLine1Start}</span>{' '}
               <motion.span
                 aria-hidden="true"
-                animate={{ y: [0, -4, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+                style={
+                  prefersReducedMotion
+                    ? undefined
+                    : { x: pill1X, y: pill1Y, rotate: pill1Rotate }
+                }
+                initial={prefersReducedMotion ? false : { scale: 0.68, rotate: -8 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.14 }}
                 className="inline-flex h-10 w-20 items-center justify-center gap-1 rounded-full border border-[var(--pb-border)] bg-[var(--pb-card)] px-2.5 shadow-md sm:h-13 sm:w-28"
               >
                 <span className="h-3 w-1.5 rounded-full bg-[#22D3EE]" />
@@ -123,8 +176,14 @@ export default function Home() {
               <span>{SITE_CONTENT.hero.headlineLine2Start}</span>{' '}
               <motion.span
                 aria-hidden="true"
-                animate={{ y: [0, 4, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+                style={
+                  prefersReducedMotion
+                    ? undefined
+                    : { x: pill2X, y: pill2Y, rotate: pill2Rotate }
+                }
+                initial={prefersReducedMotion ? false : { scale: 0.68, rotate: 10 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.22 }}
                 className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-[#06B6D4] via-[#2563EB] to-[#6366F1] text-white shadow-lg sm:h-14 sm:w-14"
               >
                 <Sparkles className="h-5 w-5 sm:h-6 sm:w-6" />
@@ -134,18 +193,18 @@ export default function Home() {
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 1, y: 12 }}
+            initial={prefersReducedMotion ? false : { opacity: 1, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.64, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
             className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-[var(--pb-muted)] sm:text-lg"
           >
             {SITE_CONTENT.hero.subheadline}
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 1, y: 10 }}
+            initial={prefersReducedMotion ? false : { opacity: 1, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.42, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.6, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
             className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
           >
             <Button
@@ -205,7 +264,7 @@ export default function Home() {
                 {SITE_CONTENT.trustIntro.highlights.map((item) => (
                   <StaggerItem key={item.label}>
                     <div className="h-full rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card-subtle)] p-4">
-                      <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pb-brand-text)]">
+                      <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--pb-eyebrow)]">
                         {item.label}
                       </p>
                       <p className="mt-1.5 text-xs leading-relaxed text-[var(--pb-muted)]">
@@ -290,7 +349,7 @@ export default function Home() {
             role="group"
             aria-label="Filter home course carousel"
             onMouseLeave={() => setHoveredTab(null)}
-            className="glass-pill-track mt-7 inline-flex flex-wrap gap-1 rounded-full p-1.5"
+            className="glass-pill-track mt-7 inline-flex w-fit max-w-full flex-wrap gap-1 rounded-2xl p-1.5 lg:flex-nowrap lg:rounded-full"
           >
             {CAROUSEL_FILTERS.map((tab) => {
               const active = carouselTab === tab
@@ -303,7 +362,7 @@ export default function Home() {
                   onMouseEnter={() => setHoveredTab(tab)}
                   onClick={() => setCarouselTab(tab)}
                   className={cn(
-                    'relative z-10 rounded-full px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:text-sm',
+                    'relative z-10 whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:px-4 sm:text-[13px] lg:rounded-full',
                     active || hoveredTab === tab
                       ? 'text-[var(--pb-brand-text)]'
                       : 'text-[var(--pb-muted)] hover:text-[var(--pb-ink)]'
@@ -313,7 +372,7 @@ export default function Home() {
                     <motion.span
                       layoutId="home-carousel-tab"
                       transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.78 }}
-                      className="glass-pill-capsule absolute inset-0 -z-10 rounded-full"
+                      className="glass-pill-capsule absolute inset-0 -z-10 rounded-xl lg:rounded-full"
                     />
                   )}
                   <span>{tab}</span>
@@ -414,7 +473,7 @@ export default function Home() {
             >
               <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
                 <div className="lg:col-span-8">
-                  <p className="font-display text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--pb-brand-text)]">
+                  <p className="font-display text-xs font-bold uppercase tracking-[0.12em] tabular-nums text-[var(--pb-eyebrow)]">
                     Stage {currentStage.step} · {currentStage.name}
                   </p>
                   <h4 className="mt-1.5 font-display text-xl font-bold text-[var(--pb-ink)]">
@@ -425,7 +484,7 @@ export default function Home() {
                   </p>
                 </div>
                 <div className="rounded-xl border border-[var(--pb-teal-border)] bg-[var(--pb-teal-tint)] p-4 lg:col-span-4">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pb-teal-ink)]">
+                  <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--pb-teal-ink)]">
                     Student Outcome
                   </p>
                   <p className="mt-1.5 text-sm font-medium text-[var(--pb-teal-ink)]">{currentStage.outcome}</p>
@@ -460,17 +519,18 @@ export default function Home() {
                   className={cn(isWide ? 'md:col-span-3' : 'md:col-span-2')}
                 >
                   <motion.div
+                    onPointerMove={handleCursorSpotlight}
                     whileHover={{ y: -4 }}
                     transition={{ type: 'spring', stiffness: 360, damping: 25 }}
                     style={{ boxShadow: 'var(--pb-card-shadow)' }}
-                    className="group flex h-full flex-col justify-between rounded-[26px] border border-[var(--pb-border)] bg-[var(--pb-card)] p-6 transition-colors hover:border-[var(--pb-brand-border)]"
+                    className="cursor-spotlight-card group flex h-full flex-col justify-between rounded-[26px] border border-[var(--pb-border)] bg-[var(--pb-card)] p-6 transition-colors hover:border-[var(--pb-brand-border)]"
                   >
                     <div>
                       <div className="flex items-center justify-between">
                         <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--pb-border)] bg-[var(--pb-brand-tint)] text-[var(--pb-brand-text)] transition-colors group-hover:bg-[var(--pb-brand)] group-hover:text-white">
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </span>
-                        <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--pb-muted-soft)]">
+                        <span className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--pb-muted-soft)]">
                           {item.tag}
                         </span>
                       </div>
@@ -559,7 +619,7 @@ export default function Home() {
                     </div>
                   ) : (
                     <div className="mt-5 rounded-2xl border border-dashed border-[var(--pb-border-strong)] bg-[var(--pb-card-subtle)] p-6">
-                      <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pb-muted-soft)]">
+                      <p className="font-display text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--pb-muted-soft)]">
                         Verified Cohort Feedback Pending
                       </p>
                       <p className="mt-2 text-sm leading-relaxed text-[var(--pb-muted)]">
@@ -589,7 +649,7 @@ export default function Home() {
                 AI Agents, FullStack Software, Data Science, or Robotics.
               </p>
               <div className="mt-6 space-y-3 rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-5">
-                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--pb-brand-text)]">
+                <p className="font-display text-xs font-bold uppercase tracking-[0.12em] text-[var(--pb-eyebrow)]">
                   What Happens Next
                 </p>
                 <p className="text-sm text-[var(--pb-muted)]">

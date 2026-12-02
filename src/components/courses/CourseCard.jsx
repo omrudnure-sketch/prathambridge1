@@ -2,16 +2,18 @@ import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { Button } from '../ui/Button'
+import { handleCursorSpotlight } from '../../utils/spotlight'
 import { cn } from '../../utils/cn'
 
 export function CourseCard({ course, showApplyButton = true }) {
   return (
     <motion.article
+      onPointerMove={handleCursorSpotlight}
       whileHover={{ y: -6 }}
       transition={{ type: 'spring', stiffness: 360, damping: 26 }}
       style={{ boxShadow: 'var(--pb-card-shadow)' }}
       className={cn(
-        'group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-[var(--pb-card)] p-5 transition-all duration-300',
+        'cursor-spotlight-card group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-[var(--pb-card)] p-5 transition-all duration-300',
         course.featured
           ? 'border-[var(--pb-brand-border)] hover:border-[var(--pb-brand-text)]'
           : 'border-[var(--pb-border)] hover:border-[var(--pb-brand-border)]'
@@ -43,7 +45,7 @@ export function CourseCard({ course, showApplyButton = true }) {
 
       {/* Centered Title & Concise Course Details */}
       <div className="mt-5 flex flex-1 flex-col items-center px-1 text-center">
-        <span className="rounded-full border border-[var(--pb-brand-border)] bg-[var(--pb-brand-tint)] px-3 py-0.5 font-mono text-[10.5px] font-medium uppercase tracking-wider text-[var(--pb-brand-text)]">
+        <span className="rounded-full border border-[var(--pb-border)] bg-[var(--pb-card-subtle)] px-3 py-0.5 font-display text-[10.5px] font-bold uppercase tracking-[0.12em] text-[var(--pb-eyebrow)]">
           {course.category}
         </span>
 
