@@ -35,7 +35,7 @@ export default function PrivacyPolicy() {
 
   return (
     <PageTransition>
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)] py-14">
+      <section className="bg-hero-wash border-b border-[var(--pb-border)] py-14">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Badge variant="default">Legal &amp; Data Notice</Badge>
           <h1 className="mt-4 font-display text-3xl font-extrabold text-[var(--pb-ink)] sm:text-4xl">
@@ -47,7 +47,7 @@ export default function PrivacyPolicy() {
         </div>
       </section>
 
-      <section className="bg-[var(--pb-canvas)] py-14">
+      <section className="py-14">
         <div className="mx-auto max-w-4xl space-y-8 px-4 text-sm leading-relaxed text-[var(--pb-muted)] sm:px-6 sm:text-base lg:px-8">
           <div>
             <h2 className="font-display text-xl font-bold text-[var(--pb-ink)]">

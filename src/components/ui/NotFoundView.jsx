@@ -19,7 +19,7 @@ export function NotFoundView({
           <Compass className="h-8 w-8" aria-hidden="true" />
         </div>
 
-        <p className="mt-5 font-mono text-4xl font-extrabold tracking-tight text-[var(--pb-ink)] sm:text-5xl">
+        <p className="mt-5 font-display text-4xl font-extrabold tracking-tight tabular-nums text-[var(--pb-ink)] sm:text-5xl">
           404
         </p>
 

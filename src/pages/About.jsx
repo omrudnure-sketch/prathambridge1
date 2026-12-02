@@ -48,7 +48,7 @@ export default function About() {
   return (
     <PageTransition>
       {/* Page Header */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)] py-14 sm:py-20">
+      <section className="bg-hero-wash border-b border-[var(--pb-border)] py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <Badge variant="brand">{about.eyebrow}</Badge>
@@ -63,7 +63,7 @@ export default function About() {
       </section>
 
       {/* Company Intro & Startup Story */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-canvas)] py-16 sm:py-20">
+      <section className="border-b border-[var(--pb-border)] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <Reveal className="lg:col-span-6">
@@ -108,13 +108,13 @@ export default function About() {
       </section>
 
       {/* Mission & Vision Split */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)] py-16 sm:py-20">
+      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)]/45 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <Reveal>
               <div className="flex h-full flex-col justify-between rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-8 sm:p-10">
                 <div>
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[var(--pb-brand-text)]">
+                  <span className="font-display text-xs font-bold uppercase tracking-[0.14em] tabular-nums text-[var(--pb-brand-text)]">
                     01 · {about.mission.label}
                   </span>
                   <h3 className="mt-3 font-display text-2xl font-bold text-[var(--pb-ink)]">
@@ -131,7 +131,7 @@ export default function About() {
             <Reveal delay={0.08}>
               <div className="flex h-full flex-col justify-between rounded-2xl border border-[#27303F] bg-[#141A24] p-8 text-white dark:border-[#38BDF8]/25 dark:bg-gradient-to-br dark:from-[#0F172A] dark:to-[#0E2936] sm:p-10">
                 <div>
-                  <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#5EEAD4]">
+                  <span className="font-display text-xs font-bold uppercase tracking-[0.14em] tabular-nums text-[#5EEAD4]">
                     02 · {about.vision.label}
                   </span>
                   <h3 className="mt-3 font-display text-2xl font-bold text-white">
@@ -149,7 +149,7 @@ export default function About() {
       </section>
 
       {/* Educational Philosophy */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-canvas)] py-16 sm:py-20">
+      <section className="border-b border-[var(--pb-border)] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -164,7 +164,7 @@ export default function About() {
               <StaggerItem key={item.title}>
                 <div className="grid grid-cols-1 gap-4 p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
                   <div className="flex items-center gap-4 lg:col-span-5">
-                    <span className="font-mono text-sm font-semibold text-[var(--pb-brand-text)]">
+                    <span className="font-display text-sm font-bold tabular-nums text-[var(--pb-brand-text)]">
                       0{index + 1}
                     </span>
                     <h3 className="font-display text-lg font-bold text-[var(--pb-ink)] sm:text-xl">
@@ -182,7 +182,7 @@ export default function About() {
       </section>
 
       {/* Campus vs Industry Bridge Matrix */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)] py-16 sm:py-20">
+      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)]/45 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -229,7 +229,7 @@ export default function About() {
       </section>
 
       {/* Learning Methodology */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-canvas)] py-16 sm:py-20">
+      <section className="border-b border-[var(--pb-border)] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -248,7 +248,7 @@ export default function About() {
                   style={{ boxShadow: 'var(--pb-card-shadow)' }}
                   className="h-full rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-6 transition-colors hover:border-[var(--pb-brand-border)]"
                 >
-                  <span className="inline-flex rounded-md bg-[var(--pb-brand-tint)] px-2.5 py-1 font-mono text-xs font-semibold text-[var(--pb-brand-text)]">
+                  <span className="inline-flex rounded-md bg-[var(--pb-brand-tint)] px-2.5 py-1 font-display text-xs font-bold tabular-nums text-[var(--pb-brand-text)]">
                     Phase {item.step}
                   </span>
                   <h3 className="mt-4 font-display text-lg font-bold text-[var(--pb-ink)]">
@@ -263,7 +263,7 @@ export default function About() {
       </section>
 
       {/* Team Section (strictly non-fabricated: shows verified profiles only when supplied) */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)] py-16">
+      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)]/45 py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             {about.team.members.length > 0 ? (

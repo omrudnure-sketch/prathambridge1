@@ -47,7 +47,7 @@ export default function Home() {
   const homeSchemas = useMemo(() => buildHomeSchemas(seoCollector?.siteUrl), [seoCollector?.siteUrl])
 
   useDocumentMeta({
-    exactTitle: 'PrathamBridge | Practical Tech & Engineering Skills',
+    exactTitle: 'Prathambridge | Practical Tech & Engineering Skills',
     description:
       'Bridge campus learning and tech careers through applied projects in AI & ML, AI Agents, Software Development, Data Science, and Robotics.',
     path: '/',
@@ -376,7 +376,7 @@ export default function Home() {
                   <div className="flex items-center justify-between">
                     <span
                       className={cn(
-                        'font-mono text-xs font-semibold tracking-wider',
+                        'font-display text-xs font-bold tracking-wide tabular-nums',
                         isSelected ? 'text-[var(--pb-brand-text)]' : 'text-[var(--pb-muted-soft)]'
                       )}
                     >
@@ -414,7 +414,7 @@ export default function Home() {
             >
               <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
                 <div className="lg:col-span-8">
-                  <p className="font-mono text-xs font-medium uppercase tracking-wider text-[var(--pb-brand-text)]">
+                  <p className="font-display text-xs font-bold uppercase tracking-wider tabular-nums text-[var(--pb-brand-text)]">
                     Stage {currentStage.step} · {currentStage.name}
                   </p>
                   <h4 className="mt-1.5 font-display text-xl font-bold text-[var(--pb-ink)]">

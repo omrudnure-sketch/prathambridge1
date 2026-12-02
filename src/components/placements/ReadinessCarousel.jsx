@@ -94,7 +94,7 @@ export function ReadinessCarousel({ items }) {
                 <span className="rounded-md bg-[#CCFBF1] px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--pb-teal-ink)]">
                   {current.status}
                 </span>
-                <span className="font-mono text-xs text-[var(--pb-muted-soft)]">
+                <span className="font-display text-xs font-semibold tabular-nums text-[var(--pb-muted-soft)]">
                   Module 0{active + 1} of 0{items.length}
                 </span>
               </div>

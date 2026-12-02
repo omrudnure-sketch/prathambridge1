@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { CourseCard } from './CourseCard'
 import { cn } from '../../utils/cn'
 
@@ -170,23 +170,13 @@ export function CourseCarousel({ courses, autoPlayInterval = 5200 }) {
           </div>
         )}
 
-        <div className="flex items-center gap-2.5">
-          <span className="font-mono text-xs font-semibold text-[var(--pb-brand-text)]">
+        <div className="flex items-center gap-2">
+          <span className="font-display text-xs font-bold tracking-tight tabular-nums text-[var(--pb-brand-text)]">
             {String(safePage + 1).padStart(2, '0')} / {String(totalPages).padStart(2, '0')}
           </span>
-          <span className="text-xs text-[var(--pb-muted)]">
+          <span className="text-xs font-medium tabular-nums text-[var(--pb-muted)]">
             · {courses.length} tracks
           </span>
-          {totalPages > 1 && (
-            <button
-              type="button"
-              onClick={() => setIsPaused((prev) => !prev)}
-              aria-label={isPaused ? 'Resume carousel autoplay' : 'Pause carousel autoplay'}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--pb-border)] bg-[var(--pb-card)] text-[var(--pb-muted)] transition-colors hover:border-[var(--pb-brand-text)] hover:text-[var(--pb-brand-text)] cursor-pointer"
-            >
-              {isPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-            </button>
-          )}
         </div>
 
         {totalPages > 1 && (

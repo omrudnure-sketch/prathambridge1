@@ -71,7 +71,7 @@ export function PlatformShowcase() {
                       Learning Hub
                     </span>
                   </div>
-                  <span className="rounded-full bg-white/10 px-2 py-0.5 font-mono text-[10px] text-cyan-300">
+                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 font-display text-[10px] font-semibold tracking-wide tabular-nums text-cyan-300">
                     v2.0
                   </span>
                 </div>
@@ -138,7 +138,7 @@ export function PlatformShowcase() {
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                       <div className="rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card-subtle)] p-4">
                         <p className="text-xs text-[var(--pb-muted-soft)]">{activeTab.metricLabel}</p>
-                        <p className="mt-1.5 font-display text-xl font-bold text-[var(--pb-ink)]">
+                        <p className="mt-1.5 font-display text-xl font-bold tabular-nums text-[var(--pb-ink)]">
                           {activeTab.metricValue}
                         </p>
                       </div>

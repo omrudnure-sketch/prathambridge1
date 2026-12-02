@@ -95,7 +95,7 @@ export default function CourseDetail() {
   return (
     <PageTransition>
       {/* Course Hero Header */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)] py-12 sm:py-16">
+      <section className="bg-hero-wash border-b border-[var(--pb-border)] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs text-[var(--pb-muted)]">
             <Link to="/courses" className="inline-flex items-center gap-1 hover:text-[var(--pb-brand-text)]">
@@ -130,7 +130,7 @@ export default function CourseDetail() {
       </section>
 
       {/* Main Content + Sticky Enquiry Sidebar */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-canvas)] py-12 sm:py-16">
+      <section className="border-b border-[var(--pb-border)] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Left Main Curriculum Content */}
@@ -286,7 +286,7 @@ export default function CourseDetail() {
 
       {/* Related Courses */}
       {relatedCourses.length > 0 && (
-        <section className="bg-[var(--pb-surface)] py-14 sm:py-16">
+        <section className="bg-[var(--pb-surface)]/45 py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-display text-2xl font-bold text-[var(--pb-ink)]">
               More in {course.category}

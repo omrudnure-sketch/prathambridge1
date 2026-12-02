@@ -84,7 +84,7 @@ export default function Courses() {
       </section>
 
       {/* Filter & Search Bar + Course Grid/List */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-canvas)] py-12 sm:py-16">
+      <section className="border-b border-[var(--pb-border)] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="sr-only">Filter and Browse All 22 Courses</h2>
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">

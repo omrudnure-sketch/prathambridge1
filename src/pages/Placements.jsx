@@ -83,7 +83,7 @@ export default function Placements() {
       </section>
 
       {/* Interactive Career Readiness Carousel */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-canvas)] py-16 sm:py-20">
+      <section className="border-b border-[var(--pb-border)] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -100,7 +100,7 @@ export default function Placements() {
       </section>
 
       {/* 5-Stage Preparation Process Timeline with scroll-drawn progress line */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)] py-16 sm:py-20">
+      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)]/45 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading
@@ -131,7 +131,7 @@ export default function Placements() {
                     className="grid grid-cols-1 gap-4 rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-6 transition-colors hover:border-[#94B3D8] md:grid-cols-12 md:items-center"
                   >
                     <div className="flex items-center gap-4 md:col-span-4">
-                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#141A24] border border-[#24324C] font-mono text-sm font-semibold text-white">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#24324C] bg-[#141A24] font-display text-sm font-bold tabular-nums text-white">
                         {stage.step}
                       </span>
                       <h3 className="font-display text-lg font-bold text-[var(--pb-ink)]">{stage.title}</h3>
@@ -148,7 +148,7 @@ export default function Placements() {
       </section>
 
       {/* Verified Outcomes, Hiring Partners & Student Stories (Zero Fabrication) */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-canvas)] py-16 sm:py-20">
+      <section className="border-b border-[var(--pb-border)] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <div className="flex flex-wrap items-center justify-between gap-4">
@@ -166,7 +166,7 @@ export default function Placements() {
 
           <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
             {/* Verified Statistics Slot */}
-            <Reveal className="rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-canvas)] p-6">
+            <Reveal className="rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)]/85 p-6">
               <div className="flex items-center justify-between">
                 <h3 className="font-display text-lg font-bold text-[var(--pb-ink)]">
                   Verified Placement Metrics
@@ -199,7 +199,7 @@ export default function Placements() {
             </Reveal>
 
             {/* Verified Hiring Partners Slot */}
-            <Reveal delay={0.06} className="rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-canvas)] p-6">
+            <Reveal delay={0.06} className="rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)]/85 p-6">
               <div className="flex items-center justify-between">
                 <h3 className="font-display text-lg font-bold text-[var(--pb-ink)]">
                   Hiring Partners
@@ -232,7 +232,7 @@ export default function Placements() {
             </Reveal>
 
             {/* Student Stories Slot */}
-            <Reveal delay={0.12} className="rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-canvas)] p-6">
+            <Reveal delay={0.12} className="rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card)]/85 p-6">
               <div className="flex items-center justify-between">
                 <h3 className="font-display text-lg font-bold text-[var(--pb-ink)]">
                   Student Success Stories
@@ -271,7 +271,7 @@ export default function Placements() {
       </section>
 
       {/* Career Support FAQs */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)] py-16 sm:py-20">
+      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)]/45 py-16 sm:py-20">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeading

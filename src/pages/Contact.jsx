@@ -65,7 +65,7 @@ export default function Contact() {
   return (
     <PageTransition>
       {/* Header */}
-      <section className="border-b border-[var(--pb-border)] bg-[var(--pb-surface)] py-14 sm:py-16">
+      <section className="bg-hero-wash border-b border-[var(--pb-border)] py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <Badge variant="brand">Admissions &amp; Enquiries</Badge>
@@ -80,7 +80,7 @@ export default function Contact() {
       </section>
 
       {/* Enquiry Section */}
-      <section className="bg-[var(--pb-canvas)] py-14 sm:py-18">
+      <section className="py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           {hasDirectContact ? (
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">

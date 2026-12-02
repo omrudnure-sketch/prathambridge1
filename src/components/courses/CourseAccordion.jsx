@@ -63,7 +63,7 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
                 className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-[var(--pb-canvas)] cursor-pointer"
               >
                 <div className="flex items-center gap-3.5">
-                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--pb-brand-tint)] font-mono text-xs font-semibold text-[var(--pb-brand-text)]">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--pb-brand-tint)] font-display text-xs font-bold tabular-nums text-[var(--pb-brand-text)]">
                     {mod.code}
                   </span>
                   <div>
