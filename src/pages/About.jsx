@@ -1,7 +1,10 @@
+import { useMemo } from 'react'
 import { motion } from 'framer-motion'
 import { CheckCircle2, Info, Users } from 'lucide-react'
 import { SITE_CONTENT } from '../data/siteContent'
+import { buildBreadcrumbSchema } from '../data/seo'
 import { useDocumentMeta } from '../hooks/useDocumentMeta'
+import { useSeoCollector } from '../hooks/useSeoCollector'
 import { PageTransition } from '../components/ui/PageTransition'
 import { Badge } from '../components/ui/Badge'
 import { SectionHeading } from '../components/ui/SectionHeading'
@@ -9,11 +12,35 @@ import { Reveal, StaggerGroup, StaggerItem } from '../components/ui/Reveal'
 import { CtaBanner } from '../components/layout/CtaBanner'
 
 export default function About() {
+  const seoCollector = useSeoCollector()
+  const siteUrl = seoCollector?.siteUrl
+
+  const schemas = useMemo(
+    () => [
+      buildBreadcrumbSchema(
+        [
+          { name: 'Home', path: '/' },
+          { name: 'About Us', path: '/about' },
+        ],
+        siteUrl
+      ),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: 'About PrathamBridge',
+        description:
+          'PrathamBridge bridges campus education and industry engineering through guided software, AI, data, and robotics skill tracks.',
+      },
+    ],
+    [siteUrl]
+  )
+
   useDocumentMeta({
     title: 'About Us',
     description:
-      'Learn about PrathamBridge’s mission, vision, educational philosophy, and structured methodology bridging campus education with industry engineering.',
+      'Learn how PrathamBridge bridges university computer science with practical software, AI, and engineering readiness through hands-on labs and projects.',
     path: '/about',
+    schemas,
   })
 
   const { about } = SITE_CONTENT
@@ -46,7 +73,7 @@ export default function About() {
               <h2 className="mt-2.5 font-display text-2xl font-bold text-[var(--pb-ink)] sm:text-3xl">
                 {about.story.heading}
               </h2>
-              {about.story.isPlaceholder && (
+              {about.story.isPlaceholder && import.meta.env.DEV && (
                 <div className="mt-4 inline-flex items-center gap-2 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-3 py-1.5 text-xs font-medium text-[#92400E] dark:border-amber-500/30 dark:bg-amber-950/40 dark:text-amber-200">
                   <Info className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{about.story.badge}</span>
@@ -60,17 +87,38 @@ export default function About() {
             </Reveal>
 
             <Reveal delay={0.08} className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-[#DCE4EE] bg-[var(--pb-canvas)] shadow-[0_16px_40px_-20px_rgba(15,33,58,0.14)]">
-                <div className="aspect-[4/3] w-full">
-                  <img
-                    src="/images/hero-editorial.jpg"
-                    alt="Students collaborating on software architecture bridging campus learning and industry teams"
-                    width={1200}
-                    height={900}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
+              <div
+                style={{ boxShadow: 'var(--pb-card-shadow)' }}
+                className="rounded-2xl border border-[var(--pb-border-strong)] bg-[var(--pb-card)] p-6 sm:p-8"
+              >
+                <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--pb-brand-text)]">
+                  Curriculum Architecture
+                </p>
+                <h3 className="mt-2 font-display text-xl font-bold text-[var(--pb-ink)]">
+                  Five Engineering Tracks United Under One Progression
+                </h3>
+                <ul className="mt-5 divide-y divide-[var(--pb-border)] border-y border-[var(--pb-border)] text-sm">
+                  <li className="flex items-center justify-between py-3">
+                    <span className="font-medium text-[var(--pb-ink)]">AI &amp; Machine Learning</span>
+                    <span className="font-mono text-xs text-[var(--pb-muted-soft)]">Python · Models · Evaluation</span>
+                  </li>
+                  <li className="flex items-center justify-between py-3">
+                    <span className="font-medium text-[var(--pb-ink)]">AI Automation &amp; Agents</span>
+                    <span className="font-mono text-xs text-[var(--pb-muted-soft)]">Tool APIs · Retrieval · Pipelines</span>
+                  </li>
+                  <li className="flex items-center justify-between py-3">
+                    <span className="font-medium text-[var(--pb-ink)]">Software &amp; Mobile Dev</span>
+                    <span className="font-mono text-xs text-[var(--pb-muted-soft)]">FullStack · React · Flutter · DSA</span>
+                  </li>
+                  <li className="flex items-center justify-between py-3">
+                    <span className="font-medium text-[var(--pb-ink)]">Data Science &amp; Analytics</span>
+                    <span className="font-mono text-xs text-[var(--pb-muted-soft)]">SQL · Pandas · BI Reporting</span>
+                  </li>
+                  <li className="flex items-center justify-between py-3">
+                    <span className="font-medium text-[var(--pb-ink)]">Robotics &amp; Automation</span>
+                    <span className="font-mono text-xs text-[var(--pb-muted-soft)]">C Logic · Sensors · Control Loops</span>
+                  </li>
+                </ul>
               </div>
             </Reveal>
           </div>
@@ -99,7 +147,7 @@ export default function About() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="flex h-full flex-col justify-between rounded-2xl border border-[#27303F] bg-[#141A24] p-8 text-white dark:border-[#38BDF8]/25 dark:bg-gradient-to-br dark:from-[#0F172A] dark:to-[#0E2936] sm:p-10">
+              <div className="flex h-full flex-col justify-between rounded-2xl border border-[var(--pb-border-strong)] bg-[#16181D] p-8 text-white dark:bg-[#11161F] sm:p-10">
                 <div>
                   <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#5EEAD4]">
                     02 · {about.vision.label}
@@ -260,19 +308,19 @@ export default function About() {
             ) : (
               <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-dashed border-[var(--pb-border-strong)] bg-[var(--pb-card)] p-6 sm:flex-row sm:items-center sm:p-8">
                 <div className="flex items-start gap-4">
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EDF2F7] text-[var(--pb-muted)]">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[var(--pb-surface)] text-[var(--pb-muted)]">
                     <Users className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div>
                     <h3 className="font-display text-lg font-bold text-[var(--pb-ink)]">
-                      Academic Mentors &amp; Leadership Profiles
+                      Academic Mentors &amp; Curriculum Guidance
                     </h3>
                     <p className="mt-1 text-sm text-[var(--pb-muted)]">
-                      Verified educator and engineering mentor bios will be published here once finalized.
+                      Faculty and engineering mentor profiles are shared directly during student onboarding and cohort orientation.
                     </p>
                   </div>
                 </div>
-                <Badge variant="default">Placeholder Slot</Badge>
+                {import.meta.env.DEV && <Badge variant="default">DEV Placeholder — Pending Bios</Badge>}
               </div>
             )}
           </Reveal>

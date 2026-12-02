@@ -14,12 +14,13 @@ export function NotFoundView({
   return (
     <section className="mx-auto max-w-3xl px-4 py-14 text-center sm:px-6 sm:py-20">
       <motion.div
-        initial={{ opacity: 0, y: 14, scale: 0.98 }}
+        initial={false}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto max-w-[300px] overflow-hidden rounded-3xl border border-[var(--pb-border)] bg-white p-3 shadow-[0_20px_50px_-24px_rgba(0,0,0,0.22)] sm:max-w-[340px]"
+        style={{ boxShadow: 'var(--pb-card-shadow)' }}
+        className="mx-auto max-w-[300px] overflow-hidden rounded-3xl border border-[var(--pb-border)] bg-[var(--pb-card)] p-3 sm:max-w-[340px]"
       >
-        <div className="aspect-square w-full overflow-hidden rounded-2xl bg-white">
+        <div className="aspect-square w-full overflow-hidden rounded-2xl bg-[var(--pb-card-subtle)]">
           <video
             src="/media/error-404.webm"
             autoPlay={!prefersReducedMotion}
@@ -33,7 +34,7 @@ export function NotFoundView({
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.42, delay: 0.12 }}
         className="mt-7"

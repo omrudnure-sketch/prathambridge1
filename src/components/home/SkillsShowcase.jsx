@@ -1,71 +1,54 @@
-import { motion } from 'framer-motion'
-import { Bot, BrainCircuit, Code2, Cpu, Database } from 'lucide-react'
 import { SITE_CONTENT } from '../../data/siteContent'
 import { SectionHeading } from '../ui/SectionHeading'
-import { Reveal } from '../ui/Reveal'
-import { cn } from '../../utils/cn'
-
-const DOMAIN_ICONS = [BrainCircuit, Bot, Code2, Database, Cpu]
 
 export function SkillsShowcase() {
   const { eyebrow, title, subtitle, domains } = SITE_CONTENT.skillsShowcase
 
   return (
-    <section id="skills" className="px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
-      <div className="mx-auto max-w-7xl">
-        <Reveal>
-          <SectionHeading eyebrow={eyebrow} title={title} description={subtitle} />
-        </Reveal>
+    <section
+      id="skills"
+      className="border-b border-[var(--pb-border)] bg-[var(--pb-card)] py-16 sm:py-20"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <SectionHeading eyebrow={eyebrow} title={title} description={subtitle} />
 
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-6">
-          {domains.map((domain, idx) => {
-            const Icon = DOMAIN_ICONS[idx] || Code2
-            const isTopRow = idx < 2
+        {/* Architectural Indexed Ledger (distinct from Course Grid — zero repetitive bento cards) */}
+        <div className="mt-10 divide-y divide-[var(--pb-border)] border-y border-[var(--pb-border-strong)]">
+          {domains.map((domain, idx) => (
+            <div
+              key={domain.id}
+              className="grid grid-cols-1 gap-4 py-6 lg:grid-cols-12 lg:items-center lg:gap-8"
+            >
+              <div className="flex items-baseline gap-4 lg:col-span-4">
+                <span className="font-mono text-xs font-semibold text-[var(--pb-brand-text)]">
+                  0{idx + 1}
+                </span>
+                <div>
+                  <h3 className="font-display text-lg font-bold text-[var(--pb-ink)] sm:text-xl">
+                    {domain.title}
+                  </h3>
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--pb-muted-soft)]">
+                    {domain.tag.replace(/^0\d\s·\s/, '')}
+                  </p>
+                </div>
+              </div>
 
-            return (
-              <Reveal
-                key={domain.id}
-                delay={idx * 0.05}
-                className={cn(isTopRow ? 'md:col-span-3' : 'md:col-span-2')}
-              >
-                <motion.div
-                  whileHover={{ y: -5 }}
-                  transition={{ type: 'spring', stiffness: 360, damping: 25 }}
-                  style={{ boxShadow: 'var(--pb-card-shadow)' }}
-                  className="group flex h-full flex-col justify-between rounded-[26px] border border-[var(--pb-border)] bg-[var(--pb-card)] p-6 transition-colors hover:border-[var(--pb-brand-border)]"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card-subtle)] text-[var(--pb-brand-text)] transition-colors group-hover:bg-[var(--pb-brand)] group-hover:text-white">
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span className="font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--pb-muted-soft)]">
-                        {domain.tag}
-                      </span>
-                    </div>
+              <p className="text-sm leading-relaxed text-[var(--pb-muted)] lg:col-span-5">
+                {domain.description}
+              </p>
 
-                    <h3 className="mt-5 font-display text-xl font-bold text-[var(--pb-ink)]">
-                      {domain.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--pb-muted)]">
-                      {domain.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 flex flex-wrap gap-1.5 border-t border-[var(--pb-border)] pt-4">
-                    {domain.tools.map((tool) => (
-                      <span
-                        key={tool}
-                        className="rounded-full border border-[var(--pb-border)] bg-[var(--pb-card-subtle)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--pb-ink)]"
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              </Reveal>
-            )
-          })}
+              <div className="flex flex-wrap gap-1.5 lg:col-span-3 lg:justify-end">
+                {domain.tools.map((tool) => (
+                  <span
+                    key={tool}
+                    className="rounded-md border border-[var(--pb-border)] bg-[var(--pb-card-subtle)] px-2.5 py-1 font-mono text-[11px] text-[var(--pb-ink)]"
+                  >
+                    {tool}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

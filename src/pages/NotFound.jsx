@@ -7,6 +7,8 @@ export default function NotFound() {
     title: 'Page Not Found',
     description: 'The requested page could not be found on PrathamBridge.',
     path: '/404',
+    noindex: true,
+    schemas: [],
   })
 
   return (

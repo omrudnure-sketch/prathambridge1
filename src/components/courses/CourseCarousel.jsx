@@ -91,7 +91,7 @@ export function CourseCarousel({ courses, autoPlayInterval = 5200 }) {
 
         {/* Sliding cards viewport */}
         <div className="min-w-0 flex-1 overflow-hidden py-2">
-          <AnimatePresence mode="wait" custom={direction}>
+          <AnimatePresence initial={false} mode="wait" custom={direction}>
             <motion.div
               key={`${safePage}-${perPage}-${courses.map((c) => c.slug).join(',')}`}
               custom={direction}

@@ -1,4 +1,4 @@
-﻿import { motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { cn } from '../../utils/cn'
 
 export function Reveal({
@@ -12,10 +12,11 @@ export function Reveal({
 
   return (
     <Component
-      initial={{ opacity: 0, y }}
+      initial={false}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.14 }}
       transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
+      style={{ '--reveal-y': `${y}px` }}
       className={className}
     >
       {children}
@@ -26,7 +27,7 @@ export function Reveal({
 export function StaggerGroup({ children, className, stagger = 0.06 }) {
   return (
     <motion.div
-      initial="hidden"
+      initial={false}
       whileInView="visible"
       viewport={{ once: true, amount: 0.12 }}
       variants={{

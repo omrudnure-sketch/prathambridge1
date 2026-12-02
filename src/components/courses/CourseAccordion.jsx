@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2, ChevronDown, FolderGit2, Wrench } from 'lucide-react'
 import { cn } from '../../utils/cn'
@@ -27,7 +27,7 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
           </h3>
           {isPlaceholder && (
             <p className="mt-1 text-xs text-[var(--pb-muted)]">
-              Structured syllabus template shown below — final module details are confirmed prior to cohort start.
+              Program syllabus outline shown below — final module pacing and schedules are confirmed prior to cohort start.
             </p>
           )}
         </div>
@@ -72,7 +72,7 @@ export function CourseAccordion({ modules, isPlaceholder = false }) {
                     </span>
                     {mod.isPlaceholder && (
                       <span className="mt-0.5 inline-block font-mono text-[11px] text-[var(--pb-muted-soft)]">
-                        Curriculum Template (Pending Final Syllabus)
+                        Core Module Outline
                       </span>
                     )}
                   </div>

@@ -19,8 +19,8 @@ function buildPlaceholderCurriculum(courseTitle, technologies, focusArea) {
         'Core syntax, problem logic, and clean coding structure',
         'Debugging basics and guided lab practice',
       ],
-      assignment: `[Placeholder] Core ${focusArea} lab exercises`,
-      project: '[Placeholder] Guided starter mini-project',
+      assignment: `Core ${focusArea} guided lab exercises`,
+      project: 'Guided starter mini-project',
     },
     {
       id: 'mod-2',
@@ -32,8 +32,8 @@ function buildPlaceholderCurriculum(courseTitle, technologies, focusArea) {
         'Modular code structure, data handling, and error handling',
         'Converting real specs into working features',
       ],
-      assignment: '[Placeholder] Feature build with structured review',
-      project: '[Placeholder] Multi-feature intermediate project',
+      assignment: 'Feature build with structured review',
+      project: 'Multi-feature intermediate project',
     },
     {
       id: 'mod-3',
@@ -45,8 +45,8 @@ function buildPlaceholderCurriculum(courseTitle, technologies, focusArea) {
         'Testing, security basics, and clean code reviews',
         'Repository organization and documentation',
       ],
-      assignment: '[Placeholder] End-to-end integration lab',
-      project: '[Placeholder] Integrated module milestone',
+      assignment: 'End-to-end integration lab',
+      project: 'Integrated module milestone',
     },
     {
       id: 'mod-4',
@@ -58,8 +58,8 @@ function buildPlaceholderCurriculum(courseTitle, technologies, focusArea) {
         'GitHub documentation and live architecture walkthrough',
         'Technical Q&A mapped to project choices',
       ],
-      assignment: '[Placeholder] Capstone review & defense prep',
-      project: `[Placeholder] ${courseTitle} Capstone Project`,
+      assignment: 'Capstone review & walkthrough practice',
+      project: `${courseTitle} Capstone Project`,
     },
   ]
 }

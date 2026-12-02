@@ -11,22 +11,22 @@ export function CourseCard({ course, showApplyButton = true }) {
       transition={{ type: 'spring', stiffness: 360, damping: 26 }}
       style={{ boxShadow: 'var(--pb-card-shadow)' }}
       className={cn(
-        'group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-[var(--pb-card)] p-5 transition-all duration-300',
+        'group relative flex h-full flex-col overflow-hidden rounded-2xl border bg-[var(--pb-card)] p-5 transition-all duration-300',
         course.featured
           ? 'border-[var(--pb-brand-border)] hover:border-[var(--pb-brand-text)]'
           : 'border-[var(--pb-border)] hover:border-[var(--pb-brand-border)]'
       )}
     >
-      {/* Top hover sweep bar */}
+      {/* Crisp top accent rule */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 right-0 left-0 h-[3px] origin-left scale-x-0 bg-gradient-to-r from-[#0284C7] via-[#38BDF8] to-[#14B8A6] transition-transform duration-300 ease-out group-hover:scale-x-100"
+        className="pointer-events-none absolute top-0 right-0 left-0 h-[2px] origin-left scale-x-0 bg-[var(--pb-brand)] transition-transform duration-300 ease-out group-hover:scale-x-100"
       />
 
       {/* Top 16:9 Language / Course Visual */}
       <Link
         to={`/courses/${course.slug}`}
-        className="block overflow-hidden rounded-2xl border border-[var(--pb-border)] bg-[var(--pb-card-subtle)] focus:outline-none"
+        className="block overflow-hidden rounded-xl border border-[var(--pb-border)] bg-[var(--pb-card-subtle)] focus:outline-none"
         aria-label={`View details for ${course.title}`}
       >
         <div className="aspect-[16/9] w-full overflow-hidden">
